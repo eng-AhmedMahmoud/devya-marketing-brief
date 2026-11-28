@@ -261,6 +261,12 @@
         "at": "2026-11-28 19:35",
         "by": "routine",
         "proof": "proof/2026-11-28-facebook_story.jpg"
+      },
+      "instagram": {
+        "url": "https://www.instagram.com/p/DgS9abZjQum/",
+        "at": "2026-11-28 21:03",
+        "by": "routine",
+        "proof": "proof/2026-11-28-instagram.jpg"
       }
     }
   }
