@@ -249,6 +249,18 @@
         "at": "2026-11-28 13:14",
         "by": "routine",
         "proof": "proof/2026-11-28-instagram_reel.jpg"
+      },
+      "facebook": {
+        "url": "https://www.facebook.com/devyasoftware/posts/pfbid02TF4jCGUZSY5bdvgr1c3dbnjDPn6dsm5iHxyUMubqbkB94nzUwd4jtaXFJQ1K8oTMl",
+        "at": "2026-11-28 19:35",
+        "by": "routine",
+        "proof": "proof/2026-11-28-facebook.jpg"
+      },
+      "facebook_story": {
+        "url": "posted",
+        "at": "2026-11-28 19:35",
+        "by": "routine",
+        "proof": "proof/2026-11-28-facebook_story.jpg"
       }
     }
   }
