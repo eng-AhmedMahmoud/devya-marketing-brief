@@ -19,7 +19,11 @@ for (const nets of Object.values(ORIGINAL.published)) for (const rec of Object.v
 const before = auditPublished(CAL, ORIGINAL, { today: '2026-11-28' });
 
 test('every published post is audited, and every one made before 2026-11-28 falls short (old template or silent video)', () => {
-  const published = Object.values(STATE.published).reduce((n, nets) => n + Object.keys(nets).length, 0);
+  // The audit runs as of 2026-11-28 and covers the posts published before that
+  // day; posts the daily routine publishes from then on are out of its scope.
+  const published = Object.entries(STATE.published).filter(([date]) => date < '2026-11-28' && CAL.days.some((d) => d.date === date))
+    .reduce((n, [, nets]) => n + Object.keys(nets).length, 0);
+  assert.ok(published > 0);
   assert.equal(rows.length, published);
   for (const r of rows.filter((x) => x.date < '2026-11-28' && !x.fixedInPlace)) assert.ok(r.issues.length, `${r.date} ${r.network}`);
 });
