@@ -268,6 +268,14 @@
         "by": "routine",
         "proof": "proof/2026-11-28-instagram.jpg"
       }
+    },
+    "2026-11-29": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7532715577518526464",
+        "at": "2026-11-29 10:02",
+        "by": "routine",
+        "proof": "proof/2026-11-29-linkedin.jpg"
+      }
     }
   }
 }
