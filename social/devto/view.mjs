@@ -1,11 +1,9 @@
 // Readable view of the review queue: printed by `devto review` and written to
 // queue.md after every change. Markdown that also reads well in a terminal.
 
-const quote = (s, n = 600) => {
-  const t = String(s || '');
-  const c = t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
-  return c.split('\n').map((l) => `> ${l}`).join('\n');
-};
+// The whole comment, never cut: a draft often answers a question at its end,
+// and a review that hides it makes the draft look like it answers something else.
+const quote = (s) => String(s || '').split('\n').map((l) => `> ${l}`).join('\n');
 const day = (iso) => String(iso || '').slice(0, 10);
 
 function discoveryCard(it) {

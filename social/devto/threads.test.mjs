@@ -73,6 +73,17 @@ test('threadOf gives the comments above, oldest first', () => {
   assert.equal(t[0].text, 'How do you mock fetch?');
 });
 
+test('threadOf keeps the direct parent whole (his reply a visitor answers) and clips older comments', () => {
+  const long = `Root question. ${'context '.repeat(150)}LAST ROOT LINE`;
+  const mine = `Short answer first. ${'detail '.repeat(140)}and the caveat at the very end.`;
+  const flat = flattenTree([comment('sara', long, [comment(ME, mine, [comment('omar', 'Does the caveat apply to Node 20 too?', [], { id: 'v2' })], { id: 'm1' })], { id: 'r1' })]);
+  const t = threadOf(flat.find((n) => n.id === 'v2'), flat);
+  assert.deepEqual(t.map((x) => x.id), ['r1', 'm1']);
+  assert.ok(mine.length > 700);
+  assert.equal(t[1].text, mine, 'the parent is never cut, so the drafter sees what he already said');
+  assert.ok(t[0].text.length <= 700 && t[0].text.endsWith('…'), 'older ancestors stay clipped');
+});
+
 test('sameReply matches a Markdown draft with its rendered comment', () => {
   const reply = 'Use `node --test` and a **fake** fetch:\n\n```js\nconst f = async () => ({ ok: true });\n```';
   const rendered = htmlToText('<p>Use <code>node --test</code> and a <strong>fake</strong> fetch:</p><pre><code>const f = async () =&gt; ({ ok: true });</code></pre>');

@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // dev.to comment replies: draft, review, approve, and (by hand) post.
 //
-//   node devto.mjs scan [--dry-run] [--no-draft] [--max 30] [--all-articles]
+//   node devto.mjs scan [--dry-run] [--no-draft] [--max 30] [--all-articles] [--redraft [ids]]
 //       Draft mode (what the daily routine runs). Reads the API key from the
 //       Keychain, lists every article of DEVTO_USERNAME and its comment tree,
 //       drafts replies to new comments and queues them. Never posts.
 //       --dry-run: drafts to $DEVTO_HOME/dry/, queue and state untouched.
 //       --no-draft: list new comments only (no model, nothing written).
 //       --no-distill: skip the feedback loop's lessons update this run.
+//       --redraft [id,id]: also draft again the untouched pending reply drafts
+//       (all, or these ids). With --dry-run they only go to dry/; without it
+//       they replace the pending text. The daily run never passes it.
 //   node devto.mjs discover [--dry-run] [--no-draft]
 //       Discovery (the second daily routine): recent posts by others that match
 //       his tags and searches (discovery.json); drafts a comment, and maybe a
@@ -36,7 +39,7 @@ import { discoverySummaryLine, loadConfig, runDiscovery, systemPrompt as discove
 import { claudeDrafter, systemPrompt } from './drafts.mjs';
 import { decisionEvents, distillSystemPrompt, lessonsLog, lessonsVersion, loadLessons, saveLessons } from './feedback.mjs';
 import { approve, edit, postPlan, postReactions, recheck, recordPosted, reject } from './gate.mjs';
-import { runScan, summaryLine } from './scan.mjs';
+import { lastRunLines, pendingText, runScan, summaryLine } from './scan.mjs';
 import { defaultHome, openStore } from './store.mjs';
 import { renderQueue } from './view.mjs';
 
@@ -52,6 +55,12 @@ const flag = (n) => argv.includes(n);
 const opt = (n, d) => { const i = argv.indexOf(n); return i > -1 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
 const ids = () => argv.slice(1).filter((a, i, all) => !a.startsWith('--') && all[i - 1] !== '--text');
 const who = () => `${userInfo().username}@${hostname().replace(/\.local$/, '')}`;
+// --redraft → true (every untouched pending draft); --redraft a,b → those ids.
+const redraftOpt = () => {
+  if (!flag('--redraft')) return null;
+  const v = opt('--redraft', '');
+  return v && !v.startsWith('--') ? new Set(v.split(',').map((x) => x.trim()).filter(Boolean)) : true;
+};
 
 function needsYou(line) {
   console.log(`NEEDS-YOU: ${line}`);
@@ -91,13 +100,13 @@ async function main() {
         minEvents: Number(process.env.DEVTO_MIN_FEEDBACK || 3),
         drafter: `claude (${seat} seat)`,
         maxDrafts: Number(opt('--max', process.env.DEVTO_MAX_DRAFTS || 30)),
-        dryRun: flag('--dry-run'), noDraft: flag('--no-draft'), allArticles: flag('--all-articles'),
+        dryRun: flag('--dry-run'), noDraft: flag('--no-draft'), allArticles: flag('--all-articles'), redraft: redraftOpt(),
       });
       if (flag('--no-draft')) for (const l of listed) console.log(`new · ${l.id} · @${l.author} · ${l.article} · ${l.url}\n    ${l.text.replace(/\s+/g, ' ')}`);
       console.log(summaryLine(summary));
       if (summary.dryFile) console.log(`dry-run drafts: ${summary.dryFile}`);
       console.log(`DEVTO_SUMMARY: ${JSON.stringify(summary)}`);
-      if (summary.mode === 'draft' && summary.pending) console.log(`NEEDS-YOU: ${summary.pending} dev.to reply draft(s) waiting for review: devto review (queue: ${store.path('queue.md')})`);
+      if (summary.mode === 'draft' && summary.pending) console.log(`NEEDS-YOU: dev.to queue has ${pendingText(summary)}: devto review (queue: ${store.path('queue.md')})`);
       if (summary.limit) {
         console.log(`LIMIT: the drafting seat hit a ${summary.limit} usage limit; ${summary.deferred} comment(s) wait for the next run.`);
         process.exit(LIMITED);
@@ -165,8 +174,7 @@ async function main() {
       const key = readKeychainKey({ service: SERVICE, account: ACCOUNT }) ? 'present' : `MISSING (service "${SERVICE}", account "${ACCOUNT}")`;
       console.log(`dev.to @${USERNAME} · Keychain key: ${key} · home: ${store.dir}`);
       console.log(`queue: ${count('pending')} pending · ${count('approved')} approved · ${count('flagged')} flagged · ${count('posted')} posted · ${count('rejected')} rejected · ${count('stale')} stale`);
-      const last = store.runs().at(-1);
-      console.log(last ? `last run: ${summaryLine(last)} (${last.at})` : 'last run: none');
+      for (const l of lastRunLines(store.runs())) console.log(l);
       console.log(`seen comments: ${Object.keys(store.loadState().seen).length}`);
       return;
     }
@@ -242,7 +250,7 @@ async function main() {
       process.exit(r.failed.length || r.unverified.length ? 3 : 0);
     }
     default:
-      console.error('usage: devto.mjs scan [--dry-run|--no-draft|--no-distill] | discover [--dry-run|--no-draft] | post-reactions | review [--all] | approve <ids> | reject <ids> | edit <id> [--text …] | status | feedback | lessons [<v>|rollback <v>] | post-plan | post-record < result');
+      console.error('usage: devto.mjs scan [--dry-run|--no-draft|--no-distill|--redraft [ids]] | discover [--dry-run|--no-draft] | post-reactions | review [--all] | approve <ids> | reject <ids> | edit <id> [--text …] | status | feedback | lessons [<v>|rollback <v>] | post-plan | post-record < result');
       process.exit(2);
   }
 }

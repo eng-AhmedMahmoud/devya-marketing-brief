@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createClient } from './forem.mjs';
-import { runScan, summaryLine } from './scan.mjs';
+import { lastRunLines, pendingText, runScan, summaryLine } from './scan.mjs';
 import { enqueue, markSeen, openStore } from './store.mjs';
 import { KEY, ME, article, comment, fakeDevto, fakeModel, noSleep } from './fixtures.mjs';
 
@@ -153,6 +153,103 @@ test('dry run drafts to dry/ and leaves queue and state untouched; --no-draft on
   } finally {
     h.done();
   }
+});
+
+// One article whose comment tree the test changes between runs.
+function liveWorld(tree) {
+  const dir = mkdtempSync(join(tmpdir(), 'devto-scan-'));
+  const comments = { 1: tree };
+  const fake = fakeDevto({ articles: [article(1, { comments_count: 1 })], comments });
+  const client = createClient({ apiKey: KEY, fetch: fake.fetch, sleep: noSleep, minIntervalMs: 0 });
+  return { dir, comments, store: openStore(dir), client, done: () => rmSync(dir, { recursive: true, force: true }) };
+}
+const dataOf = (prompt) => JSON.parse(prompt.slice(prompt.indexOf('--- BEGIN DATA ---') + 18, prompt.indexOf('--- END DATA ---')));
+
+test('visitor replies under his own reply are picked up on the next run, with his reply whole in their thread; the queue keeps the whole comment', async () => {
+  const long = `Two details landed for me. ${'The poison-row lesson is the one. '.repeat(80)}Do you version the whole payload or just the aggregate?`;
+  const w = liveWorld([comment('userx', long, [], { id: 'r1', at: '2026-11-27T07:00:00Z' })]);
+  try {
+    await runScan({ client: w.client, store: w.store, username: ME, runModel: fakeModel() });
+    assert.equal(w.store.loadQueue().items[0].comment, long, 'not clipped at 2,000 characters');
+    // He answers r1; the commenter answers him; someone else answers r1 directly.
+    const mine = `The version is a schema version. ${'It changes only on breaking changes. '.repeat(30)}Ordering uses a per-aggregate sequence.`;
+    w.comments[1] = [comment('userx', long, [
+      comment(ME, mine, [comment('userx', 'So the sequence lives in the payload too?', [], { id: 'v2', at: '2026-11-29T08:00:00Z' })], { id: 'm1', at: '2026-11-28T08:00:00Z' }),
+      comment('omar', 'Same question here, on Android.', [], { id: 'v3', at: '2026-11-29T09:00:00Z' }),
+    ], { id: 'r1', at: '2026-11-27T07:00:00Z' })];
+    const model = fakeModel();
+    const { summary } = await runScan({ client: w.client, store: w.store, username: ME, runModel: model });
+    assert.deepEqual([summary.comments, summary.seenBefore, summary.own, summary.newComments, summary.drafted], [4, 1, 1, 2, 2]);
+    const sent = dataOf(model.prompts[0]).comments;
+    assert.deepEqual(sent.map((c) => c.id), ['v2', 'v3']);
+    assert.deepEqual(sent[0].thread_above.map((t) => [t.id, t.author]), [['r1', 'userx'], ['m1', ME]]);
+    assert.equal(sent[0].thread_above[1].text, mine, 'his own reply reaches the drafter whole');
+    assert.deepEqual(sent[1].thread_above.map((t) => t.id), ['r1']);
+    const q = Object.fromEntries(w.store.loadQueue().items.map((x) => [x.id, x]));
+    assert.equal(q.v2.commentUrl, 'https://dev.to/userx/comment/v2', 'the reply goes under the visitor reply, not the root');
+    assert.equal(q.v2.thread.at(-1).id, 'm1');
+    assert.equal(w.store.loadState().seen.m1.outcome, 'own');
+  } finally {
+    w.done();
+  }
+});
+
+test('--redraft: a dry run drafts untouched pending replies again into dry/ only; a draft run replaces them after new comments', async () => {
+  const w = liveWorld(['q1', 'q2', 'q3'].map((id, i) => comment(`user${i}`, `Question ${id}: how do I run it?`, [], { id, at: `2026-11-2${i}T00:00:00Z` })));
+  try {
+    const old = fakeModel((ids) => ({ drafts: ids.map((id) => ({ id, action: 'reply', lang: 'en', reply: `Old draft for ${id}.` })) }));
+    await runScan({ client: w.client, store: w.store, username: ME, runModel: old });
+    const q = w.store.loadQueue();
+    q.items.find((x) => x.id === 'q2').edited = true;
+    q.items.push({ id: 'a9', commentId: 'a9', kind: 'comment', source: 'discovery', status: 'pending', reply: 'A discovery comment.' });
+    w.store.saveQueue(q);
+    w.store.addDecision({ id: 'q3', decision: 'reject' });
+    const queueBefore = readFileSync(join(w.dir, 'queue.json'), 'utf8');
+    const stateBefore = readFileSync(join(w.dir, 'state.json'), 'utf8');
+    const fresh = () => fakeModel((ids) => ({ drafts: ids.map((id) => ({ id, action: 'reply', lang: 'en', reply: `New draft for ${id}.` })) }));
+
+    const dryModel = fresh();
+    const dry = await runScan({ client: w.client, store: w.store, username: ME, runModel: dryModel, dryRun: true, redraft: true });
+    assert.deepEqual(dataOf(dryModel.prompts[0]).comments.map((c) => c.id), ['q1'], 'edited, decided and discovery items are never redrafted');
+    assert.deepEqual(dry.added.map((a) => [a.id, a.reply, a.previousDraft]), [['q1', 'New draft for q1.', 'Old draft for q1.']]);
+    assert.match(summaryLine(dry.summary), /redraft: 1 pending draft\(s\) redrafted, 0 kept as they were/);
+    assert.equal(readFileSync(join(w.dir, 'queue.json'), 'utf8'), queueBefore, 'a dry run leaves the queue alone');
+    assert.equal(readFileSync(join(w.dir, 'state.json'), 'utf8'), stateBefore);
+    assert.match(readFileSync(dry.summary.dryFile, 'utf8'), /New draft for q1\./);
+
+    const none = fresh();
+    await runScan({ client: w.client, store: w.store, username: ME, runModel: none, dryRun: true, redraft: new Set(['q2', 'q3']) });
+    assert.equal(none.prompts.length, 0, 'named ids that are not redraftable are skipped');
+    const flagged = await runScan({ client: w.client, store: w.store, username: ME, runModel: fakeModel((ids) => ({ drafts: ids.map((id) => ({ id, action: 'flag', reason: 'spam: x' })) })), dryRun: true, redraft: true });
+    assert.deepEqual([flagged.summary.redrafted, flagged.summary.redraftKept, flagged.added.length], [0, 1, 0], 'a flag on redraft keeps the draft');
+
+    w.comments[1].push(comment('user9', 'A new question: does it work on Node 20?', [], { id: 'q4', at: '2026-11-29T00:00:00Z' }));
+    const first = await runScan({ client: w.client, store: w.store, username: ME, runModel: fresh(), redraft: true, maxDrafts: 1 });
+    assert.deepEqual([first.summary.drafted, first.summary.redrafted, first.summary.deferred], [1, 0, 1], 'new comments come first in the budget');
+    const live = await runScan({ client: w.client, store: w.store, username: ME, runModel: fresh(), redraft: new Set(['q1', 'q2', 'q3']) });
+    assert.equal(live.summary.redrafted, 1, 'only q1 of the named ids is redraftable');
+    const by = Object.fromEntries(w.store.loadQueue().items.map((x) => [x.id, x]));
+    assert.deepEqual([by.q1.reply, by.q1.previousDraft, by.q1.status], ['New draft for q1.', 'Old draft for q1.', 'pending']);
+    assert.equal(by.q2.reply, 'Old draft for q2.');
+    assert.equal(by.q3.reply, 'Old draft for q3.');
+    assert.equal(by.q4.reply, 'New draft for q4.');
+    assert.equal(by.a9.reply, 'A discovery comment.');
+  } finally {
+    w.done();
+  }
+});
+
+test('status lines: the last draft run and the last discovery run each get their own summary', () => {
+  const draft = { at: '2026-11-29T07:54:50Z', mode: 'draft', articles: 75, scanned: 25, comments: 37, seenBefore: 37, own: 0, answered: 0, deleted: 0, newComments: 0, drafted: 0, flagged: 0, failed: 0, deferred: 0, pending: 39, limit: null };
+  const disc = { at: '2026-11-29T10:30:03Z', mode: 'discover', sources: { unique: 382, tags: 13, queries: 6 }, candidates: 328, examined: 3, comments: 3, reactions: 3, follows: 1, skipped: 0, invalid: 0, alreadyInThread: 0, sameAuthor: 0, capped: 325, pending: 46, limit: null };
+  const lines = lastRunLines([draft, disc]);
+  assert.match(lines[0], /^last draft run: dev\.to \(draft\): 75 article\(s\), 25 with comments, 37 comment\(s\)/);
+  assert.match(lines[1], /^last discovery run: dev\.to discovery \(discover\): 382 unique post\(s\)/);
+  assert.ok(!lines.join('\n').includes('undefined'));
+  assert.deepEqual(lastRunLines([]), ['last draft run: none', 'last discovery run: none']);
+  assert.equal(pendingText({ pending: 39, pendingReplies: 34 }), '39 pending review (34 reply draft(s), 5 from discovery)');
+  assert.equal(pendingText({ pending: 3, pendingReplies: 3 }), '3 pending review');
+  assert.equal(pendingText({ pending: 3 }), '3 pending review', 'older runs without the split');
 });
 
 test('store: markSeen keeps the first outcome; enqueue is one item per comment', () => {

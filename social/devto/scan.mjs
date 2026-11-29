@@ -3,14 +3,26 @@
 // earlier drafts and replies did and distil it into the next lessons version
 // (feedback.mjs); then flag spam and abuse, draft the rest with the current
 // lessons and queue them for review. Read-only on dev.to.
+//
+// redraft (true, or a Set of comment ids) also drafts again the comments whose
+// queue item is still an untouched pending reply: never edited, never approved
+// or rejected, not from discovery. A dry run writes the new drafts to dry/
+// only; a draft-mode run replaces the pending text (kept in previousDraft).
+// New comments always come first in the drafting budget.
 
 import { draftBatch, spamCheck } from './drafts.mjs';
+import { discoverySummaryLine } from './discover.mjs';
 import { decisionEvents, distill, loadLessons, markReported, mergeOutcomes, replyOutcomes } from './feedback.mjs';
 import { enqueue, markSeen } from './store.mjs';
-import { classify, clip, commentUrl, flattenTree, threadOf } from './threads.mjs';
+import { MAX_COMMENT, classify, clip, commentUrl, flattenTree, threadOf } from './threads.mjs';
 import { renderQueue } from './view.mjs';
 
 const BATCH = 10;
+
+// A queue item a redraft may replace: an untouched pending reply draft.
+export function redraftable(item, decisions) {
+  return !!item && item.kind === 'reply' && item.status === 'pending' && !item.edited && item.source !== 'discovery' && !decisions.some((d) => d?.id === item.id);
+}
 
 export async function runScan({
   client,
@@ -26,6 +38,7 @@ export async function runScan({
   dryRun = false,
   noDraft = false,
   allArticles = false,
+  redraft = null,
 }) {
   const at = now().toISOString();
   const state = store.loadState();
@@ -33,10 +46,14 @@ export async function runScan({
   const s = { at, mode: noDraft ? 'list' : dryRun ? 'dry-run' : 'draft', articles: 0, scanned: 0, comments: 0, seenBefore: 0, own: 0, answered: 0, deleted: 0, newComments: 0, drafted: 0, flagged: 0, failed: 0, deferred: 0, pending: 0, limit: null };
   const write = !dryRun && !noDraft;
   const added = [];
+  const redo = redraft && !noDraft ? redraft : null;
+  const decisions = redo ? store.decisions() : [];
+  if (redo) Object.assign(s, { redrafted: 0, redraftKept: 0 });
 
   const articles = await client.listArticles(username);
   s.articles = articles.length;
   const work = [];
+  const redoWork = [];
   const postedLedger = store.posted();
   const freshOutcomes = [];
   const articleReactions = {};
@@ -59,6 +76,10 @@ export async function runScan({
       markSeen(state, c.deleted, 'deleted', at);
     }
     if (c.toDraft.length) work.push({ article: a, items: c.toDraft.map((n) => ({ ...n, thread: threadOf(n, flat) })) });
+    if (redo) {
+      const again = c.seen.filter((n) => (redo === true || redo.has(n.id)) && redraftable(queue.items.find((x) => x.commentId === n.id), decisions));
+      if (again.length) redoWork.push({ article: a, redraft: true, items: again.map((n) => ({ ...n, thread: threadOf(n, flat), redraft: true })) });
+    }
   }
 
   // Feedback loop, before any drafting so the drafter reads the newest lessons.
@@ -85,7 +106,7 @@ export async function runScan({
 
   const base = (it, a) => ({
     id: it.id, commentId: it.id, articleId: a.id, articleTitle: a.title, articleUrl: a.url, commentUrl: commentUrl(it),
-    author: it.author, authorName: it.name, commentAt: it.createdAt, comment: clip(it.text, 2000), thread: it.thread, createdAt: at, updatedAt: at,
+    author: it.author, authorName: it.name, commentAt: it.createdAt, comment: clip(it.text, MAX_COMMENT), thread: it.thread, createdAt: at, updatedAt: at,
   });
   const put = (item, outcome) => {
     added.push(item);
@@ -101,13 +122,21 @@ export async function runScan({
     const n = (state.failures[it.id] = (state.failures[it.id] || 0) + 1);
     if (n >= maxFailures) flag(it, a, `could not draft after ${n} runs: ${why.join('; ')}`, 'routine');
   };
+  // A redraft that passed every check replaces an untouched pending draft;
+  // anything else (a flag, a failed check) keeps the draft as it was.
+  const again = (it, a, d) => {
+    const cur = queue.items.find((x) => x.commentId === it.id);
+    s.redrafted++;
+    added.push({ ...base(it, a), kind: 'reply', lang: d.lang, reply: d.reply, draftedBy: drafter, status: 'pending', note: 'redraft of a pending draft', previousDraft: cur.reply });
+    if (write) Object.assign(cur, { reply: d.reply, lang: d.lang, draftedBy: drafter, previousDraft: cur.reply, comment: clip(it.text, MAX_COMMENT), thread: it.thread, redraftedAt: at, updatedAt: at });
+  };
 
   let budget = noDraft ? 0 : maxDrafts;
-  for (const w of work) {
+  for (const w of [...work, ...redoWork]) {
     if (noDraft) { s.deferred += w.items.length; continue; }
     const candidates = [];
     for (const it of w.items) {
-      const sc = spamCheck(it.text);
+      const sc = w.redraft ? { spam: false } : spamCheck(it.text);
       if (sc.spam) flag(it, w.article, sc.reason, 'heuristic');
       else candidates.push(it);
     }
@@ -124,7 +153,11 @@ export async function runScan({
       if (r.limit) s.limit = r.limit;
       for (const it of chunk) {
         const d = r.drafts.get(it.id);
-        if (d?.action === 'flag') flag(it, w.article, d.reason, 'drafter');
+        if (it.redraft) {
+          if (d?.action === 'reply') again(it, w.article, d);
+          else if (r.limit) s.deferred++;
+          else s.redraftKept++;
+        } else if (d?.action === 'flag') flag(it, w.article, d.reason, 'drafter');
         else if (d?.action === 'reply') reply(it, w.article, d);
         else if (r.limit) s.deferred++;
         else fail(it, w.article, r.failed.get(it.id) || ['no draft']);
@@ -133,6 +166,7 @@ export async function runScan({
   }
 
   s.pending = queue.items.filter((x) => x.status === 'pending').length;
+  s.pendingReplies = queue.items.filter((x) => x.status === 'pending' && x.source !== 'discovery').length;
   if (write) {
     state.lastRun = s;
     store.saveState(state);
@@ -156,7 +190,26 @@ export function summaryLine(s) {
     `skipped: ${s.seenBefore} seen before, ${s.own} own, ${s.answered} already answered, ${s.deleted} deleted`,
   ];
   parts.push(`feedback: ${s.feedbackEvents ?? 0} new event(s), ${s.repliesTracked ?? 0} posted repl(y/ies) tracked; lessons v${s.lessonsVersion ?? 0}: ${s.lessons ?? '-'}`);
-  if (s.mode === 'draft') parts.push(`queue: ${s.pending} pending review`);
+  if (s.redrafted !== undefined) parts.push(`redraft: ${s.redrafted} pending draft(s) redrafted, ${s.redraftKept} kept as they were`);
+  if (s.mode === 'draft') parts.push(`queue: ${pendingText(s)}`);
   if (s.limit) parts.push(`stopped on a ${s.limit} usage limit`);
   return `dev.to (${s.mode}): ${parts.join(' · ')}`;
+}
+
+// "39 pending review (34 reply drafts, 5 from discovery)": both routines share
+// one queue, so the count says which is which.
+export function pendingText(s) {
+  const other = s.pendingReplies === undefined ? 0 : s.pending - s.pendingReplies;
+  return `${s.pending} pending review${other ? ` (${s.pendingReplies} reply draft(s), ${other} from discovery)` : ''}`;
+}
+
+// `devto status`: the last draft run and the last discovery run. Both append
+// to runs.jsonl, and each needs its own summary line.
+export function lastRunLines(runs) {
+  const draft = runs.filter((r) => r?.mode === 'draft').at(-1);
+  const disc = runs.filter((r) => r?.mode === 'discover').at(-1);
+  return [
+    draft ? `last draft run: ${summaryLine(draft)} (${draft.at})` : 'last draft run: none',
+    disc ? `last discovery run: ${discoverySummaryLine(disc)} (${disc.at})` : 'last discovery run: none',
+  ];
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildPrompt, checkReply, claudeDrafter, draftBatch, mainScript, parseDrafts, sameScript, spamCheck, styleNotes, systemPrompt } from './drafts.mjs';
+import { buildPrompt, checkReply, claudeDrafter, draftBatch, lowercaseStarts, mainScript, parseDrafts, sameScript, spamCheck, styleNotes, systemPrompt } from './drafts.mjs';
 import { ME, fakeModel } from './fixtures.mjs';
 
 const ART = { id: 1, title: 'Testing Node APIs', url: 'https://dev.to/ahmed_mahmoud360/testing-node-apis', tag_list: ['node'], body_markdown: '# Testing\n\nRun `node --test`. Docs: https://nodejs.org/api/test.html' };
@@ -101,6 +101,53 @@ test('checkReply limits length and bans AI talk and hashtags', () => {
   assert.match(checkReply('Try it today #nodejs', it).join(), /hashtag/);
   assert.deepEqual(checkReply('In C# you would use `#region`, not this.', it), []);
   assert.deepEqual(checkReply('', it), ['empty reply']);
+});
+
+test('lowercaseStarts finds sentences opened in lowercase; code, tool names, abbreviations and lists pass', () => {
+  // Openings of real drafts that copied his chat casing into public replies.
+  assert.deepEqual(lowercaseStarts('the `version: 1` in the payload is a schema version for the event contract, not an ordering counter.'), ['the']);
+  assert.deepEqual(lowercaseStarts("yes, that's the gap. for an interactive session the trust dialog holds settings hooks back."), ['yes', 'for']);
+  assert.deepEqual(lowercaseStarts("you're right Rose, that's a real hole in the snippet.\n\n```bash\nexit 2\n```\n\nthe trade-off is that it now blocks."), ["you're", 'the']);
+  assert.deepEqual(lowercaseStarts('**agreed**, and the order matters.'), ['agreed']);
+  assert.deepEqual(lowercaseStarts('Agreed. the order matters here, a lot.'), ['the'], 'a one-word sentence still ends at its period');
+  const fine = [
+    'Agreed. npm and nginx stay lowercase, e.g. this one. iOS and macOS too.',
+    'Use `useState` here. `fetch` keeps its case. useOptimistic does too.',
+    'Steps:\n1. run it\n2. check the headers',
+    'So... the slow part is the preflight. Vary on `Accept`. next.config.ts reads it.',
+    '"the person who found it was not the person who deployed" is exactly the cost.',
+    'See https://nodejs.org/api/test.html. Then run it twice.',
+    'Thanks Frank 🙏',
+  ];
+  for (const f of fine) assert.deepEqual(lowercaseStarts(f), [], f);
+  assert.deepEqual(lowercaseStarts('ana garabt keda. w msh shaghal 3ashan el cache', { lang: 'ar' }), [], 'Franco-Arabic keeps chat casing');
+  assert.deepEqual(lowercaseStarts('جرب `node --test` مع fake fetch بيرجع 429 مرتين وهتلاقيها سهلة'), [], 'Arabic is not a cased script');
+});
+
+test('checkReply rejects a lowercase opening; an Arabic thread with English tech words is not held to it', () => {
+  const it = item('a', 'Do you version the whole payload snapshot, or just the aggregate?');
+  const why = checkReply('the `version: 1` in the payload is a schema version, not an ordering counter.', it).join(' | ');
+  assert.match(why, /a sentence starts in lowercase \("the"\): use sentence case/);
+  assert.deepEqual(checkReply('The `version: 1` in the payload is a schema version, not an ordering counter.', it), []);
+  const ar = item('b', 'ازاي اعمل mock للـ fetch في الاختبارات؟ جربت كذا طريقة ومنفعتش');
+  assert.deepEqual(checkReply('جرب fake fetch. node --test بيشغلها وبيرجع 429 مرتين', ar), []);
+});
+
+test('a lowercase draft is redrafted once with the casing problem spelled out', async () => {
+  const items = [item('a', 'Do you version the whole payload, or just the aggregate?')];
+  const model = fakeModel((ids, _prompt, call) => ({ drafts: ids.map((id) => ({ id, action: 'reply', lang: 'en', reply: call === 1 ? 'the version is a schema version. it only changes on breaking changes.' : 'The version is a schema version. It only changes on breaking changes.' })) }));
+  const r = await draftBatch({ me: ME, article: ART, items, runModel: model });
+  assert.equal(model.prompts.length, 2);
+  assert.match(model.prompts[1], /- a: a sentence starts in lowercase \("the", "it"\)/);
+  assert.equal(r.drafts.get('a').reply, 'The version is a schema version. It only changes on breaking changes.');
+});
+
+test('the system prompt overrides the chat casing in his voice notes', () => {
+  const sys = systemPrompt({ style: '## 1. Voice\n\n10. His real typing has lowercase starts. Drafts use lowercase starts.' });
+  assert.match(sys, /\*\*Sentence case\.\*\* Every sentence starts with a capital letter/);
+  assert.match(sys, /His chat habits stay in chat: where these notes describe lowercase starts[^\n]*a public reply does the opposite/);
+  assert.ok(sys.indexOf('His chat habits stay in chat') < sys.indexOf('Drafts use lowercase starts'), 'the override comes before the notes it overrides');
+  assert.match(sys, /answer the question in it, wherever it sits/);
 });
 
 test('draftBatch redrafts only the failed ids once, with the problems spelled out', async () => {
