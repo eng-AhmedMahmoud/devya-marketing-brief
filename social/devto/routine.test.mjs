@@ -128,6 +128,22 @@ test('CLI: review prints the queue with ids and the commands to act on them', ()
   }
 });
 
+test('CLI: status names the last draft run and the last discovery run, never "undefined"', () => {
+  const home = mkdtempSync(join(tmpdir(), 'devto-cli-'));
+  try {
+    const draft = { at: '2026-11-29T07:54:50Z', mode: 'draft', articles: 75, scanned: 25, comments: 37, seenBefore: 37, own: 0, answered: 0, deleted: 0, newComments: 0, drafted: 0, flagged: 0, failed: 0, deferred: 0, pending: 39, limit: null };
+    const disc = { at: '2026-11-29T10:30:03Z', mode: 'discover', sources: { unique: 382, tags: 13, queries: 6 }, candidates: 328, examined: 3, comments: 3, reactions: 3, follows: 1, skipped: 0, invalid: 0, alreadyInThread: 0, sameAuthor: 0, capped: 325, pending: 46, limit: null };
+    writeFileSync(join(home, 'runs.jsonl'), `${JSON.stringify(draft)}\n${JSON.stringify(disc)}\n`);
+    const r = cli(['status'], { DEVTO_HOME: home, DEVTO_KEYCHAIN_SERVICE: `devto-api-key-missing-${process.pid}` });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /^last draft run: dev\.to \(draft\): 75 article\(s\)/m);
+    assert.match(r.stdout, /^last discovery run: dev\.to discovery \(discover\): 382 unique post\(s\)/m);
+    assert.ok(!r.stdout.includes('undefined'), r.stdout);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+});
+
 test('no code path logs or prompts the API key', () => {
   for (const f of ['devto.mjs', 'scan.mjs', 'drafts.mjs', 'gate.mjs']) {
     const src = read(f);

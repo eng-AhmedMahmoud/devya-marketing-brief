@@ -107,7 +107,7 @@ export function styleNotes(path = process.env.DEVTO_STYLE_GUIDE || join(homedir(
 // lessons: {version, text} from the feedback loop (feedback.mjs loadLessons).
 export function systemPrompt({ style = styleNotes(), lessons = null } = {}) {
   let out = readFileSync(join(HERE, 'draft-worker.md'), 'utf8');
-  if (style) out += `\n\n## Ahmed's voice notes\n\nFrom his own LinkedIn messages. Adapt them to a public dev.to reply: one message in full sentences (no "bubbles"), no greeting formula, same plainness and warmth.\n\n${style}\n`;
+  if (style) out += `\n\n## Ahmed's voice notes\n\nFrom his own LinkedIn messages. Adapt them to a public dev.to reply: one message in full sentences (no "bubbles"), no greeting formula, same plainness and warmth. His chat habits stay in chat: where these notes describe lowercase starts, typos or dropped commas, a public reply does the opposite. It uses sentence case (a capital letter at the start of every sentence, the first one included) and correct spelling.\n\n${style}\n`;
   if (lessons?.text) out += `\n\n## Lessons from earlier drafts (v${lessons.version})\n\nDistilled from what Ahmed approved, edited and rejected, and from how posted replies did. Follow them unless they conflict with the rules above; the rules win.\n\n${lessons.text}\n`;
   return out;
 }
@@ -150,8 +150,35 @@ const PLACEHOLDER = /\[(name|first ?name|link|url|your name|commenter|insert[^\]
 const ROBOT = /\bas an ai\b|\blanguage model\b|\bi('m| am) (an|a) (ai|assistant|bot)\b/i;
 const FILLER = /^(great|good|excellent|awesome|interesting) (question|point|comment)\b/i;
 
+// Names that are written in lowercase even at the start of a sentence.
+// Identifiers (camelCase, dotted, with digits or underscores) are recognised
+// on their own; code in backticks is never checked.
+const LOWERCASE_NAMES = new Set(['npm', 'pnpm', 'npx', 'yarn', 'bun', 'deno', 'git', 'curl', 'wget', 'jq', 'nginx', 'ngrok', 'kubectl', 'sudo', 'ssh', 'vite', 'webpack', 'esbuild', 'tsc', 'htmx', 'systemd', 'cron', 'grep', 'sed', 'awk', 'pip', 'brew', 'zsh', 'bash', 'localhost']);
+const NOT_A_SENTENCE_END = /(?:\b(?:e\.g|i\.e|etc|vs|cf|approx|incl)\.|\.\.\.|…|(?:^|\n)\s*\d+\.)$/i;
+const CASED_SCRIPTS = new Set(['latin', 'cyrillic', 'greek']);
+
+// The words that open a sentence in lowercase ("the", "for"), in order. A
+// public reply uses sentence case even though his chat messages often start
+// lowercase. Only replies written in a cased script are checked; Franco-Arabic
+// (lang "ar…" in Latin letters) keeps its chat casing.
+export function lowercaseStarts(reply, { lang = null } = {}) {
+  if (/^ar/i.test(String(lang || '')) || !CASED_SCRIPTS.has(mainScript(reply))) return [];
+  const s = String(reply || '').replace(/```[\s\S]*?```/g, ' Code. ').replace(/`[^`]*`/g, 'Code').replace(URL_RE, 'Link');
+  const out = [];
+  // A word may hold dots only inside it (next.config.ts), so the period that
+  // ends a one-word sentence ("Agreed.") still opens the next one.
+  for (const m of s.matchAll(/(^|[.!?]["'”’)\]*_]*\s+)[(*_]*(\p{L}(?:[\p{L}\p{N}_'’-]|\.(?=[\p{L}\p{N}]))*)/gu)) {
+    const word = m[2].replace(/['’-]+$/, '');
+    if (!/^\p{Ll}/u.test(word)) continue;
+    if (m[1] && NOT_A_SENTENCE_END.test(s.slice(0, m.index + 1))) continue;
+    if (LOWERCASE_NAMES.has(word) || /[\p{Lu}\p{N}_.]/u.test(word.slice(1))) continue;
+    out.push(word);
+  }
+  return out;
+}
+
 // Checks one draft against its comment. Returns a list of problems.
-export function checkReply(reply, item, { article = {} } = {}) {
+export function checkReply(reply, item, { article = {}, lang = null } = {}) {
   const problems = [];
   const r = String(reply || '').trim();
   if (r.length < 2) return ['empty reply'];
@@ -162,6 +189,8 @@ export function checkReply(reply, item, { article = {} } = {}) {
   if (/(\.\.\.|…)\s*$/.test(r)) problems.push('ends cut off (ellipsis)');
   if (/(^|\s)#[A-Za-z]\w+/.test(r.replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, ''))) problems.push('has a hashtag');
   if (!sameScript(item.text, r)) problems.push(`not in the comment's language (${mainScript(item.text)})`);
+  const lower = CASED_SCRIPTS.has(mainScript(item.text) || 'latin') ? lowercaseStarts(r, { lang }) : []; // an Arabic thread with English tech words is not checked
+  if (lower.length) problems.push(`a sentence starts in lowercase (${lower.slice(0, 3).map((w) => `"${w}"`).join(', ')}): use sentence case, a capital letter at the start of every sentence`);
   const known = [article.url, article.body_markdown, item.text, ...(item.thread || []).map((t) => t.text)].join('\n');
   for (const u of r.match(URL_RE) || []) {
     const bare = u.replace(/[.,;:!?]+$/, '');
@@ -199,7 +228,7 @@ export function parseDrafts(output, items, { article = {} } = {}) {
       else ok.set(it.id, { action: 'flag', reason: reason.slice(0, 300) });
     } else if (d.action === 'reply') {
       const reply = String(d.reply || '').replace(/\r\n/g, '\n').trim();
-      const why = checkReply(reply, it, { article });
+      const why = checkReply(reply, it, { article, lang: d.lang });
       if (why.length) problems.set(it.id, why);
       else ok.set(it.id, { action: 'reply', reply, lang: String(d.lang || '').slice(0, 8) || null });
     } else {

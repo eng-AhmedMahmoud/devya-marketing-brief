@@ -85,10 +85,15 @@ export const clip = (s, n) => {
   return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
 };
 
-// The comments above `node`, oldest first, for the drafter's context.
-export function threadOf(node, flat, { maxChars = 700 } = {}) {
+// Longest comment text kept in the queue and in a parent's context.
+export const MAX_COMMENT = 8000;
+
+// The comments above `node`, oldest first, for the drafter's context. The
+// direct parent (often his own reply that a visitor answers) is kept whole;
+// older ones are clipped to maxChars.
+export function threadOf(node, flat, { maxChars = 700, parentChars = MAX_COMMENT } = {}) {
   const byId = new Map(flat.map((n) => [n.id, n]));
-  return node.ancestors.map((id) => byId.get(id)).filter(Boolean).map((a) => ({ id: a.id, author: a.author, text: clip(a.deleted ? '[deleted]' : a.text, maxChars) }));
+  return node.ancestors.map((id) => byId.get(id)).filter(Boolean).map((a) => ({ id: a.id, author: a.author, text: clip(a.deleted ? '[deleted]' : a.text, a.id === node.parentId ? parentChars : maxChars) }));
 }
 
 export const commentUrl = (node) => `https://dev.to/${node.author}/comment/${node.id}`;
