@@ -9,6 +9,11 @@
 //     not pump between sentences);
 //   - the mix gets one static gain to TARGET_LUFS (YouTube plays at -14) and a
 //     limiter keeps true peak at or under MAX_TRUE_PEAK.
+//
+// Loudness alone cannot tell a voice from music: a mix with no voice in it is
+// still gained up to -14 LUFS. So a silent narration is refused before mixing,
+// and the gate measures the voice where the viewer hears it, in the finished
+// file inside the speech spans, against the bed alone (soundProblems).
 
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -25,6 +30,14 @@ export const BED_LUFS = -24;
 export const BED_UNDER_SPEECH = -38;
 // After the final gain: the bed under speech at least this far under the voice.
 export const MIN_VOICE_OVER_BED = 15;
+// The narration track laid out for a video is refused under this (no voice).
+export const SILENT_NARRATION_LUFS = -45;
+// In the finished file, the sound inside the speech spans sits within this of
+// TARGET_LUFS; quieter means the voice is buried or missing.
+export const MAX_SPEECH_DROP = 6;
+// In the finished file, the sentences stand at least this far over the pauses
+// between them (where only the ducked music plays).
+export const MIN_SPEECH_OVER_PAUSES = 10;
 const LIMIT = 0.79;
 
 const ff = (args) => {
@@ -93,6 +106,7 @@ export function mixVideo({ slug, narration, duration, speech, out }) {
     const voice = join(tmp, 'voice.wav');
     ff(['-i', narration, '-ac', '2', '-ar', String(RATE), '-af', `apad=whole_dur=${duration},atrim=0:${duration}`, voice]);
     const vI = measure(voice).I;
+    if (!(vI > SILENT_NARRATION_LUFS)) throw new Error(`${slug}: the narration track is silent (${vI} LUFS, under ${SILENT_NARRATION_LUFS}): no voice to mix`);
     const spans = mergeSpans(speech);
     const duck = dbToGain(BED_UNDER_SPEECH - BED_LUFS);
     const pre = join(tmp, 'pre.wav');
@@ -114,12 +128,49 @@ export function mixVideo({ slug, narration, duration, speech, out }) {
   }
 }
 
-// Problems with a finished video's sound, or [].
-export function soundProblems(file, mix, { duration, endCard = 0 } = {}) {
+// The voice as the viewer hears it: the median short-term (3 s) loudness of a
+// finished file inside the speech spans [[start, end]], or null.
+export function speechLevel(file, speech) {
+  const spans = mergeSpans(speech);
+  const st = shortTerm(file).filter(([t, s]) => Number.isFinite(s) && spans.some(([a, b]) => t >= a + Math.min(3, b - a) && t <= b));
+  return st.length ? +st.map(([, s]) => s).sort((x, y) => x - y)[Math.floor(st.length / 2)].toFixed(1) : null;
+}
+
+// Momentary (400 ms) loudness every 0.1 s: [[t, M], ...], t the window's end.
+export function momentary(file) {
+  const err = ff(['-i', file, '-map', '0:a:0', '-af', 'ebur128=metadata=1,ametadata=mode=print:key=lavfi.r128.M', '-f', 'null', '-']);
+  const ts = [...err.matchAll(/pts_time:([\d.]+)/g)].map((m) => parseFloat(m[1]));
+  const ms = [...err.matchAll(/lavfi\.r128\.M=(-?[\d.]+|-inf)/g)].map((m) => parseFloat(m[1]));
+  return ts.map((t, i) => [t, ms[i]]);
+}
+
+// The sentences against the pauses between them, both measured in the file
+// alone: { speech, pauses, n } (median momentary LUFS, n pause windows), or
+// null when there are too few pauses. A take's clip runs 0.3 s past its last
+// word and starts 0.08 s before its first, so a pause is counted from 0.25 s
+// before one span's end to 0.05 s after the next one's start.
+export function pauseContrast(file, speech) {
+  const spans = [...speech].sort((p, q) => p[0] - q[0]);
+  const pauses = [], talk = [];
+  for (const [t, m] of momentary(file)) {
+    if (!Number.isFinite(m)) continue;
+    const a = t - 0.4;
+    if (spans.some(([s, e]) => a >= s + 0.3 && t <= e - 0.4)) talk.push(m);
+    else if (spans.some(([, e], i) => i + 1 < spans.length && a >= e - 0.25 && t <= spans[i + 1][0] + 0.05)) pauses.push(m);
+  }
+  if (pauses.length < 4 || !talk.length) return null;
+  const med = (x) => +x.sort((p, q) => p - q)[Math.floor(x.length / 2)].toFixed(1);
+  return { speech: med(talk), pauses: med(pauses), n: pauses.length };
+}
+
+// Problems with a finished video's sound, or []. `speech`: the narration's
+// [[start, end]] on the video's timeline (render.json beats).
+export function soundProblems(file, mix, { duration, endCard = 0, speech } = {}) {
   const out = [];
   const p = probe(file);
   const a = p.streams.find((s) => s.codec_type === 'audio');
   if (!a) return ['no audio track'];
+  if (!speech?.length) return ['no speech spans given, so the voice cannot be checked'];
   if (Math.abs(p.duration - duration) > 0.1) out.push(`duration ${p.duration.toFixed(2)} s, timeline ${duration.toFixed(2)} s`);
   const m = measure(file);
   if (!(Math.abs(m.I - TARGET_LUFS) <= 1)) out.push(`integrated loudness ${m.I} LUFS, expected ${TARGET_LUFS} ±1`);
@@ -128,6 +179,16 @@ export function soundProblems(file, mix, { duration, endCard = 0 } = {}) {
     const e = measure(file, { start: duration - endCard + 1, duration: endCard - 3 });
     if (!(e.I >= -32)) out.push(`music not audible on the end screen: ${e.I} LUFS`);
   }
-  if (mix.bedUnderSpeech != null && mix.voiceLevel - mix.bedUnderSpeech < MIN_VOICE_OVER_BED) out.push(`music under the voice is only ${(mix.voiceLevel - mix.bedUnderSpeech).toFixed(1)} LU below it (min ${MIN_VOICE_OVER_BED})`);
+  // The voice, measured in this file (not the gain the mixer meant to give it).
+  const heard = speechLevel(file, speech);
+  if (heard == null) out.push('no speech span long enough to measure the voice in');
+  else {
+    if (heard < TARGET_LUFS - MAX_SPEECH_DROP) out.push(`the voice is buried or missing: ${heard} LUFS inside the speech, more than ${MAX_SPEECH_DROP} LU under ${TARGET_LUFS}`);
+    if (mix.bedUnderSpeech == null) out.push('the music under the voice was not measured');
+    else if (heard - mix.bedUnderSpeech < MIN_VOICE_OVER_BED) out.push(`the voice is only ${(heard - mix.bedUnderSpeech).toFixed(1)} LU over the music under it (${heard} vs ${mix.bedUnderSpeech} LUFS; min ${MIN_VOICE_OVER_BED}): buried or missing`);
+  }
+  // The file alone, with no number from the mixer: sentences over pauses.
+  const pc = pauseContrast(file, speech);
+  if (pc && pc.speech - pc.pauses < MIN_SPEECH_OVER_PAUSES) out.push(`the voice is buried or missing: the sentences are only ${(pc.speech - pc.pauses).toFixed(1)} LU over the pauses between them (${pc.speech} vs ${pc.pauses} LUFS over ${pc.n} pause windows; min ${MIN_SPEECH_OVER_PAUSES})`);
   return out;
 }

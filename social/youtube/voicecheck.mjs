@@ -13,6 +13,9 @@
 //          a take, a held stretch (1.2 s or more) 7 dB darker than the episode,
 //          or 4 dB darker and 3 st lower, is a "heavy" moment the developer
 //          hears as the voice turning thick.
+//   listen  a few beats cut from the finished video's own sound, heard by
+//          Whisper with no prompt against their lines (heardInVideo): the
+//          gate's proof that the voice is there and audible over the music.
 
 import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
@@ -90,17 +93,50 @@ const whisper = (wav, lang, prompt) => {
   return r.stdout.trim();
 };
 
-// Hears a 16 kHz mono WAV of one take against its script line.
-export function heardCheck(text, wav) {
+// Hears a 16 kHz mono WAV of one take against its script line, in the
+// episode's language (`lang`, en or ar). `primed: false` hears it once with
+// no prompt: Whisper can echo a prompt back over music alone, so a check that
+// must catch a missing voice never primes it with the line's own words.
+export function heardCheck(text, wav, lang = 'ar', { pass = WORD_PASS, primed = true } = {}) {
   const terms = [...new Set(text.match(/[A-Za-z][A-Za-z.]+/g) || [])].slice(0, 40).join(', ');
-  const passes = [whisper(wav, 'ar', terms)];
+  const passes = [whisper(wav, lang, lang === 'en' || !primed ? '' : terms)];
   let res = wordScore(text, passes);
-  if (res.score < WORD_PASS) {
-    const ar = (text.match(/[؀-ۿ]+/g) || []).slice(0, 60).join(' ');
-    passes.push(whisper(wav, 'en', terms), whisper(wav, 'ar', ar), whisper(wav, 'ar', ''));
+  if (res.score < pass && primed) {
+    if (lang === 'en') passes.push(whisper(wav, 'en', terms));
+    else {
+      const ar = (text.match(/[؀-ۿ]+/g) || []).slice(0, 60).join(' ');
+      passes.push(whisper(wav, 'en', terms), whisper(wav, 'ar', ar), whisper(wav, 'ar', ''));
+    }
     res = wordScore(text, passes);
   }
-  return { ...res, heard: passes[0], ok: res.score >= WORD_PASS };
+  return { ...res, heard: passes[0], ok: res.score >= pass };
+}
+
+// --- listening to the finished video ------------------------------------------
+
+// The per-take check hears each take alone; this hears the voice where the
+// viewer does, in the finished video's own audio (music and all). A few beats
+// spread over the video are cut from its sound track and heard against their
+// lines, so a voice that is missing, buried under the music or laid in the
+// wrong place fails the gate.
+export const HEARD_IN_VIDEO = 0.7;
+
+// `n` beats spread evenly over the video, each at least `min` seconds long.
+export function listenPicks(beats, n, min = 2) {
+  const long = beats.filter((b) => b.t1 - b.t0 >= min);
+  if (long.length <= n) return long;
+  return Array.from({ length: n }, (_, i) => long[Math.round((i * (long.length - 1)) / Math.max(1, n - 1))]);
+}
+
+// -> [{ id, t0, score, missed, heard, ok }] for the picked beats.
+export function heardInVideo(video, beats, texts, { lang = 'ar', n = 4, tmp }) {
+  return listenPicks(beats, n).map((b) => {
+    const wav = join(tmp, `listen-${b.id}.wav`);
+    const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', Math.max(0, b.t0 - 0.1).toFixed(3), '-t', (b.t1 - b.t0 + 0.3).toFixed(3), '-i', video, '-vn', '-ac', '1', '-ar', String(SR), wav]);
+    if (r.status !== 0) return { id: b.id, t0: b.t0, score: 0, missed: [], heard: '', ok: false };
+    const res = heardCheck(texts[b.id], wav, lang, { pass: HEARD_IN_VIDEO, primed: false });
+    return { id: b.id, t0: b.t0, score: res.score, missed: res.missed, heard: res.heard, ok: res.ok };
+  });
 }
 
 // --- tone ------------------------------------------------------------------

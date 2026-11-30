@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { slideHtml, thumbnailHtml, layoutProblems, SIZES } from './slides.mjs';
 import { loadRegistry } from './youtube.mjs';
-import { mergeSpans, mixVideo, soundProblems, pickLongBed, layNarration } from './mix.mjs';
+import { mergeSpans, mixVideo, soundProblems, speechLevel, pauseContrast, pickLongBed, layNarration } from './mix.mjs';
 import { brandProblems } from '../render/brand-check.mjs';
 import { offBrandColours } from '../render/brand.mjs';
 
@@ -72,7 +72,49 @@ test('the mix: -14 LUFS, true peak under -1 dBTP, bed ducked 15 LU or more under
     const mix = mixVideo({ slug: 'test', narration, duration, speech: [[0.4, 9.4], [10, 19]], out });
     const video = join(dir, 'v.mp4');
     spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=black:s=320x180:d=${duration}`, '-i', out, '-c:v', 'libx264', '-c:a', 'aac', '-b:a', '192k', '-shortest', video]);
-    assert.deepEqual(soundProblems(video, mix, { duration, endCard: 12 }), []);
-    assert.ok(mix.voiceLevel - mix.bedUnderSpeech >= 15, `${mix.voiceLevel} vs ${mix.bedUnderSpeech}`);
+    const speech = [[0.4, 9.4], [10, 19]];
+    assert.deepEqual(soundProblems(video, mix, { duration, endCard: 12, speech }), []);
+    assert.ok(speechLevel(video, speech) - mix.bedUnderSpeech >= 15, `${speechLevel(video, speech)} vs ${mix.bedUnderSpeech}`);
+    assert.ok(Math.abs(speechLevel(video, speech) - -14) <= 3, `voice in the video at ${speechLevel(video, speech)} LUFS`);
+    // Without the speech spans the gate cannot check the voice, so it fails.
+    assert.match(soundProblems(video, mix, { duration, endCard: 12 }).join(), /cannot be checked/);
+    // The same video with the voice 14 dB down under loud noise: the file alone
+    // shows it (the sentences no longer stand over the pauses between them).
+    const pc = pauseContrast(video, speech);
+    assert.ok(pc && pc.speech - pc.pauses >= 10, JSON.stringify(pc));
+    const buried = join(dir, 'buried.mp4');
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', video, '-f', 'lavfi', '-i', `anoisesrc=color=pink:amplitude=0.25:d=${duration}`, '-filter_complex', '[0:a]volume=-14dB[v];[1:a]aformat=channel_layouts=stereo[n];[v][n]amix=inputs=2:normalize=0:duration=first[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', buried]);
+    assert.ok(soundProblems(buried, mix, { duration, endCard: 12, speech }).some((p) => /sentences are only/.test(p)));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a silent narration is refused before mixing: loudness alone would gain music up to -14 LUFS', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'devya-ytmix-'));
+  try {
+    const narration = join(dir, 'narration.wav');
+    layNarration([], 20, narration);
+    assert.throws(() => mixVideo({ slug: 'test', narration, duration: 20, speech: [[0.4, 9]], out: join(dir, 'mix.wav') }), /narration track is silent/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the gate fails a video whose voice is missing where the speech should be (measured, not computed)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'devya-ytmix-'));
+  try {
+    // The voice is laid at 0.4-9.4 s, but the timeline says the speech is at
+    // 14-30 s: there the finished file has only the ducked music. The mixer's
+    // own sums (voiceLevel) still look fine; the measured voice does not.
+    const clip = join(dir, 'clip.wav');
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', "aevalsrc='0.3*sin(2*PI*140*t)*(0.6+0.4*sin(2*PI*4*t))+0.1*sin(2*PI*700*t)':s=48000:d=9", '-ac', '1', clip]);
+    const duration = 34;
+    const narration = join(dir, 'narration.wav');
+    layNarration([{ file: clip, t: 0.4 }], duration, narration);
+    const speech = [[14, 30]];
+    const out = join(dir, 'mix.wav');
+    const mix = mixVideo({ slug: 'test', narration, duration, speech, out });
+    assert.ok(mix.voiceLevel - mix.bedUnderSpeech >= 15, 'the computed level cannot see it');
+    const video = join(dir, 'v.mp4');
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=black:s=320x180:d=${duration}`, '-i', out, '-c:v', 'libx264', '-c:a', 'aac', '-b:a', '192k', '-shortest', video]);
+    const problems = soundProblems(video, mix, { duration, speech });
+    assert.ok(problems.some((p) => /buried or missing/.test(p)), problems.join(' | '));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

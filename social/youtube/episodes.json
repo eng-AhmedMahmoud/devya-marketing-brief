@@ -164,13 +164,13 @@
   {
    "slug": "pos-buyers-guide",
    "kind": "long",
-   "lang": "ar",
+   "lang": "en",
    "playlist": "retail-tech",
    "publishAt": "2026-11-30T19:00",
    "script": "scripts/pos-buyers-guide.json",
    "project": "devyapos",
    "site": "https://www.devya.dev/projects/devyapos",
-   "title": "برنامج كاشير للمطاعم والكافيهات: 7 أسئلة قبل ما تشتري",
+   "title": "Restaurant POS: 7 Questions to Ask Before You Buy",
    "keywords": {
     "ar": [
      "برنامج كاشير",
@@ -178,52 +178,50 @@
      "نظام نقاط البيع"
     ],
     "en": [
-     "POS system",
      "restaurant POS",
+     "POS system",
      "Moving POS"
     ]
    },
    "tags": [
-    "برنامج كاشير",
-    "برنامج كاشير مطعم",
-    "برنامج كاشير كافيه",
-    "نظام كاشير",
-    "نظام كاشير مطاعم",
-    "نظام نقاط البيع",
-    "نظام نقاط البيع POS",
-    "POS",
     "restaurant POS",
+    "POS system",
+    "restaurant POS system",
+    "cafe POS",
+    "point of sale",
     "Moving POS",
-    "إدارة مطاعم",
-    "تكلفة الأكل",
+    "POS buyer's guide",
+    "restaurant management",
+    "food cost",
+    "recipe costing",
+    "kitchen display system",
     "Devya"
    ],
    "hashtags": [
-    "#برنامج_كاشير",
+    "#RestaurantPOS",
     "#BuildWithDevya",
-    "#مطاعم"
+    "#Restaurants"
    ],
    "description": {
     "lead": [
-     "برنامج كاشير للمطاعم والكافيهات: سبعة أسئلة لازم تسألها لأي شركة قبل ما تمضي معاها.",
-     "النت لما يقطع، شاشة المطبخ، المخزون بالـ recipe، الفروع، الطلبات الأونلاين، الولاء، والتسعير الكامل. ومثال حقيقي: Moving POS في سلسلة فيها 25 فرع."
+     "Restaurant POS buyer's guide: seven questions to ask any vendor before you sign.",
+     "What happens when the internet drops, the kitchen screen, stock by recipe, branches, online orders, loyalty and the full price. With a real example: Moving POS in a 25-branch chain."
     ],
-    "projectLabel": "Moving POS (اطلب demo)",
-    "en": "Buying a restaurant POS in Egypt or the Gulf: seven questions to ask any vendor, with a real 25-branch Moving POS deployment as the example.",
+    "projectLabel": "Moving POS (book a demo)",
     "body": [
-     "الأسئلة السبعة قبل ما تشتري برنامج كاشير:",
-     "1. لما النت يقطع، الكاشير بيكمل والطلبات بتتحفظ؟",
-     "2. الطلب بيوصل شاشة المطبخ في قد إيه؟",
-     "3. المخزون بيتخصم بالـ recipe ولا بالصنف؟",
-     "4. المنيو والأسعار والتقارير لكل الفروع من مكان واحد؟",
-     "5. فيه موقع طلبات خاص بيك من غير عمولة؟",
-     "6. الولاء جُوّا الكاشير، بكارت في الـ wallet؟",
-     "7. السعر الكامل مكتوب (كل الأجهزة والـ modules والـ setup والتدريب)؟ والداتا بتخرج معاك لو مشيت؟"
+     "The seven questions to ask before you buy a POS:",
+     "1. When the internet drops, does the till keep going and are orders saved?",
+     "2. How fast does an order reach the kitchen screen?",
+     "3. Is stock deducted by recipe, or by item?",
+     "4. Are the menu, prices and reports for every branch run from one place?",
+     "5. Do you get your own ordering site, with no commission?",
+     "6. Is loyalty built into the till, with a card in the phone's wallet?",
+     "7. Is the full price in writing (every device, module, setup and training)? And does your data leave with you if you go?"
     ]
    },
    "thumbnail": {
-    "kicker": "برنامج كاشير",
-    "title": "اسأل *السبعة*\nقبل ما تشتري",
+    "kicker": "Restaurant POS",
+    "title": "Ask *all seven*\nbefore you buy",
     "glyph": "receipt",
     "lines": [
      "ORDER #1042 · branch 7",
@@ -236,9 +234,13 @@
     "size": 96
    },
    "youtube": {
-    "id": "1lotTQKz5O4",
-    "status": "private",
-    "studio": "https://studio.youtube.com/video/1lotTQKz5O4/edit"
+    "id": null,
+    "status": "English remake not uploaded: narration needs ElevenLabs credits (2026-11-30)",
+    "arabic": {
+     "id": "1lotTQKz5O4",
+     "status": "private",
+     "studio": "https://studio.youtube.com/video/1lotTQKz5O4/edit"
+    }
    }
   },
   {
@@ -249,46 +251,49 @@
     "B07",
     "B09"
    ],
-   "lang": "ar",
+   "lang": "en",
    "playlist": "retail-tech",
    "publishAt": "2026-12-01T19:00",
    "project": "devyapos",
    "site": "https://www.devya.dev/projects/devyapos",
-   "title": "برنامج كاشير: اسأل السؤال ده قبل ما تشتري",
-   "screenTitle": "لما النت يقطع، *الكاشير* بيكمل؟",
+   "title": "Restaurant POS: Ask This Before You Buy",
+   "screenTitle": "Internet down: does the *till* keep going?",
    "keywords": {
     "ar": [
      "برنامج كاشير",
      "نظام كاشير"
     ],
     "en": [
-     "POS system",
-     "restaurant POS"
+     "restaurant POS",
+     "POS system"
     ]
    },
    "tags": [
-    "برنامج كاشير",
-    "نظام كاشير",
-    "برنامج كاشير مطعم",
-    "POS",
     "restaurant POS",
+    "POS system",
+    "offline POS",
+    "point of sale",
     "Shorts",
     "Devya"
    ],
    "hashtags": [
-    "#برنامج_كاشير",
+    "#RestaurantPOS",
     "#BuildWithDevya",
     "#Shorts"
    ],
    "description": {
     "lead": [
-     "برنامج كاشير: أول سؤال لأي شركة، لما النت يقطع إيه اللي بيحصل؟ واطلب منهم يفصلوا النت قدامك في الـ demo."
+     "Restaurant POS: the first question for any vendor is what happens when the internet drops. In the demo, ask them to unplug it in front of you."
     ]
    },
    "youtube": {
-    "id": "JEqd3478tOM",
-    "status": "private",
-    "studio": "https://studio.youtube.com/video/JEqd3478tOM/edit"
+    "id": null,
+    "status": "English remake not uploaded: narration needs ElevenLabs credits (2026-11-30)",
+    "arabic": {
+     "id": "JEqd3478tOM",
+     "status": "private",
+     "studio": "https://studio.youtube.com/video/JEqd3478tOM/edit"
+    }
    }
   },
   {
@@ -495,13 +500,13 @@
     "B12",
     "B14"
    ],
-   "lang": "ar",
+   "lang": "en",
    "playlist": "retail-tech",
    "publishAt": "2026-12-05T19:00",
    "project": "devyapos",
    "site": "https://www.devya.dev/projects/devyapos",
-   "title": "برنامج كاشير المطاعم: تكلفة الأكل الحقيقية في الـ recipe",
-   "screenTitle": "المخزون بيتخصم *بالـ recipe*؟",
+   "title": "Restaurant POS: Real Food Cost Comes From the Recipe",
+   "screenTitle": "Is stock deducted *by recipe*?",
    "keywords": {
     "ar": [
      "برنامج كاشير",
@@ -513,28 +518,32 @@
     ]
    },
    "tags": [
-    "برنامج كاشير",
-    "تكلفة الأكل",
+    "restaurant POS",
     "food cost",
     "recipe costing",
-    "نظام كاشير مطاعم",
+    "inventory by recipe",
+    "point of sale",
     "Shorts",
     "Devya"
    ],
    "hashtags": [
-    "#برنامج_كاشير",
+    "#RestaurantPOS",
     "#BuildWithDevya",
     "#Shorts"
    ],
    "description": {
     "lead": [
-     "برنامج كاشير المطاعم لازم يخصم المخزون بالـ recipe، مش بالصنف. ساعتها تعرف أنهي صنف بيكسّبك وأنهي بتبيعه بخسارة."
+     "A restaurant POS should deduct stock by recipe, not by item. Then you know which item makes you money and which one you sell at a loss."
     ]
    },
    "youtube": {
-    "id": "aGPRK9lW0EI",
-    "status": "private",
-    "studio": "https://studio.youtube.com/video/aGPRK9lW0EI/edit"
+    "id": null,
+    "status": "English remake not uploaded: narration needs ElevenLabs credits (2026-11-30)",
+    "arabic": {
+     "id": "aGPRK9lW0EI",
+     "status": "private",
+     "studio": "https://studio.youtube.com/video/aGPRK9lW0EI/edit"
+    }
    }
   },
   {
@@ -644,45 +653,44 @@
     "B21",
     "B22"
    ],
-   "lang": "ar",
+   "lang": "en",
    "playlist": "retail-tech",
    "publishAt": "2026-12-08T19:00",
    "project": "devyapos",
    "site": "https://www.devya.dev/projects/devyapos",
-   "title": "برنامج كاشير: اطلب السعر الكامل مكتوب قبل ما تمضي",
-   "screenTitle": "السعر *الكامل* مكتوب",
+   "title": "Restaurant POS: Get the Full Price in Writing",
+   "screenTitle": "The *full* price, in writing",
    "keywords": {
     "ar": [
      "برنامج كاشير",
      "نظام كاشير"
     ],
     "en": [
-     "POS pricing",
-     "restaurant POS"
+     "restaurant POS",
+     "POS pricing"
     ]
    },
    "tags": [
-    "برنامج كاشير",
-    "نظام كاشير",
-    "سعر برنامج كاشير",
-    "POS pricing",
     "restaurant POS",
+    "POS pricing",
+    "POS system",
+    "point of sale",
     "Shorts",
     "Devya"
    ],
    "hashtags": [
-    "#برنامج_كاشير",
+    "#RestaurantPOS",
     "#BuildWithDevya",
     "#Shorts"
    ],
    "description": {
     "lead": [
-     "برنامج كاشير: فيه أنظمة بتحاسبك على كل جهاز وكل module. اطلب السعر الكامل مكتوب، لفرع واحد ولكل الفروع."
+     "Restaurant POS pricing: some systems charge per device and per module. Ask for the full price in writing, for one branch and for all of them."
     ]
    },
    "youtube": {
     "id": null,
-    "status": "not uploaded: YouTube's daily upload limit (2026-11-28); upload after the reset or the channel's one-time verification"
+    "status": "English remake not made: narration needs ElevenLabs credits (2026-11-30). The Arabic cut was never uploaded"
    }
   },
   {

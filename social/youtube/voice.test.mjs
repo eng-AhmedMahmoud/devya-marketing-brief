@@ -3,13 +3,66 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { applyLexicon, mapBack, quotaPlan, synthesize, subscription, apiKey, takeKey, QuotaExceeded, SETTINGS, MODEL, RESERVE } from './voice.mjs';
-import { skeleton, near, wordScore, pcm16k, voiceProfile, registerOutliers, heavyStretches } from './voicecheck.mjs';
+import { applyLexicon, mapBack, quotaPlan, synthesize, subscription, apiKey, takeKey, voiceState, loadLexicon, QuotaExceeded, SETTINGS, MODEL, RESERVE, DEFAULT_LANG, VOICE_STATES } from './voice.mjs';
+import { skeleton, near, wordScore, pcm16k, voiceProfile, registerOutliers, heavyStretches, listenPicks } from './voicecheck.mjs';
+import { loadRegistry } from './youtube.mjs';
 
 const json = (body, { status = 200, headers = {} } = {}) => ({ ok: status < 400, status, headers: { get: (k) => headers[k] ?? null }, json: async () => body, text: async () => JSON.stringify(body) });
+
+test('English is the default voice; each language has its own voice state outside the repo', () => {
+  assert.equal(DEFAULT_LANG, 'en');
+  assert.match(VOICE_STATES.en, /\.config\/devya-social\/youtube\/voice\.en\.json$/);
+  const dir = mkdtempSync(join(tmpdir(), 'devya-voice-'));
+  try {
+    const en = join(dir, 'en.json'), ar = join(dir, 'ar.json');
+    writeFileSync(en, JSON.stringify({ voice_id: 'EN-VOICE', model: 'eleven_v4' }));
+    writeFileSync(ar, JSON.stringify({ voice_id: 'AR-VOICE' }));
+    assert.deepEqual(voiceState({ VOICE_STATE_EN: en, VOICE_STATE_AR: ar }), { voiceId: 'EN-VOICE', model: 'eleven_v4', lang: 'en' });
+    assert.equal(voiceState({ VOICE_STATE_EN: en, VOICE_STATE_AR: ar }, 'ar').voiceId, 'AR-VOICE');
+    // VOICE_STATE still names the Arabic voice (the kit's variable), never the English one.
+    assert.equal(voiceState({ VOICE_STATE: ar, VOICE_STATE_EN: en }, 'ar').voiceId, 'AR-VOICE');
+    assert.equal(voiceState({ VOICE_STATE: ar, VOICE_STATE_EN: en }, 'en').voiceId, 'EN-VOICE');
+    assert.throws(() => voiceState({ VOICE_STATE_EN: join(dir, 'none.json') }, 'en'), /no en voice state/);
+    assert.throws(() => voiceState({}, 'fr'), /no voice for language "fr"/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('an English take skips spellings written in Arabic letters; an Arabic take keeps them', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'devya-lex-'));
+  try {
+    const kit = join(dir, 'kit.json');
+    writeFileSync(kit, JSON.stringify({ words: { render: 'ريندر', '// note': '', deploy: 'ديبلوي' } }));
+    const en = loadLexicon({ CATALYST_LEXICON: kit }, 'en'), ar = loadLexicon({ CATALYST_LEXICON: kit }, 'ar');
+    assert.equal(en.render, undefined);
+    assert.equal(ar.render, 'ريندر');
+    assert.equal(en['CLAUDE.md'], 'Claude dot md');
+    assert.equal(en['200'], undefined, 'the repo lexicon says 200 in Arabic');
+    assert.equal(ar['200'], 'مِيتِين');
+    assert.ok(Object.values(en).every((v) => !/[ء-ي]/.test(v)));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('every English episode has a script in English', async () => {
+  const { readFileSync } = await import('node:fs');
+  const reg = loadRegistry();
+  for (const ep of reg.episodes.filter((e) => e.kind === 'long')) {
+    const s = JSON.parse(readFileSync(new URL(ep.script, import.meta.url), 'utf8'));
+    assert.equal(s.lang, ep.lang, `${ep.slug}: script ${s.lang}, episode ${ep.lang}`);
+    if (ep.lang === 'en') assert.ok(s.beats.every((b) => !/[ء-ي]/.test(b.text)), `${ep.slug}: Arabic letters in an English script`);
+  }
+  for (const sh of reg.episodes.filter((e) => e.kind === 'short')) assert.equal(sh.lang, reg.episodes.find((e) => e.slug === sh.parent).lang, `${sh.slug}: not in its long-form's language`);
+});
+
+test('the gate listens to beats spread over the whole video, long enough to hear', () => {
+  const beats = Array.from({ length: 40 }, (_, i) => ({ id: `B${i}`, t0: i * 12, t1: i * 12 + (i === 0 ? 1.5 : 10) }));
+  const picks = listenPicks(beats, 4);
+  assert.deepEqual(picks.map((b) => b.id), ['B1', 'B14', 'B26', 'B39']);
+  assert.equal(listenPicks(beats.slice(0, 2), 4).length, 1);
+  assert.equal(listenPicks([], 4).length, 0);
+});
 
 test('the lexicon respells whole words only, and timings map back onto the script', () => {
   const lex = { 'CLAUDE.md': 'Claude dot md', env: 'dot env', '443': 'four forty-three' };
@@ -57,7 +110,9 @@ test('a take is requested with the approved voice settings, context and timestam
     req = { url, body: JSON.parse(init.body), headers: init.headers };
     return json({ audio_base64: Buffer.from('mp3').toString('base64'), alignment: { characters: [...text], character_start_times_seconds: [...text].map((_, i) => i * 0.1), character_end_times_seconds: [...text].map((_, i) => i * 0.1 + 0.1) } }, { headers: { 'request-id': 'r1' } });
   };
-  const t = await synthesize({ key: 'k', voiceId: 'VOICE', model: MODEL, text, previous: 'قبل', next: 'بعد', fetchImpl });
+  await synthesize({ key: 'k', voiceId: 'VOICE', model: MODEL, text, fetchImpl });
+  assert.equal(req.body.language_code, 'en', 'English unless the episode says otherwise');
+  const t = await synthesize({ key: 'k', voiceId: 'VOICE', model: MODEL, text, previous: 'قبل', next: 'بعد', lang: 'ar', fetchImpl });
   assert.match(req.url, /\/v1\/text-to-speech\/VOICE\/with-timestamps\?output_format=mp3_44100_192$/);
   assert.deepEqual(req.body.voice_settings, SETTINGS);
   assert.equal(req.body.model_id, 'eleven_v4');

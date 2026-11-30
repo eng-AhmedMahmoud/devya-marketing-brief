@@ -2,8 +2,9 @@
 // Makes a YouTube episode end to end, one stage at a time:
 //
 //   node produce.mjs quota                     the voice account's credits (never the key)
-//   node produce.mjs narrate <slug> [--only B03,B07] [--dry-run]
-//        takes in the cloned voice for every beat whose text changed (quota checked first)
+//   node produce.mjs narrate <slug> [--only B03,B07] [--dry-run] [--reserve <credits>]
+//        takes in the cloned voice for every beat whose text changed (quota checked first;
+//        --reserve lowers the credits kept back for the account's other work, for one run)
 //   node produce.mjs check <slug>              word check (Whisper) and tone check of every take
 //   node produce.mjs render <slug>             slides, sound, video, captions, chapters,
 //                                              thumbnail and metadata, for the long-form and its Shorts
@@ -15,20 +16,22 @@
 // <slug> is a long-form episode in episodes.json; its Shorts are built and
 // gated with it. Big files go to build/ (git-ignored); what is uploaded with
 // the video and kept as the record goes to out/<slug>/ (metadata.json,
-// captions.ar.srt, thumbnail.png, review.md).
+// captions.<lang>.srt, thumbnail.png, review.md). An episode's `lang` (en or
+// ar) picks the voice, the spellings, Whisper's language and the captions.
 // Exit codes: 1 a check failed, 8 the voice quota would need paying for.
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, statSync, appendFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, statSync, appendFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { loadRegistry, composeDescription, episodeProblems, YT_DIR, stamp, chapterProblems } from './youtube.mjs';
 import { apiKey, voiceState, loadLexicon, applyLexicon, mapBack, takeKey, subscription, quotaPlan, synthesize, QuotaExceeded, RESERVE } from './voice.mjs';
-import { heardCheck, pcm16k, voiceProfile, registerOutliers, heavyStretches } from './voicecheck.mjs';
+import { heardCheck, heardInVideo, pcm16k, voiceProfile, registerOutliers, heavyStretches, HEARD_IN_VIDEO } from './voicecheck.mjs';
 import { longForm, shortForm, segments, toSrt, cueProblems, MIN_STATE, END_CARD } from './timeline.mjs';
 import { slideHtml, applyState, thumbnailHtml, layoutProblems, SIZES } from './slides.mjs';
-import { decode, writeWav, layNarration, mixVideo, soundProblems, RATE } from './mix.mjs';
+import { decode, writeWav, layNarration, mixVideo, soundProblems, speechLevel, pauseContrast, RATE } from './mix.mjs';
 import { probe } from '../render/audio.mjs';
 import { brandProblems } from '../render/brand-check.mjs';
 import { offBrandColours } from '../render/brand.mjs';
@@ -48,7 +51,12 @@ const flag = (n) => args.includes(n);
 const reg = loadRegistry();
 const episode = (s) => reg.episodes.find((e) => e.slug === s) || die(`no episode "${s}" in episodes.json`);
 const shortsOf = (s) => reg.episodes.filter((e) => e.kind === 'short' && e.parent === s);
-const loadScript = (ep) => JSON.parse(readFileSync(join(HERE, ep.script), 'utf8'));
+function loadScript(ep) {
+  const script = JSON.parse(readFileSync(join(HERE, ep.script), 'utf8'));
+  if (script.lang !== ep.lang) die(`${ep.slug}: the script is in "${script.lang}" but episodes.json says "${ep.lang}"`);
+  return script;
+}
+const captionsFile = (ep) => `captions.${ep.lang}.srt`;
 function die(msg, code = 1) { console.error(msg); process.exit(code); }
 const dirs = (s) => { const b = join(BUILD, s), o = join(OUT, s); for (const d of [b, o]) mkdirSync(d, { recursive: true }); return { b, o }; };
 const ff = (a) => { const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-y', ...a], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }); if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.split('\n').slice(-5).join(' ')}`); return r.stderr; };
@@ -61,22 +69,24 @@ async function narrate(s) {
   const script = loadScript(ep);
   const { b } = dirs(s);
   mkdirSync(join(b, 'takes'), { recursive: true });
-  const lex = loadLexicon();
-  const v = voiceState();
+  const lex = loadLexicon(process.env, ep.lang);
+  const v = voiceState(process.env, ep.lang);
+  const reserve = opt('--reserve') != null ? Number(opt('--reserve')) : RESERVE;
+  if (!Number.isInteger(reserve) || reserve < 0) die(`--reserve takes a whole number of credits, not "${opt('--reserve')}"`);
   const only = new Set((opt('--only') || '').split(',').filter(Boolean));
   const sent = script.beats.map((bt) => applyLexicon(bt.text, { ...lex, ...(bt.lex || {}) }));
   const todo = script.beats.map((bt, i) => ({ bt, i, s: sent[i], key: takeKey(sent[i].sent, v.voiceId, v.model) }))
     .filter(({ bt, key }) => (only.size ? only.has(bt.id) : readJson(join(b, 'takes', `${bt.id}.json`))?.key !== key));
   const needed = todo.reduce((n, t) => n + t.s.sent.length, 0);
   const key = apiKey();
-  const plan = quotaPlan(await subscription(key), needed);
-  console.log(`${s}: ${todo.length} of ${script.beats.length} takes to render, ${needed.toLocaleString()} characters; account has ${plan.remaining.toLocaleString()} left (reserve ${RESERVE.toLocaleString()}), resets ${plan.resets}`);
+  const plan = quotaPlan(await subscription(key), needed, reserve);
+  console.log(`${s} (${ep.lang}): ${todo.length} of ${script.beats.length} takes to render, ${needed.toLocaleString()} characters; account has ${plan.remaining.toLocaleString()} left (reserve ${reserve.toLocaleString()}${reserve !== RESERVE ? `, lowered from ${RESERVE.toLocaleString()} for this run` : ''}), resets ${plan.resets}`);
   if (!plan.ok) throw new QuotaExceeded(plan);
   if (flag('--dry-run') || !todo.length) return;
   let used = 0;
   for (const { bt, i, s: snt, key: k } of todo) {
     const prev = i ? sent[i - 1].sent : undefined, next = i + 1 < sent.length ? sent[i + 1].sent : undefined;
-    const t = await synthesize({ key, voiceId: v.voiceId, model: v.model, text: snt.sent, previous: prev, next, lang: script.lang || 'ar' });
+    const t = await synthesize({ key, voiceId: v.voiceId, model: v.model, text: snt.sent, previous: prev, next, lang: ep.lang });
     const mapped = t.starts ? mapBack(bt.text, snt.spans, t.starts, t.ends) : { starts: null, ends: null };
     writeFileSync(join(b, 'takes', `${bt.id}.mp3`), t.audio);
     writeFileSync(join(b, 'takes', `${bt.id}.json`), JSON.stringify({ text: bt.text, sent: snt.sent, key: k, requestId: t.requestId, chars: snt.sent.length, starts: mapped.starts, ends: mapped.ends, at: new Date().toISOString() }));
@@ -126,7 +136,7 @@ function check(s) {
   for (const bt of script.beats) {
     const meta = readJson(join(b, 'takes', `${bt.id}.json`));
     const cached = prev.words[bt.id];
-    words[bt.id] = cached && cached.key === meta.key ? cached : { key: meta.key, ...heardCheck(bt.text, join(b, 'clips16', `${bt.id}.wav`)) };
+    words[bt.id] = cached && cached.key === meta.key ? cached : { key: meta.key, ...heardCheck(bt.text, join(b, 'clips16', `${bt.id}.wav`), ep.lang) };
     profiles[bt.id] = voiceProfile(pcm16k(join(b, 'clips16', `${bt.id}.wav`)));
     if (!words[bt.id].ok) console.log(`${bt.id} words ${(words[bt.id].score * 100).toFixed(0)}% missing ${words[bt.id].missed.slice(0, 8).join(' ')} | heard: ${words[bt.id].heard.slice(0, 200)}`);
   }
@@ -222,7 +232,7 @@ async function renderLong(browser, ep, script, takes) {
   const mix = mixVideo({ slug: ep.slug, narration, duration: tl.duration, speech: tl.placed.beats.map((p) => [p.t0, p.t1]), out: join(b, 'mix.wav') });
   const segs = segments(tl.states, tl.duration);
   encode({ segs, files, audio: join(b, 'mix.wav'), duration: tl.duration, out: join(b, 'video.mp4'), tmp: frames });
-  writeFileSync(join(o, 'captions.ar.srt'), toSrt(tl.cues));
+  writeFileSync(join(o, captionsFile(ep)), toSrt(tl.cues));
   writeFileSync(join(b, 'render.json'), JSON.stringify({ at: new Date().toISOString(), duration: tl.duration, speechEnd: tl.speechEnd, chapters: tl.chapters, mix, problems: tl.problems, segs: segs.map((x) => ({ t: x.t, dur: x.dur, slide: x.slide, key: stateKey(x), file: files.get(stateKey(x)), beat: x.beat })), beats: tl.placed.beats.map(({ id, t0, t1 }) => ({ id, t0, t1 })) }, null, 1));
   console.log(`${ep.slug}: ${stamp(tl.duration)} video, ${segs.length} screen states, ${tl.chapters.length} chapters, ${tl.cues.length} captions; ${mix.I} LUFS, bed "${mix.title}"`);
   return { tl, mix };
@@ -247,7 +257,7 @@ async function renderShort(browser, ep, parent, script, takes) {
   const mix = mixVideo({ slug: ep.slug, narration, duration: sf.duration, speech: sf.placed.beats.map((p) => [p.t0, p.t1]), out: join(b, 'mix.wav') });
   const segs = segments(states, sf.duration);
   encode({ segs, files, audio: join(b, 'mix.wav'), duration: sf.duration, out: join(b, 'video.mp4'), tmp: frames });
-  writeFileSync(join(o, 'captions.ar.srt'), toSrt(sf.cues));
+  writeFileSync(join(o, captionsFile(ep)), toSrt(sf.cues));
   writeFileSync(join(b, 'render.json'), JSON.stringify({ at: new Date().toISOString(), duration: sf.duration, mix, problems: sf.problems, segs: segs.map((x) => ({ t: x.t, dur: x.dur, slide: x.slide, key: stateKey(x), file: files.get(stateKey(x)) })), beats: sf.placed.beats.map(({ id, t0, t1 }) => ({ id, t0, t1 })) }, null, 1));
   console.log(`${ep.slug}: ${sf.duration.toFixed(1)} s Short, ${segs.length} frames states, ${sf.cues.length} captions; ${mix.I} LUFS`);
   return { sf, mix };
@@ -275,7 +285,7 @@ function metadata(ep, { duration, chapters = null, mix, parentId = null }) {
     description: composeDescription(ep, { chapters, parentId, music: ytMusic(mix) }),
     tags: ep.tags, playlist: { key: ep.playlist, title: playlist.title }, publishAt: ep.publishAt, timezone: reg.timezone,
     category: 'Education', language: ep.lang, madeForKids: false, duration: +duration.toFixed(2), chapters,
-    captions: 'captions.ar.srt', thumbnail: ep.kind === 'long' ? 'thumbnail.png' : null,
+    captions: captionsFile(ep), thumbnail: ep.kind === 'long' ? 'thumbnail.png' : null,
     video: `social/youtube/build/${ep.slug}/video.mp4`, music: ytMusic(mix), voiceCredits: credits,
   };
   writeFileSync(join(o, 'metadata.json'), JSON.stringify(m, null, 2) + '\n');
@@ -373,11 +383,24 @@ function gateOne(ep, { script, isShort }) {
   if (sync.problems.length) fails.push(...sync.problems);
   notes.push(`sync: ${sync.checked} screen changes sampled, picture on the new state at each; longest still screen ${still.toFixed(1)} s`);
   // Sound.
-  const sound = soundProblems(video, r.mix, { duration: r.duration, endCard: isShort ? 0 : END_CARD });
+  const speech = r.beats.map((x) => [x.t0, x.t1]);
+  const sound = soundProblems(video, r.mix, { duration: r.duration, endCard: isShort ? 0 : END_CARD, speech });
   fails.push(...sound);
-  notes.push(`sound: ${r.mix.I} LUFS, true peak ${r.mix.TP} dBTP, music "${r.mix.title}" (${r.mix.licence}) ${r.mix.bedUnderSpeech != null ? `${(r.mix.voiceLevel - r.mix.bedUnderSpeech).toFixed(0)} LU under the voice` : ''}`);
+  const heard = speechLevel(video, speech);
+  const pc = pauseContrast(video, speech);
+  notes.push(`sound: ${r.mix.I} LUFS, true peak ${r.mix.TP} dBTP; voice measured in the video at ${heard} LUFS inside the speech, ${pc ? `${(pc.speech - pc.pauses).toFixed(0)} LU over the pauses between sentences` : 'too few pauses to compare'}; music "${r.mix.title}" (${r.mix.licence}) ${heard != null && r.mix.bedUnderSpeech != null ? `${(heard - r.mix.bedUnderSpeech).toFixed(0)} LU under it` : 'not measured under it'}`);
+  // Listen: the voice heard in the video's own sound, not just in the takes.
+  const tmp = mkdtempSync(join(tmpdir(), 'devya-yt-listen-'));
+  try {
+    const texts = Object.fromEntries(script.beats.map((bt) => [bt.id, bt.text]));
+    const heardBeats = heardInVideo(video, r.beats, texts, { lang: ep.lang, n: isShort ? 2 : 4, tmp });
+    const deaf = heardBeats.filter((x) => !x.ok);
+    if (!heardBeats.length) fails.push('listen: no beat long enough to hear in the video');
+    for (const x of deaf) fails.push(`listen: the voice is not heard in the video at ${stamp(x.t0)} (${x.id}: ${(x.score * 100).toFixed(0)}% of its words, min ${HEARD_IN_VIDEO * 100}%; heard "${x.heard.slice(0, 80)}")`);
+    notes.push(`listen: ${heardBeats.map((x) => `${x.id} at ${stamp(x.t0)} ${(x.score * 100).toFixed(0)}%`).join(', ')} of their words heard by Whisper in the video's own sound (unprompted, min ${HEARD_IN_VIDEO * 100}%)`);
+  } finally { rmSync(tmp, { recursive: true, force: true }); }
   // Captions.
-  const srt = existsSync(join(o, 'captions.ar.srt')) ? readFileSync(join(o, 'captions.ar.srt'), 'utf8') : '';
+  const srt = existsSync(join(o, captionsFile(ep))) ? readFileSync(join(o, captionsFile(ep)), 'utf8') : '';
   const cues = srt.trim().split(/\n\n+/).filter(Boolean).map((blk) => {
     const [, time, ...text] = blk.split('\n');
     const [a, z] = time.split(' --> ').map((x) => { const [h, m, s] = x.replace(',', '.').split(':'); return +h * 3600 + +m * 60 + +s; });

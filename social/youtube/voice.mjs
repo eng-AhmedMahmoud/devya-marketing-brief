@@ -1,16 +1,21 @@
-// Narration in the developer's cloned voice: his Professional Voice Clone on
-// ElevenLabs, the same voice, model and settings as the Catalyst lesson kit
-// (Catalystsw/lesson-video-kit: tts_eleven.py, VOICE-SETUP.md).
+// Narration in the developer's cloned voice on ElevenLabs, with the model and
+// settings of the Catalyst lesson kit (Catalystsw/lesson-video-kit:
+// tts_eleven.py, VOICE-SETUP.md).
 //
 //   account   the Devya Solutions ElevenLabs account. Its API key is read from
 //             the macOS Keychain (service "Devya Solutions ElevenLabs") or
 //             ELEVENLABS_API_KEY; it is never printed, logged or written.
-//   voice     the PVC id from the kit's voice state file (VOICE_STATE, default
-//             ~/Projects/catalyst/_internal/video/voice/voice.constra.json), so
-//             no voice id lives in this public repo.
-//   model     eleven_v4, language ar, stability 0.5, similarity 0.85, speaker
-//             boost, clone strength 0.3: the raw professional voice the
-//             developer approved ("perfect"), no pitch or tone processing.
+//   language  English is the channel's language (developer, 2026-11-30); an
+//             episode's `lang` picks the voice, the language code sent and the
+//             spellings. Arabic stays for the episodes still in Arabic.
+//   voice     one voice state file per language, outside this public repo, so
+//             no voice id lives here: English VOICE_STATE_EN (default
+//             ~/.config/devya-social/youtube/voice.en.json), Arabic
+//             VOICE_STATE_AR or VOICE_STATE (default the kit's
+//             ~/Projects/catalyst/_internal/video/voice/voice.constra.json).
+//   model     eleven_v4, stability 0.5, similarity 0.85, speaker boost, clone
+//             strength 0.3: the raw professional voice the developer approved
+//             ("perfect"), no pitch or tone processing.
 //
 // Each beat is one take with character timings (with-timestamps), and the
 // neighbouring beats go as previous/next text so the joins sound like one
@@ -28,7 +33,13 @@ import { YT_DIR } from './youtube.mjs';
 
 export const API = 'https://api.elevenlabs.io';
 export const KEYCHAIN_SERVICE = 'Devya Solutions ElevenLabs';
-export const DEFAULT_VOICE_STATE = join(homedir(), 'Projects/catalyst/_internal/video/voice/voice.constra.json');
+export const LANGS = ['en', 'ar'];
+export const DEFAULT_LANG = 'en';
+export const VOICE_STATES = {
+  en: join(homedir(), '.config/devya-social/youtube/voice.en.json'),
+  ar: join(homedir(), 'Projects/catalyst/_internal/video/voice/voice.constra.json'),
+};
+export const DEFAULT_VOICE_STATE = VOICE_STATES[DEFAULT_LANG];
 export const DEFAULT_LEXICON = join(homedir(), 'Projects/catalyst/_internal/video/lessons/lexicon.json');
 export const SETTINGS = { stability: 0.5, similarity_boost: 0.85, use_speaker_boost: true, clone_strength: 0.3 };
 export const MODEL = 'eleven_v4';
@@ -52,23 +63,29 @@ export function apiKey(env = process.env) {
   return r.stdout.trim();
 }
 
-export function voiceState(env = process.env) {
-  const f = env.VOICE_STATE || DEFAULT_VOICE_STATE;
-  if (!existsSync(f)) throw new Error(`no voice state at ${f} (set VOICE_STATE to the kit's voice json)`);
+// The voice for a language: { voiceId, model, lang }.
+export function voiceState(env = process.env, lang = DEFAULT_LANG) {
+  if (!LANGS.includes(lang)) throw new Error(`no voice for language "${lang}" (${LANGS.join(', ')})`);
+  const name = `VOICE_STATE_${lang.toUpperCase()}`;
+  const f = env[name] || (lang === 'ar' && env.VOICE_STATE) || VOICE_STATES[lang];
+  if (!existsSync(f)) throw new Error(`no ${lang} voice state at ${f} (set ${name} to a json with the voice_id)`);
   const v = JSON.parse(readFileSync(f, 'utf8'));
   if (!v.voice_id) throw new Error(`${f} has no voice_id`);
-  return { voiceId: v.voice_id, model: v.model || MODEL };
-}
-
-// Spellings sent to the voice: the kit's shared lexicon (if present) and this
-// repo's own (social/youtube/lexicon.json), with a beat's `lex` on top.
-// Comment keys start with "//".
-export function loadLexicon(env = process.env) {
-  const read = (f) => (existsSync(f) ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(f, 'utf8')).words || {}).filter(([k, v]) => !k.startsWith('//') && v)) : {});
-  return { ...read(env.CATALYST_LEXICON || DEFAULT_LEXICON), ...read(join(YT_DIR, 'lexicon.json')) };
+  return { voiceId: v.voice_id, model: v.model || MODEL, lang };
 }
 
 const AR = 'ء-ْـ';
+const hasArabic = (s) => new RegExp(`[${AR}]`).test(s);
+
+// Spellings sent to the voice: the kit's shared lexicon (if present) and this
+// repo's own (social/youtube/lexicon.json), with a beat's `lex` on top.
+// Comment keys start with "//". An English take skips spellings written in
+// Arabic letters (the kit's lexicon is for Egyptian narration).
+export function loadLexicon(env = process.env, lang = DEFAULT_LANG) {
+  const read = (f) => (existsSync(f) ? Object.fromEntries(Object.entries(JSON.parse(readFileSync(f, 'utf8')).words || {}).filter(([k, v]) => !k.startsWith('//') && v && (lang === 'ar' || !hasArabic(v)))) : {});
+  return { ...read(env.CATALYST_LEXICON || DEFAULT_LEXICON), ...read(join(YT_DIR, 'lexicon.json')) };
+}
+
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // -> { sent, spans: [[scriptStart, scriptEnd, sentStart, sentEnd]] }
@@ -120,7 +137,7 @@ export function quotaPlan(sub, needed, reserve = RESERVE) {
 }
 
 // One take with timestamps. Returns { audio: Buffer, starts, ends, requestId }.
-export async function synthesize({ key, voiceId, model, text, previous, next, lang = 'ar', fetchImpl = fetch }) {
+export async function synthesize({ key, voiceId, model, text, previous, next, lang = DEFAULT_LANG, fetchImpl = fetch }) {
   const body = { text, model_id: model, language_code: lang, voice_settings: SETTINGS, ...(previous ? { previous_text: previous } : {}), ...(next ? { next_text: next } : {}) };
   for (let attempt = 1; ; attempt++) {
     const r = await fetchImpl(`${API}/v1/text-to-speech/${voiceId}/with-timestamps?output_format=${FORMAT}`, {
