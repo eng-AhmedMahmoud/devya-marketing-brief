@@ -56,7 +56,7 @@ function body(slide) {
   }
 }
 
-const BASE_CSS = `${FONTS}
+export const BASE_CSS = `${FONTS}
 ${THEME_CSS}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;background:var(--bg);color:var(--fg);overflow:hidden}
@@ -200,14 +200,20 @@ export async function layoutProblems(page) {
 }
 const document_caption = () => 'سطر تجريبي للترجمة\nسطر تاني أطول شوية من الأول';
 
-// The thumbnail: a short headline, a kicker and a glyph, black and silver.
-export function thumbnailHtml(t, { lang = 'ar' } = {}) {
-  const dir = lang === 'ar' ? 'rtl' : 'ltr';
-  const glyph = {
-    terminal: `<div class="win term" dir="ltr"><div class="bar"><i></i><i></i><i></i><span>zsh</span></div><div class="tl">${(t.lines || []).map((l) => `<div class="${l.startsWith('$ ') ? 'cmd' : 'out'}">${l.startsWith('$ ') ? `<span class="p">$</span> ${esc(l.slice(2))}` : esc(l)}</div>`).join('')}</div></div>`,
+// A thumbnail's glyph: a terminal, a receipt or a stack of boxes, from t.lines.
+// The playlist covers (covers.mjs) draw the same glyphs.
+export function glyphHtml(t) {
+  return {
+    terminal: `<div class="win term" dir="ltr"><div class="bar"><i></i><i></i><i></i><span>${esc(t.file || 'zsh')}</span></div><div class="tl">${(t.lines || []).map((l) => `<div class="${l.startsWith('$ ') ? 'cmd' : 'out'}">${l.startsWith('$ ') ? `<span class="p">$</span> ${esc(l.slice(2))}` : esc(l)}</div>`).join('')}</div></div>`,
     receipt: `<div class="receipt" dir="ltr">${(t.lines || []).map((l) => `<div>${esc(l)}</div>`).join('')}</div>`,
     stack: `<div class="stack" dir="ltr">${(t.lines || []).map((l) => `<div>${esc(l)}</div>`).join('')}</div>`,
   }[t.glyph] || '';
+}
+
+// The thumbnail: a short headline, a kicker and a glyph, black and silver.
+export function thumbnailHtml(t, { lang = 'ar' } = {}) {
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const glyph = glyphHtml(t);
   return `<!doctype html><html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><style>:root{${CSS_VARS}}${BASE_CSS}
 header{top:40px;left:48px}
 .tw{position:absolute;inset:0;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;padding:110px 56px 56px;gap:40px}

@@ -42,6 +42,17 @@ export const KINDS = ['long', 'short'];
 export const SLOT = '19:00';
 // What YouTube refuses in a title or description.
 const FORBIDDEN = /[<>]/;
+// No frontend topics on the channel (the developer, 2026-11-30): no episode,
+// Short or playlist about frontend work (the Catalyst "Frontend Mastery"
+// course, React, CSS, UI frameworks). Checked on what a viewer sees: titles,
+// tags, keywords, hooks, screen titles, thumbnails and playlist covers.
+export const FRONTEND_TOPIC = /front[\s-]?end|frontend mastery|\breact(\.?js)?\b|\bvue(\.?js)?\b|\bangular\b|\bsvelte\b|\btailwind|\bcss\b|\bhtml\b|\bui\/ux\b|\bweb design\b|فرونت|فرنت ?اند|واجهات المستخدم/i;
+export const frontendHit = (...texts) => texts.flat(Infinity).filter((t) => typeof t === 'string').map((t) => t.match(FRONTEND_TOPIC)?.[0]).find(Boolean) || null;
+// Playlist titles and descriptions are English (the developer, 2026-11-30).
+const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+export const PLAYLIST_TITLE_MAX = 150;
+export const COVER_GLYPHS = ['terminal', 'receipt', 'stack'];
+const YT_VIDEO_ID = /^[\w-]{11}$/;
 
 const LABEL = {
   ar: { project: 'المشروع', site: 'Devya', contact: 'تواصل معانا', full: 'الفيديو الكامل', chapters: 'الفصول' },
@@ -161,6 +172,8 @@ export function episodeProblems(ep, reg, { chapters = null, duration = null, mus
   if (!keywordLed(title.slice(0, TITLE_VISIBLE), kw)) out.push(`the first ${TITLE_VISIBLE} characters of the title name none of the keywords`);
   for (const p of namingProblems(title)) out.push(`title: ${p}`);
   if (/vercel\.app|now\.sh/i.test(JSON.stringify(ep))) out.push('a Vercel URL (Vercel is banned)');
+  const fe = frontendHit(title, ep.screenTitle, ep.tags, ep.keywords?.ar, ep.keywords?.en, ep.description?.lead, ep.thumbnail?.kicker, ep.thumbnail?.title);
+  if (fe) out.push(`a frontend topic ("${fe}"): the channel carries no frontend content`);
 
   // Tags and hashtags.
   const tags = ep.tags || [];
@@ -208,6 +221,37 @@ export function youtubeProblems(reg, { built = {} } = {}) {
     if (day && seen.has(day)) out.push({ where, slug: ep.slug, msg: `two uploads on ${day} (${seen.get(day)} too): one a day` });
     seen.set(day, ep.slug);
     if (ep.publishAt && ep.publishAt.slice(11) !== (reg.slot || SLOT)) out.push({ where, slug: ep.slug, msg: `publishAt should be at the ${reg.slot || SLOT} slot` });
+  }
+  out.push(...playlistProblems(reg));
+  return out;
+}
+
+// Every playlist: an English title and description, no frontend topic, its
+// YouTube id, the lead video its cover is set on, and a cover spec covers.mjs
+// can draw (a kicker, a two-line headline, one line about the lead video, a
+// glyph).
+export function playlistProblems(reg) {
+  const out = [];
+  const add = (key, msg) => out.push({ where: `playlist ${key}`, slug: key, msg });
+  for (const [key, pl] of Object.entries(reg.playlists || {})) {
+    if (!/^[a-z0-9-]+$/.test(key)) add(key, 'key must be kebab-case');
+    if (!pl.title || pl.title.length > PLAYLIST_TITLE_MAX) add(key, `title must be 1-${PLAYLIST_TITLE_MAX} characters`);
+    if (!pl.description || pl.description.length > DESCRIPTION_MAX) add(key, `description must be 1-${DESCRIPTION_MAX} characters`);
+    if (FORBIDDEN.test(`${pl.title}${pl.description}`)) add(key, 'title or description contains < or >, which YouTube refuses');
+    if (ARABIC.test(`${pl.title}${pl.description}`)) add(key, 'title and description must be English');
+    if (!/^PL[\w-]{10,40}$/.test(pl.youtube?.id || '')) add(key, 'youtube.id must be the playlist id (PL…)');
+    if (!YT_VIDEO_ID.test(pl.lead || '')) add(key, 'lead must be the YouTube id of the video the cover is set on');
+    const c = pl.cover || {};
+    if (!c.kicker || !c.title || !c.sub) add(key, 'cover needs kicker, title and sub');
+    if (String(c.title || '').split('\n').length > 2) add(key, 'cover title is two lines at most');
+    if (!COVER_GLYPHS.includes(c.glyph)) add(key, `cover glyph must be one of ${COVER_GLYPHS.join(', ')}`);
+    if (ARABIC.test(JSON.stringify(c))) add(key, 'cover text must be English');
+    const fe = frontendHit(pl.title, pl.description, c.kicker, c.title, c.sub, c.lines);
+    if (fe) add(key, `a frontend topic ("${fe}"): the channel carries no frontend content`);
+  }
+  for (const ep of reg.episodes || []) {
+    const pl = reg.playlists?.[ep.playlist];
+    if (pl && ep.youtube?.id && pl.lead === ep.youtube.id && ep.kind !== 'long') add(ep.playlist, `lead ${ep.youtube.id} is a Short; a cover goes on a long-form`);
   }
   return out;
 }
