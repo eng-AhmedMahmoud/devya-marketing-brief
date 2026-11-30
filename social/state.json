@@ -312,6 +312,14 @@
         "by": "routine",
         "proof": "proof/2026-11-29-facebook_story.jpg"
       }
+    },
+    "2026-11-30": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7533078276852916224",
+        "at": "2026-11-30 10:04",
+        "by": "routine",
+        "proof": "proof/2026-11-30-linkedin.jpg"
+      }
     }
   }
 }
