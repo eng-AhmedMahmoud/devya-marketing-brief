@@ -349,6 +349,12 @@
         "at": "2026-11-30 19:34",
         "by": "routine",
         "proof": "proof/2026-11-30-facebook_story.jpg"
+      },
+      "instagram": {
+        "url": "https://www.instagram.com/p/DgYHBluDTku/",
+        "at": "2026-11-30 21:03",
+        "by": "routine",
+        "proof": "proof/2026-11-30-instagram.jpg"
       }
     }
   }
