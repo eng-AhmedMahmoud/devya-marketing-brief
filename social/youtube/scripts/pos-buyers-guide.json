@@ -1,330 +1,330 @@
 {
  "slug": "pos-buyers-guide",
- "lang": "ar",
- "endLine": "اطلب demo من اللينك في الوصف",
+ "lang": "en",
+ "endLine": "Book a demo: the link is in the description",
  "slides": {
   "s1": {
    "type": "hook",
-   "chapter": "المقدمة",
-   "kicker": "برنامج كاشير",
-   "title": "سبعة أسئلة *قبل* ما تشتري برنامج كاشير",
-   "sub": "للمطاعم والكافيهات، من واقع تشغيل حقيقي",
+   "chapter": "Intro",
+   "kicker": "Restaurant POS",
+   "title": "Seven questions to ask *before* you buy a POS",
+   "sub": "For restaurants and cafés, from a real deployment",
    "subKey": "sub",
    "chips": [
     {
      "k": "c1",
-     "text": "demo عشر دقايق"
+     "text": "A ten-minute demo"
     },
     {
      "k": "c2",
-     "text": "بعد شهر"
+     "text": "A month later"
     },
     {
      "k": "c3",
-     "text": "الجرد مش مظبوط"
+     "text": "Stock that won't add up"
     }
    ]
   },
   "s2": {
    "type": "flow",
-   "chapter": "المشكلة: تلاتة أنظمة",
-   "title": "تلاتة أنظمة، ولا واحد بيكلم التاني",
+   "chapter": "The problem: three systems",
+   "title": "Three systems, and none of them talk",
    "nodes": [
     {
      "k": "a",
-     "label": "الكاشير",
-     "sub": "الفواتير والوردية"
+     "label": "The till",
+     "sub": "Bills and shifts"
     },
     {
      "k": "b",
-     "label": "منيو أونلاين",
-     "sub": "أسعاره لوحدها"
+     "label": "Online menu",
+     "sub": "Its own prices"
     },
     {
      "k": "c",
-     "label": "المخزون",
-     "sub": "شيت Excel"
+     "label": "Stock",
+     "sub": "An Excel sheet"
     }
    ]
   },
   "s3": {
    "type": "bullets",
-   "chapter": "الأسئلة السبعة",
-   "title": "الأسئلة السبعة",
+   "chapter": "The seven questions",
+   "title": "The seven questions",
    "items": [
     {
      "k": "q1",
-     "text": "لما النت يقطع، إيه اللي بيحصل؟"
+     "text": "When the internet drops, what happens?"
     },
     {
      "k": "q2",
-     "text": "الطلب بيوصل المطبخ إزاي؟"
+     "text": "How does an order reach the kitchen?"
     },
     {
      "k": "q3",
-     "text": "المخزون بيتخصم بالـ *recipe*؟"
+     "text": "Is stock deducted by *recipe*?"
     },
     {
      "k": "q4",
-     "text": "الفروع بتتدار من مكان واحد؟"
+     "text": "Are branches run from one place?"
     },
     {
      "k": "q5",
-     "text": "الطلبات الأونلاين من غير عمولة؟"
+     "text": "Online orders without commission?"
     },
     {
      "k": "q6",
-     "text": "الولاء جُوّا الكاشير؟"
+     "text": "Is loyalty built into the till?"
     },
     {
      "k": "q7",
-     "text": "السعر الكامل مكتوب؟"
+     "text": "Is the full price in writing?"
     }
    ]
   },
   "s4": {
    "type": "compare",
-   "chapter": "١. لما النت يقطع",
-   "title": "١. لما النت يقطع",
+   "chapter": "1. When the internet drops",
+   "title": "1. When the internet drops",
    "left": {
     "k": "l",
-    "label": "إجابة تقلق",
+    "label": "A worrying answer",
     "items": [
      {
       "k": "l1",
-      "text": "النظام بيقف لحد ما النت يرجع"
+      "text": "The system stops until the internet is back"
      },
      {
       "k": "l2",
-      "text": "الطلبات بتتكتب على ورقة"
+      "text": "Orders get written on paper"
      }
     ]
    },
    "right": {
     "k": "r",
-    "label": "إجابة كويسة",
+    "label": "A good answer",
     "items": [
      {
       "k": "r1",
-      "text": "الكاشير بيكمل، والطلبات بتتحفظ على الجهاز"
+      "text": "The till keeps going; orders are saved on the device"
      },
      {
       "k": "r2",
-      "text": "النت يرجع، وكله يتزامن لوحده"
+      "text": "The internet returns and everything syncs by itself"
      }
     ]
    }
   },
   "s5": {
    "type": "flow",
-   "chapter": "٢. الطلب والمطبخ",
-   "title": "٢. الطلب بيوصل المطبخ إزاي؟",
+   "chapter": "2. Orders and the kitchen",
+   "title": "2. How does an order reach the kitchen?",
    "nodes": [
     {
      "k": "a",
-     "label": "الكاشير",
-     "sub": "تأكيد الطلب"
+     "label": "The till",
+     "sub": "Order confirmed"
     },
     {
      "k": "b",
-     "label": "السيرفر",
-     "sub": "لحظيًا"
+     "label": "The server",
+     "sub": "Instantly"
     },
     {
      "k": "c",
-     "label": "شاشة المطبخ",
-     "sub": "أقل من ثانية، من غير ورق"
+     "label": "Kitchen screen",
+     "sub": "Under a second, no paper"
     }
    ]
   },
   "s6": {
    "type": "flow",
-   "chapter": "٣. المخزون والـ recipe",
-   "title": "٣. المخزون بيتخصم بالـ recipe؟",
+   "chapter": "3. Stock and recipes",
+   "title": "3. Is stock deducted by recipe?",
    "nodes": [
     {
      "k": "a",
-     "label": "مانجا كبير",
-     "sub": "طلب واحد"
+     "label": "Large mango juice",
+     "sub": "One order"
     },
     {
      "k": "b",
-     "label": "الـ recipe",
-     "sub": "250g مانجا · 20g سكر · كوباية كبيرة"
+     "label": "The recipe",
+     "sub": "250g mango · 20g sugar · large cup"
     },
     {
      "k": "c",
-     "label": "المخزون",
-     "sub": "بيتخصم بالجرام"
+     "label": "Stock",
+     "sub": "Deducted by the gram"
     },
     {
      "k": "d",
-     "label": "تكلفة حقيقية",
-     "sub": "لكل صنف"
+     "label": "True cost",
+     "sub": "For every item"
     }
    ]
   },
   "s7": {
    "type": "bullets",
-   "chapter": "٤. الفروع",
-   "title": "٤. الفروع",
+   "chapter": "4. Branches",
+   "title": "4. Branches",
    "items": [
     {
      "k": "a",
-     "text": "منيو واحد لكل الفروع"
+     "text": "One menu for every branch"
     },
     {
      "k": "b",
-     "text": "الأسعار بتتغيّر من مكان واحد"
+     "text": "Prices change from one place"
     },
     {
      "k": "c",
-     "text": "تقرير لكل فرع، ولكل الفروع مع بعض"
+     "text": "A report per branch, and for all branches together"
     }
    ]
   },
   "s8": {
    "type": "stats",
-   "chapter": "٥. الطلبات الأونلاين",
-   "title": "٥. الطلبات الأونلاين",
+   "chapter": "5. Online orders",
+   "title": "5. Online orders",
    "stats": [
     {
      "k": "a",
      "value": "~25%",
-     "label": "من كل طلب delivery بتروح للتطبيق"
+     "label": "of every delivery order goes to the app"
     },
     {
      "k": "b",
      "value": "0",
-     "label": "بيانات الزبون اللي بتوصلك"
+     "label": "customer data that reaches you"
     },
     {
      "k": "c",
      "value": "1",
-     "label": "منيو متزامن مع الكاشير على موقعك"
+     "label": "menu on your own site, synced with the till"
     }
    ]
   },
   "s9": {
    "type": "bullets",
-   "chapter": "٦. الولاء",
-   "title": "٦. الولاء جُوّا الكاشير",
+   "chapter": "6. Loyalty",
+   "title": "6. Loyalty inside the till",
    "items": [
     {
      "k": "a",
-     "text": "نقاط أو tiers مربوطة بالكاشير نفسه"
+     "text": "Points or tiers tied to the till itself"
     },
     {
      "k": "b",
-     "text": "الزبون يتعرف من رقم موبايله"
+     "text": "Customers recognised by their phone number"
     },
     {
      "k": "c",
-     "text": "تعرف مين بيرجع، ومين بطّل ييجي"
+     "text": "Know who comes back, and who stopped coming"
     }
    ]
   },
   "s10": {
    "type": "compare",
-   "chapter": "٧. التسعير",
-   "title": "٧. التسعير",
+   "chapter": "7. Pricing",
+   "title": "7. Pricing",
    "left": {
     "k": "l",
-    "label": "تسعير يقلق",
+    "label": "Worrying pricing",
     "items": [
      {
       "k": "l1",
-      "text": "اشتراك على كل جهاز"
+      "text": "A subscription per device"
      },
      {
       "k": "l2",
-      "text": "كل module بفلوس لوحده"
+      "text": "Every module paid for separately"
      },
      {
       "k": "l3",
-      "text": "setup وتدريب مش في العرض"
+      "text": "Setup and training not in the quote"
      }
     ]
    },
    "right": {
     "k": "r",
-    "label": "تسعير واضح",
+    "label": "Clear pricing",
     "items": [
      {
       "k": "r1",
-      "text": "سعر للفرع"
+      "text": "One price per branch"
      },
      {
       "k": "r2",
-      "text": "كل الـ modules جُوّا السعر"
+      "text": "Every module included"
      },
      {
       "k": "r3",
-      "text": "التكلفة الكاملة مكتوبة"
+      "text": "The full cost in writing"
      }
     ]
    }
   },
   "s11": {
    "type": "stats",
-   "chapter": "مثال حقيقي: Moving POS",
-   "title": "Moving POS في التشغيل",
+   "chapter": "A real example: Moving POS",
+   "title": "Moving POS in production",
    "stats": [
     {
      "k": "a",
      "value": "25",
-     "label": "فرع في سلسلة واحدة"
+     "label": "branches in one chain"
     },
     {
      "k": "b",
      "value": "679",
-     "label": "صنف ومقاس"
+     "label": "items and sizes"
     },
     {
      "k": "c",
      "value": "<1s",
-     "label": "من الكاشير للمطبخ"
+     "label": "from till to kitchen"
     },
     {
      "k": "d",
      "value": "199",
-     "label": "جنيه للفرع في الشهر"
+     "label": "EGP per branch per month"
     }
    ],
    "source": "devya.dev/projects/devyapos"
   },
   "s12": {
    "type": "bullets",
-   "chapter": "الخلاصة",
-   "title": "اسأل السبعة",
+   "chapter": "Summary",
+   "title": "Ask all seven",
    "items": [
     {
      "k": "q1",
-     "text": "النت يقطع، والكاشير بيكمل"
+     "text": "Internet drops, the till keeps going"
     },
     {
      "k": "q2",
-     "text": "المطبخ في أقل من ثانية"
+     "text": "The kitchen in under a second"
     },
     {
      "k": "q3",
-     "text": "المخزون بالـ recipe"
+     "text": "Stock by recipe"
     },
     {
      "k": "q4",
-     "text": "الفروع من مكان واحد"
+     "text": "Branches from one place"
     },
     {
      "k": "q5",
-     "text": "طلبات أونلاين من غير عمولة"
+     "text": "Online orders without commission"
     },
     {
      "k": "q6",
-     "text": "الولاء جُوّا الكاشير"
+     "text": "Loyalty inside the till"
     },
     {
      "k": "q7",
-     "text": "السعر الكامل مكتوب"
+     "text": "The full price in writing"
     }
    ]
   }
@@ -333,22 +333,22 @@
   {
    "id": "B01",
    "slide": "s1",
-   "text": "أغلب أصحاب المطاعم بيختاروا برنامج الكاشير من demo مدته عشر دقايق. والمشكلة مش بتظهر في الـ demo، بتظهر بعد شهر، في الجرد، لما الأرقام متطلعش مظبوطة.",
+   "text": "Most restaurant owners choose their POS from a ten-minute demo. And the problems don't show up in the demo. They show up a month later, at the stock count, when the numbers don't add up.",
    "marks": [
     {
-     "at": "demo مدته",
+     "at": "ten-minute demo",
      "show": [
       "c1"
      ]
     },
     {
-     "at": "بتظهر بعد شهر",
+     "at": "a month later",
      "show": [
       "c2"
      ]
     },
     {
-     "at": "في الجرد",
+     "at": "at the stock count",
      "show": [
       "c3"
      ]
@@ -358,7 +358,7 @@
   {
    "id": "B02",
    "slide": "s1",
-   "text": "في الفيديو ده نتكلم عن سبعة أسئلة، لازم تسألها لأي شركة قبل ما تمضي معاها. ومعانا مثال حقيقي، سلسلة فيها خمسة وعشرين فرع، شغالة على نظام بنيناه في Devya.",
+   "text": "In this video, we'll go through seven questions to ask any vendor before you sign. And we have a real example, a chain with twenty-five branches, running on a system we built at Devya.",
    "show": [
     "sub",
     "c1",
@@ -369,7 +369,7 @@
   {
    "id": "B02a",
    "slide": "s1",
-   "text": "والأسئلة دي مش عن Moving POS بس. اسألها لأي شركة، حتى لو اخترت حد تاني في الآخر. المهم إنك تمضي وإنت عارف إنت داخل على إيه.",
+   "text": "And these questions aren't only about Moving POS. Ask them to any vendor, even if you end up choosing someone else. What matters is that you sign knowing exactly what you're getting.",
    "show": [
     "sub"
    ]
@@ -377,22 +377,22 @@
   {
    "id": "B03",
    "slide": "s2",
-   "text": "خلّينا نبدأ بالمشكلة. أغلب المطاعم عندنا شغالة بتلاتة أنظمة منفصلة، كاشير، ومنيو أونلاين لوحده، والمخزون في شيت Excel. وولا واحد فيهم بيكلم التاني.",
+   "text": "Let's start with the problem. Most restaurants run three separate systems, a till, an online menu on its own, and stock in an Excel sheet. And none of them talk to each other.",
    "marks": [
     {
-     "at": "كاشير،",
+     "at": "a till,",
      "show": [
       "a"
      ]
     },
     {
-     "at": "ومنيو أونلاين",
+     "at": "an online menu",
      "show": [
       "b"
      ]
     },
     {
-     "at": "والمخزون في",
+     "at": "and stock in",
      "show": [
       "c"
      ]
@@ -402,7 +402,7 @@
   {
    "id": "B04",
    "slide": "s2",
-   "text": "والنتيجة إن في آخر الشهر، حد بيقعد يجمّع الأرقام بإيده. ولما يلاقي فرق في المخزون أو في الفلوس، بيكون الوقت عدّى، ومبقاش ينفع تعمل حاجة.",
+   "text": "So at the end of the month, someone sits down and adds up the numbers by hand. And when they find a gap in the stock or in the cash, it's already too late to do anything about it.",
    "show": [
     "*"
    ],
@@ -411,7 +411,7 @@
   {
    "id": "B04a",
    "slide": "s2",
-   "text": "وفيه مشكلة تانية، الطلبات اللي جاية من تطبيقات التوصيل. حد بيقعد يكتبها تاني على الكاشير بإيده، ومع الزحمة، طلب يتنسي، وطلب يتكتب غلط، والزبون هو اللي بيدفع التمن.",
+   "text": "And there's a second problem, orders from delivery apps. Someone types them into the till again, by hand, and when it gets busy, one order is forgotten, another is typed wrong, and the customer pays the price.",
    "show": [
     "*"
    ],
@@ -420,7 +420,7 @@
   {
    "id": "B05",
    "slide": "s2",
-   "text": "عشان كده برنامج الكاشير مش مجرد شاشة بتطبع فاتورة. ده الجهاز العصبي للمطعم، وكل سؤال من الأسئلة السبعة جاي من هنا. تمام؟",
+   "text": "That's why a POS isn't just a screen that prints receipts. It's the restaurant's nervous system, and every one of the seven questions comes from here. Ready?",
    "show": [
     "*"
    ]
@@ -428,7 +428,7 @@
   {
    "id": "B06",
    "slide": "s3",
-   "text": "ودي الأسئلة السبعة. هنمشي عليهم واحد واحد، وفي كل سؤال هقولك إيه الإجابة الكويسة، وإيه الإجابة اللي المفروض تقلقك.",
+   "text": "Here are the seven questions. We'll take them one at a time, and for each one I'll tell you what a good answer sounds like, and which answer should worry you.",
    "show": [
     "*"
    ]
@@ -436,12 +436,12 @@
   {
    "id": "B07",
    "slide": "s4",
-   "text": "أول سؤال لازم تسأله لأي برنامج كاشير، لما النت يقطع، إيه اللي بيحصل؟ ده أهم سؤال، لأن النت بيقطع، في مصر وفي أي حتة. والكاشير مينفعش يقف وفيه طابور قدامه."
+   "text": "The first question to ask about any POS. When the internet drops, what happens? This is the most important one, because the internet does drop, in Egypt and everywhere else. And a till can't stop with a queue in front of it."
   },
   {
    "id": "B08",
    "slide": "s4",
-   "text": "الإجابة اللي تقلق، إن النظام يقف لحد ما النت يرجع، والطلبات تتكتب على ورقة. والإجابة الكويسة، إن الكاشير يكمل عادي، والطلبات تتحفظ على الجهاز، وأول ما النت يرجع، كله يتزامن لوحده.",
+   "text": "The worrying answer, the system stops until the internet comes back, and orders get written on paper. The good answer, the till carries on as normal, orders are saved on the device, and as soon as the internet is back, everything syncs by itself.",
    "show": [
     "l",
     "l1",
@@ -450,7 +450,7 @@
    "focus": "l1",
    "marks": [
     {
-     "at": "والإجابة الكويسة",
+     "at": "The good answer",
      "show": [
       "r",
       "r1"
@@ -458,7 +458,7 @@
      "focus": "r1"
     },
     {
-     "at": "وأول ما النت",
+     "at": "and as soon as the internet",
      "show": [
       "r2"
      ],
@@ -469,7 +469,7 @@
   {
    "id": "B09",
    "slide": "s4",
-   "text": "ونصيحة عملية، متصدقش الكلام. في الـ demo، اطلب منهم يفصلوا النت قدامك، ويعملوا تلاتة طلبات، وبعدين يرجّعوه. وشوف بعينك الطلبات راحت فين.",
+   "text": "A practical tip. Don't take their word for it. In the demo, ask them to unplug the internet in front of you, place three orders, then plug it back in. And see with your own eyes where those orders went.",
    "show": [
     "*"
    ],
@@ -478,7 +478,7 @@
   {
    "id": "B09a",
    "slide": "s4",
-   "text": "واسأل كمان، الفواتير اللي اتعملت والنت مقطوع، بتتطبع عادي؟ والدفع بالكارت بيحصل فيه إيه؟ لأن الكاشير اللي بيكمل من غير ما يطبع فاتورة، كأنه وقف.",
+   "text": "And ask about receipts too. Do bills made while the internet is down still print? And what happens to card payments? Because a till that keeps going but can't print a receipt might as well have stopped.",
    "show": [
     "*"
    ],
@@ -487,7 +487,7 @@
   {
    "id": "B10",
    "slide": "s5",
-   "text": "السؤال التاني، الطلب بيوصل المطبخ إزاي؟ في أنظمة كتير، الطلب بيتطبع ورقة، وحد بيجري بيها على المطبخ. وفي الزحمة، الورقة دي بتضيع.",
+   "text": "The second question. How does an order reach the kitchen? In a lot of systems, the order prints on paper and someone runs it to the kitchen. And when it's busy, that paper gets lost.",
    "show": [
     "a"
    ],
@@ -496,20 +496,20 @@
   {
    "id": "B11",
    "slide": "s5",
-   "text": "الأحسن إن يكون فيه شاشة في المطبخ، الطلب يظهر عليها لحظة ما الكاشير يدوس تأكيد. وفي النظام اللي بنيناه، الطلب بيوصل شاشة المطبخ في أقل من ثانية، ومن غير ورق.",
+   "text": "It's better to have a screen in the kitchen, where the order appears the moment the cashier hits confirm. In the system we built, the order reaches the kitchen screen in under a second, with no paper.",
    "show": [
     "a"
    ],
    "marks": [
     {
-     "at": "يظهر عليها",
+     "at": "where the order appears",
      "show": [
       "b"
      ],
      "focus": "b"
     },
     {
-     "at": "بيوصل شاشة المطبخ",
+     "at": "reaches the kitchen screen",
      "show": [
       "c"
      ],
@@ -520,7 +520,7 @@
   {
    "id": "B11a",
    "slide": "s5",
-   "text": "والشاشة الكويسة مش بس أسرع. كل طلب عليها بيبان من إمتى وهو مستني، فالمطبخ يعرف يرتّب أولوياته، وإنت تعرف في آخر اليوم متوسط وقت تحضير الطلب في كل فرع.",
+   "text": "And a good screen isn't just faster. Every order on it shows how long it's been waiting, so the kitchen can set its priorities, and at the end of the day you know the average prep time in every branch.",
    "show": [
     "*"
    ],
@@ -529,7 +529,7 @@
   {
    "id": "B12",
    "slide": "s6",
-   "text": "السؤال اللي بيفرّق بين مطعم كسبان ومطعم فاكر نفسه كسبان، المخزون بيتخصم إزاي؟ بالصنف، ولا بالـ recipe؟",
+   "text": "This is the question that separates a restaurant that makes money from one that only thinks it does. How is stock deducted? By item, or by recipe?",
    "show": [
     "a"
    ],
@@ -538,20 +538,20 @@
   {
    "id": "B13",
    "slide": "s6",
-   "text": "يعني لما تبيع عصير مانجا كبير، النظام بيخصم واحد عصير مانجا وخلاص؟ ولا بيخصم مكوّناته فعلًا، مانجا بالجرام، وسكر، وكوباية كبيرة؟",
+   "text": "In other words, when you sell a large mango juice, does the system just deduct one mango juice? Or does it deduct the actual ingredients, mango by the gram, sugar, and a large cup?",
    "show": [
     "a"
    ],
    "marks": [
     {
-     "at": "ولا بيخصم مكوّناته",
+     "at": "Or does it deduct the actual ingredients",
      "show": [
       "b"
      ],
      "focus": "b"
     },
     {
-     "at": "وكوباية كبيرة",
+     "at": "and a large cup",
      "show": [
       "c"
      ],
@@ -562,7 +562,7 @@
   {
    "id": "B14",
    "slide": "s6",
-   "text": "لو بيخصم بالـ recipe، يبقى عندك تكلفة أكل حقيقية لكل صنف، مش تقدير. وتعرف بالظبط أنهي صنف بيكسّبك، وأنهي صنف بتبيعه بخسارة ومش واخد بالك.",
+   "text": "If it deducts by recipe, you get a true food cost for every item, not an estimate. And you know exactly which item makes you money, and which one you're selling at a loss without noticing.",
    "show": [
     "*"
    ],
@@ -571,7 +571,7 @@
   {
    "id": "B14a",
    "slide": "s6",
-   "text": "ولما المخزون يتخصم بالـ recipe، الجرد في آخر الأسبوع بيقولك حاجة مهمة جدًا، الفرق بين اللي المفروض يكون موجود، واللي موجود فعلًا. والفرق ده يا إما هدر، يا إما سرقة، يا إما recipe محتاجة تتظبط.",
+   "text": "And when stock is deducted by recipe, the stock count at the end of the week tells you something very important, the gap between what should be there and what's actually there. And that gap is either waste, theft, or a recipe that needs fixing.",
    "show": [
     "*"
    ],
@@ -580,14 +580,14 @@
   {
    "id": "B15",
    "slide": "s7",
-   "text": "السؤال الرابع، عن الفروع. لو عندك أكتر من فرع، اسأل، المنيو والأسعار بتتغيّر من مكان واحد؟ ولا لازم حد يروح يعدّل على كل جهاز لوحده؟",
+   "text": "The fourth question is about branches. If you have more than one, ask. Do the menu and prices change from one place? Or does someone have to go and update every device separately?",
    "show": [
     "a"
    ],
    "focus": "a",
    "marks": [
     {
-     "at": "والأسعار بتتغيّر",
+     "at": "and prices change",
      "show": [
       "b"
      ],
@@ -598,7 +598,7 @@
   {
    "id": "B16",
    "slide": "s7",
-   "text": "واسأل كمان عن التقارير. محتاج تشوف كل فرع لوحده، وكل الفروع مع بعض، في نفس الشاشة. من غير ما حد يبعت لك شيت Excel آخر اليوم.",
+   "text": "And ask about reports. You need to see each branch on its own, and all branches together, on the same screen, without anyone sending you an Excel sheet at the end of the day.",
    "show": [
     "c"
    ],
@@ -607,7 +607,7 @@
   {
    "id": "B16a",
    "slide": "s7",
-   "text": "ولو بتفكر تفتح فروع جديدة، اسأل عن تكلفة الفرع الجديد. هل محتاج سيرفر جديد ولا setup طويل؟ ولا الفرع بيتضاف في دقايق، بنفس المنيو والأسعار؟",
+   "text": "And if you're planning new branches, ask what a new branch costs. Does it need a new server or a long setup? Or can a branch be added in minutes, with the same menu and prices?",
    "show": [
     "*"
    ],
@@ -616,14 +616,14 @@
   {
    "id": "B17",
    "slide": "s8",
-   "text": "السؤال الخامس، الطلبات الأونلاين. تطبيقات التوصيل بتجيب لك طلبات، آه، بس بتاخد حوالي ربع قيمة كل طلب. وكمان بتاخد منك حاجة أهم، وهي بيانات الزبون نفسه.",
+   "text": "The fifth question, online orders. Delivery apps bring you orders, yes, but they take about a quarter of every order's value. And they take something even more important, the customer's own data.",
    "show": [
     "a"
    ],
    "focus": "a",
    "marks": [
     {
-     "at": "وكمان بتاخد منك",
+     "at": "And they take something",
      "show": [
       "b"
      ],
@@ -634,7 +634,7 @@
   {
    "id": "B18",
    "slide": "s8",
-   "text": "عشان كده اسأل، النظام عنده موقع طلبات خاص بيك، المنيو بتاعه متزامن مع الكاشير؟ والطلب اللي ييجي منه، بيتطبع في المطبخ زي أي طلب عادي؟",
+   "text": "So ask. Does the system come with your own ordering site, with its menu synced to the till? And does an order from that site print in the kitchen just like any other order?",
    "show": [
     "c"
    ],
@@ -643,7 +643,7 @@
   {
    "id": "B18a",
    "slide": "s8",
-   "text": "ومش معنى كده إنك تقفل التطبيقات. التطبيقات بتجيب زباين جداد. بس خلّي الزبون اللي يعرفك يطلب منك مباشرة، من موقعك، وكده العمولة دي بتفضل في جيبك إنت.",
+   "text": "That doesn't mean you should drop the apps. They bring in new customers. But let the customers who already know you order from you directly, on your own site, and that commission stays in your pocket.",
    "show": [
     "*"
    ],
@@ -652,7 +652,7 @@
   {
    "id": "B19",
    "slide": "s9",
-   "text": "السؤال السادس، الولاء. برنامج النقاط لازم يكون جُوّا الكاشير نفسه، مش كارت ورق، ولا تطبيق منفصل الزبون عمره ما هينزّله.",
+   "text": "The sixth question, loyalty. The points programme should live inside the till itself. Not a paper card, and not a separate app the customer will never download.",
    "show": [
     "a"
    ],
@@ -661,14 +661,14 @@
   {
    "id": "B20",
    "slide": "s9",
-   "text": "الزبون يتعرف من رقم موبايله، والنقاط تتحسب لوحدها. والأهم، إنك تعرف مين من زباينك بيرجع، ومين بطّل ييجي، عشان تكلمه قبل ما تخسره.",
+   "text": "Customers are recognised by their phone number, and points add up on their own. And most importantly, you know which customers keep coming back, and which ones stopped, so you can reach out before you lose them.",
    "show": [
     "b"
    ],
    "focus": "b",
    "marks": [
     {
-     "at": "والأهم",
+     "at": "And most importantly",
      "show": [
       "c"
      ],
@@ -679,7 +679,7 @@
   {
    "id": "B20a",
    "slide": "s9",
-   "text": "ويا ريت الكارت يكون في الـ wallet على موبايل الزبون، Apple Wallet أو Google Wallet. كارت مش هيضيع، ومش محتاج الزبون ينزّل تطبيق جديد عشانه.",
+   "text": "Ideally, the card lives in the wallet on the customer's phone, Apple Wallet or Google Wallet. A card that can't get lost, and doesn't need the customer to install a new app.",
    "show": [
     "*"
    ],
@@ -688,20 +688,20 @@
   {
    "id": "B21",
    "slide": "s10",
-   "text": "وآخر سؤال قبل ما تشتري برنامج كاشير، التسعير. وهنا الشيطان في التفاصيل. فيه أنظمة بتحاسبك على كل جهاز، وعلى كل module لوحده، فالسعر اللي في العرض، غير اللي بتدفعه فعلًا.",
+   "text": "And the last question before you buy a POS, pricing. This is where the devil is in the details. Some systems charge you per device, and for every module separately, so the price in the quote isn't what you actually end up paying.",
    "show": [
     "l"
    ],
    "marks": [
     {
-     "at": "على كل جهاز",
+     "at": "per device",
      "show": [
       "l1"
      ],
      "focus": "l1"
     },
     {
-     "at": "وعلى كل module",
+     "at": "and for every module",
      "show": [
       "l2"
      ],
@@ -712,7 +712,7 @@
   {
    "id": "B22",
    "slide": "s10",
-   "text": "اطلب السعر الكامل مكتوب، لفرع واحد ولكل الفروع، بكل الـ modules اللي هتحتاجها، والـ setup، والتدريب. ولو الرقم اتغيّر وإنت بتسأل، فده لوحده إجابة.",
+   "text": "Ask for the full price in writing, for one branch and for all of them, with every module you'll need, the setup, and the training. And if the number changes while you're asking, that alone is an answer.",
    "show": [
     "l3",
     "r",
@@ -725,7 +725,7 @@
   {
    "id": "B22a",
    "slide": "s10",
-   "text": "وكمان اسأل عن العقد. مدته قد إيه؟ ولو حبيت تمشي، الداتا بتاعتك، المنيو والمبيعات والزباين، بتخرج معاك، ولا بتفضل عندهم؟",
+   "text": "And ask about the contract. How long is it? And if you want to leave, does your data, the menu, the sales and the customers, leave with you, or stay with them?",
    "show": [
     "*"
    ],
@@ -734,7 +734,7 @@
   {
    "id": "B23",
    "slide": "s11",
-   "text": "طيب، خلّيني أوريك ده في الحقيقة. Moving POS، نظام كاشير بنيناه في Devya، وأكبر تشغيل ليه النهارده سلسلة مشروبات فيها خمسة وعشرين فرع، شغالة عليه كل يوم.",
+   "text": "Now, let me show you this for real. Moving POS is a POS we built at Devya, and its biggest deployment today is a drinks chain with twenty-five branches, running on it every day.",
    "show": [
     "a"
    ],
@@ -743,14 +743,14 @@
   {
    "id": "B24",
    "slide": "s11",
-   "text": "فيها ستمية تسعة وسبعين صنف ومقاس، والطلب بيوصل شاشة المطبخ في أقل من ثانية، والمخزون بيتخصم بالـ recipe، فتقرير تكلفة الأكل في آخر اليوم بيبقى حقيقي، مش تقدير.",
+   "text": "It has six hundred and seventy-nine items and sizes, orders reach the kitchen screen in under a second, and stock is deducted by recipe, so the food cost report at the end of the day is real, not an estimate.",
    "show": [
     "b"
    ],
    "focus": "b",
    "marks": [
     {
-     "at": "والطلب بيوصل",
+     "at": "orders reach the kitchen",
      "show": [
       "c"
      ],
@@ -761,7 +761,7 @@
   {
    "id": "B24a",
    "slide": "s11",
-   "text": "وفي السلسلة دي، الطلبات الأونلاين بتيجي من موقع طلبات خاص بيهم، اسمه Moving Stores. المنيو والأسعار والفروع بتتزامن من الكاشير، والطلب اللي ييجي من الموقع بيتطبع في المطبخ زي أي طلب.",
+   "text": "In that chain, online orders come from their own ordering site, called Moving Stores. The menu, prices and branches sync from the till, and an order from the site prints in the kitchen like any other order.",
    "show": [
     "a",
     "b",
@@ -772,7 +772,7 @@
   {
    "id": "B25",
    "slide": "s11",
-   "text": "وباقة Growth بمية تسعة وتسعين جنيه للفرع في الشهر، من غير رسوم على كل جهاز، ومن غير ما تدفع زيادة على كل module، وعدد الفروع مفتوح.",
+   "text": "And the Growth plan is a hundred and ninety-nine Egyptian pounds per branch per month, with no fee per device, nothing extra per module, and no limit on branches.",
    "show": [
     "d"
    ],
@@ -781,7 +781,7 @@
   {
    "id": "B25a",
    "slide": "s11",
-   "text": "وخلّي بالك، الأرقام دي مش من عرض تقديمي. دي من تشغيل حقيقي كل يوم، وموجودة على صفحة المشروع في devya.dev، واللينك في الوصف.",
+   "text": "And note that these numbers aren't from a sales deck. They come from a real deployment, every day, and they're on the project page at devya.dev. The link is in the description.",
    "show": [
     "*"
    ]
@@ -789,28 +789,28 @@
   {
    "id": "B26",
    "slide": "s12",
-   "text": "نلخص الأسئلة السبعة. لما النت يقطع، الكاشير بيكمل؟ الطلب بيوصل المطبخ في قد إيه؟ المخزون بيتخصم بالـ recipe؟ والفروع بتتدار من مكان واحد؟",
+   "text": "To sum up the seven questions. When the internet drops, does the till keep going? How fast does an order reach the kitchen? Is stock deducted by recipe? And are branches run from one place?",
    "marks": [
     {
-     "at": "لما النت يقطع",
+     "at": "When the internet drops",
      "show": [
       "q1"
      ]
     },
     {
-     "at": "الطلب بيوصل",
+     "at": "How fast does an order",
      "show": [
       "q2"
      ]
     },
     {
-     "at": "المخزون بيتخصم",
+     "at": "Is stock deducted",
      "show": [
       "q3"
      ]
     },
     {
-     "at": "والفروع",
+     "at": "And are branches",
      "show": [
       "q4"
      ]
@@ -820,7 +820,7 @@
   {
    "id": "B27",
    "slide": "s12",
-   "text": "والطلبات الأونلاين من غير عمولة؟ والولاء جُوّا الكاشير؟ والسعر الكامل مكتوب؟ لو الشركة جاوبت على السبعة كويس، غالبًا إنت في إيد أمينة.",
+   "text": "Online orders without commission? Loyalty inside the till? And the full price in writing? If a vendor answers all seven well, you're most likely in good hands.",
    "show": [
     "q1",
     "q2",
@@ -830,13 +830,13 @@
    ],
    "marks": [
     {
-     "at": "والولاء",
+     "at": "Loyalty inside",
      "show": [
       "q6"
      ]
     },
     {
-     "at": "والسعر الكامل",
+     "at": "And the full price",
      "show": [
       "q7"
      ]
@@ -846,7 +846,7 @@
   {
    "id": "B27a",
    "slide": "s12",
-   "text": "واحتفظ بالأسئلة دي على موبايلك، وخدها معاك في أي meeting مع أي شركة. وهتلاقيها مكتوبة كلها في الوصف، عشان تنسخها على طول.",
+   "text": "Keep these questions on your phone, and take them to every meeting with any vendor. You'll find all of them written out in the description, so you can copy them straight away.",
    "show": [
     "*"
    ]
@@ -854,7 +854,7 @@
   {
    "id": "B28",
    "slide": "s12",
-   "text": "ولو عايز تشوف Moving POS بنفسك، وتجرّب عليه الأسئلة دي، اللينك في الوصف. اطلب demo، واسألنا السبعة كلهم. ولو الفيديو فادك، اعمل subscribe، وأشوفكم إن شاء الله في الفيديو الجاي.",
+   "text": "And if you want to see Moving POS for yourself, and try these questions on it, the link is in the description. Book a demo, and ask us all seven. And if this video helped, subscribe, and I'll see you in the next one.",
    "show": [
     "*"
    ]

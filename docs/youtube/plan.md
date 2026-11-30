@@ -38,7 +38,7 @@ Why this shape: the **voice credits set the pace**, not the editing.
 - Shorts cut from the long-forms cost nothing extra, and they fill the days between.
 - A long-form every day would need about 135,000 credits a month, more than the plan holds. That is a paid upgrade and the developer's call.
 
-**Language**: Egyptian Arabic narration with English technical terms. That is the language the developer's professional voice clone was trained on, and how he teaches. Titles lead with the search term people type, often the English product name (`Claude Code`, `POS`). Descriptions are in Arabic with an English summary line. Captions (SRT) ship with every video.
+**Language**: English (developer, 2026-11-30). Every new script, title, description and caption is in English, narrated by the developer's clone speaking English. Titles still lead with the search term people type (`Claude Code`, `restaurant POS`). The first three long-forms and their Shorts were made in Egyptian Arabic; those uploads stay Private and are remade in English as voice credits allow. Credits: an English script runs about 1.33 times the characters of the Arabic one, so 8 minutes is about 7,500 characters. The Devya account has no English-trained clone yet. Until one is made, the English voice is the Professional Voice Clone that was trained on Egyptian Arabic, speaking English through `eleven_v4`.
 
 ## 3. Series (playlists)
 
