@@ -16,6 +16,20 @@ Educational videos for Devya's channel (`@DevyaSolutions`), narrated in the deve
 | `produce.mjs` | The pipeline, one stage at a time (below), and the **review gate** |
 | `out/<slug>/` | What goes up with each video and stays as the record: `metadata.json` (title, description, tags, chapters, playlist, schedule), `captions.ar.srt`, `thumbnail.png`, `review.md` (the gate's report) |
 | `build/` | Takes, clips, frames and the MP4s (git-ignored) |
+| `covers.mjs` | Playlist covers: one 1280×720 template, in English, drawn from `playlists.<key>.cover` in `episodes.json`, brand-checked, written to `out/playlists/<key>.png` |
+
+## Playlists and covers
+
+Every playlist on the channel is in `episodes.json` → `playlists`, with its YouTube id, an English title and description, the lead video (`lead`), and its cover. The two product playlists (Moving Systems · Product Demos, Product Pitches) are listed too, though the pipeline makes no episodes for them. The channel carries **no frontend topics**: `youtube.mjs` refuses a frontend term in an episode's title, tags, keywords, hook, screen title or thumbnail, and in a playlist or its cover (the developer, 2026-11-30).
+
+```bash
+cd social/youtube
+node covers.mjs --check     # the playlist rules only
+node covers.mjs             # every cover → out/playlists/<key>.png
+node covers.mjs ship-it     # one cover
+```
+
+YouTube takes a playlist's cover from a video's thumbnail. So in Studio, open the lead video, choose Thumbnail → Upload file → `out/playlists/<key>.png`, and Save. Every playlist is set to "Manually sorted", so its lead stays first and keeps the cover. When a lead video is replaced (for example by a re-upload), set the cover on the new lead and update `lead`.
 
 ## Making an episode
 

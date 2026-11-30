@@ -5,16 +5,39 @@
  "slot": "19:00",
  "playlists": {
   "claude-code": {
-   "title": "Claude Code بالعربي",
-   "description": "إزاي تشتغل مع Claude Code صح: workflows حقيقية من شغلنا في Devya."
+   "title": "Claude Code: Real Workflows",
+   "description": "How we work with Claude Code at Devya: real workflows from issue to pull request, plan mode, CLAUDE.md as project memory, and the mistakes to stop making.",
+   "youtube": { "id": "PLdqTZG4Ipa4g", "status": "private" },
+   "lead": "5p_u9F1PXLw",
+   "cover": { "kicker": "AI coding", "title": "Claude Code\n*workflows*", "sub": "From issue to pull request", "glyph": "terminal", "lines": ["$ claude", "> /init", "✓ Created CLAUDE.md", "⏸ plan mode on", "✓ 42 passed", "$ gh pr create --fill"] }
   },
   "retail-tech": {
-   "title": "Retail tech بالعربي: كاشير، مخزون، ولاء",
-   "description": "لأصحاب المطاعم والكافيهات والمحلات: إزاي تختار وتشغّل أنظمة البيع صح."
+   "title": "Retail Tech: POS, Inventory and Loyalty",
+   "description": "For restaurant, café and shop owners: how to choose and run a point-of-sale system well, from the questions to ask before you buy to your real food cost.",
+   "youtube": { "id": "PLSxwW6VKrL7M", "status": "private" },
+   "lead": "1lotTQKz5O4",
+   "cover": { "kicker": "POS · Stock · Loyalty", "title": "Retail tech\n*for owners*", "sub": "7 questions before you buy a POS", "glyph": "receipt", "lines": ["ORDER #1042", "1× Mango juice L", "  mango   250g", "→ kitchen 0.8s", "→ stock  −250g", "food cost  31%"] }
   },
   "ship-it": {
-   "title": "Ship it yourself: ارفع مشروعك بنفسك",
-   "description": "VPS و Docker و HTTPS و CI، من غير Vercel."
+   "title": "Ship It Yourself: VPS, Docker and HTTPS",
+   "description": "Run your projects on a server you control: a VPS, Docker, automatic HTTPS with Caddy, and CI, without Vercel.",
+   "youtube": { "id": "PLdprXGtZEvoA", "status": "private" },
+   "lead": "CrUNtzWcOvA",
+   "cover": { "kicker": "VPS · Docker · HTTPS", "title": "Ship it\n*yourself*", "sub": "Your own server, no Vercel", "glyph": "stack", "lines": ["Cloudflare DNS", "Caddy · HTTPS :443", "App · :3000", "Docker · VPS"] }
+  },
+  "product-demos": {
+   "title": "Moving Systems · Product Demos",
+   "description": "Walkthroughs of the Moving Systems products that Devya Solutions builds and runs for businesses in Egypt and Saudi Arabia: Moving POS, Moving Loyalty, Moving Stores and Moving Accounting. Presented by founder Ahmed Mahmoud.\n\nhttps://movingsystems.tech",
+   "youtube": { "id": "PLI6lc_1BVsNc", "status": "public" },
+   "lead": "GsNGR6vv_eU",
+   "cover": { "kicker": "Moving Systems", "title": "Product\n*demos*", "sub": "Moving POS AI: ask about your week", "glyph": "terminal", "file": "Moving POS AI", "lines": ["> How did this week go?", "✓ insight cards", "✓ demand forecast", "✓ menu costing", "25 branches live"] }
+  },
+  "product-pitches": {
+   "title": "Product Pitches",
+   "description": "Short pitch videos for the products Devya Solutions builds and runs.",
+   "youtube": { "id": "PLZJkAHmy2JSI", "status": "public" },
+   "lead": "OPKty5IFgss",
+   "cover": { "kicker": "Founders Live", "title": "Product\n*pitches*", "sub": "Moving: four products, one brand", "glyph": "stack", "lines": ["Moving POS", "Moving Stores", "Moving Accounting", "Moving Loyalty"] }
   }
  },
  "episodes": [

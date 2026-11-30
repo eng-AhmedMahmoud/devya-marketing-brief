@@ -44,11 +44,18 @@ Why this shape: the **voice credits set the pace**, not the editing.
 
 | Playlist | Audience | Why it pays | Demand signal (YouTube autocomplete, 2026-11-28) |
 |---|---|---|---|
-| **Claude Code بالعربي**: AI coding workflows | Developers and tech leads | Authority and subscribers. X-Ray and build leads from tech leads | "شرح claude code", "شرح كلود كود من الصفر", "claude code بالعربي", "claude code tutorial arabic" |
-| **Retail tech بالعربي**: POS, loyalty, e-invoicing, inventory | Restaurant, café and retail owners | Direct product leads (Moving POS, Loyalty, Stores) | "برنامج كاشير مطعم", "نظام كاشير pos", "نظام نقاط البيع pos", "ربط الفاتورة الالكترونية مع الزكاة والدخل" |
-| **Ship it yourself**: VPS, Docker, HTTPS, CI without Vercel | Developers, small agencies | Build and hosting work, subscribers | "docker بالعربي", "coolify شرح", "deploy nextjs on vps" |
-| **AI في البيزنس**: AI agents, n8n, AI in retail | Owners and developers | Both audiences; AI POS assistant demos | "شرح n8n من الصفر", "شرح n8n ai agents", "ai in retail store" |
-| **System design بالعربي**: architecture of real products | Mid and senior developers | Authority, long watch time | "system design بالعربي", "frontend system design بالعربي" |
+| **Claude Code: Real Workflows**: AI coding workflows | Developers and tech leads | Authority and subscribers. X-Ray and build leads from tech leads | "شرح claude code", "شرح كلود كود من الصفر", "claude code بالعربي", "claude code tutorial arabic" |
+| **Retail Tech: POS, Inventory and Loyalty**: POS, loyalty, e-invoicing, inventory | Restaurant, café and retail owners | Direct product leads (Moving POS, Loyalty, Stores) | "برنامج كاشير مطعم", "نظام كاشير pos", "نظام نقاط البيع pos", "ربط الفاتورة الالكترونية مع الزكاة والدخل" |
+| **Ship It Yourself: VPS, Docker and HTTPS**: VPS, Docker, HTTPS, CI without Vercel | Developers, small agencies | Build and hosting work, subscribers | "docker بالعربي", "coolify شرح", "deploy nextjs on vps" |
+| **AI in Business** (not created yet): AI agents, n8n, AI in retail | Owners and developers | Both audiences; AI POS assistant demos | "شرح n8n من الصفر", "شرح n8n ai agents", "ai in retail store" |
+| **System Design** (not created yet): backend and product architecture of real products | Mid and senior developers | Authority, long watch time | "system design بالعربي" |
+
+The channel also has two public product playlists that the pipeline does not make: **Moving Systems · Product Demos** and **Product Pitches** (the Founders Live pitches).
+
+Rules for every playlist (the developer, 2026-11-30; `youtube.mjs` `playlistProblems` and `episodeProblems` enforce them, so `validate.mjs` and CI refuse a break):
+- **No frontend topics.** The channel carries nothing about frontend work: no React, CSS or UI-framework videos, and nothing from the Catalyst "Frontend Mastery" course. On 2026-11-30, 11 empty, private "Frontend Mastery · Module NN" playlists were deleted. Ship It Yourself (deploying a Next.js app on a VPS) is kept as infrastructure until the developer decides otherwise.
+- **English titles and descriptions**, whatever the videos' language.
+- **A branded cover**: `social/youtube/covers.mjs` draws it from `playlists.<key>.cover` in `episodes.json` (1280×720, black and silver, the wordmark, the playlist's name, one line about the lead video). It is set as the thumbnail of the playlist's lead video (`playlists.<key>.lead`), which stays first: every playlist is "Manually sorted" in Studio.
 
 ## 4. The backlog (in order)
 
@@ -147,7 +154,8 @@ YouTube took 10 uploads on 2026-11-28 and then refused more ("Daily upload limit
   - Both are tagged `utm_source=youtube&utm_medium=video&utm_campaign=yt-<slug>&utm_content=long|short`. No Vercel, no redirects.
 - **Chapters**: start at 0:00. At least 3 chapters, each 10 s or longer, taken from the script's slide starts.
 - **Tags**: about 8–15, 500 characters at most. Arabic and English spellings of the keyword.
-- **Thumbnail**: 1280×720, in the black and silver theme, with the official wordmark. 3–5 words, readable at phone size, never the title repeated word for word.
+- **Thumbnail**: 1280×720, in the black and silver theme, with the official wordmark. 3–5 words, readable at phone size, never the title repeated word for word. A playlist's lead video carries the playlist cover instead (section 3).
+- **Topics**: no frontend topic in a title, tag, keyword, hook, screen title or thumbnail (section 3).
 - **Captions**: SRT from the narration's own timings, uploaded as Arabic.
 - **Pinned comment**: the paying link and one question to answer (the comment ranks the video).
 - **End screen**: the last 12 seconds hold no speech and show only the wordmark. End-screen elements (subscribe, next video) go there.
