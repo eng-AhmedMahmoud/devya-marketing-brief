@@ -393,6 +393,12 @@
         "at": "2026-12-01 19:51",
         "by": "routine",
         "proof": "proof/2026-12-01-facebook_story.jpg"
+      },
+      "instagram": {
+        "url": "https://www.instagram.com/p/DgaxvniDYut/",
+        "at": "2026-12-01 21:55",
+        "by": "routine",
+        "proof": "proof/2026-12-01-instagram.jpg"
       }
     }
   }
