@@ -363,6 +363,36 @@
         "at": "2026-12-01 10:02",
         "by": "routine",
         "proof": "proof/2026-12-01-linkedin.jpg"
+      },
+      "facebook": {
+        "url": "https://www.facebook.com/devyasoftware/posts/pfbid0ytMV37mcCQEnAhZXkE9GBK9DeR7JdYVBZ1zGjTdQKv7NQQryG3NEWHdyCopRhXGWl",
+        "at": "2026-12-01 19:51",
+        "by": "routine",
+        "proof": "proof/2026-12-01-facebook.jpg"
+      },
+      "linkedin_video": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533584407358681088/",
+        "at": "2026-12-01 19:51",
+        "by": "routine",
+        "proof": "proof/2026-12-01-linkedin_video.jpg"
+      },
+      "facebook_reel": {
+        "url": "https://www.facebook.com/reel/1406665804666823/",
+        "at": "2026-12-01 19:51",
+        "by": "routine",
+        "proof": "proof/2026-12-01-facebook_reel.jpg"
+      },
+      "instagram_reel": {
+        "url": "https://www.instagram.com/devyasoftware/reel/DgajaXlpj4F/",
+        "at": "2026-12-01 19:51",
+        "by": "routine",
+        "proof": "proof/2026-12-01-instagram_reel.jpg"
+      },
+      "facebook_story": {
+        "url": "posted",
+        "at": "2026-12-01 19:51",
+        "by": "routine",
+        "proof": "proof/2026-12-01-facebook_story.jpg"
       }
     }
   }
