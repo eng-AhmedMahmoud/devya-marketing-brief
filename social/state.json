@@ -481,6 +481,12 @@
         "at": "2026-12-03 19:36",
         "by": "routine",
         "proof": "proof/2026-12-03-facebook_story.jpg"
+      },
+      "instagram": {
+        "url": "https://www.instagram.com/devyasoftware/p/Dgf1ZVpjRJI/",
+        "at": "2026-12-03 21:03",
+        "by": "routine",
+        "proof": "proof/2026-12-03-instagram.jpg"
       }
     }
   }
