@@ -105,3 +105,22 @@ Code lives in `social/devto/`. State lives in `~/.config/devya-social/devto/`, o
 | `paused` | If present, draft runs exit at once (`devto pause` / `devto resume`) |
 
 Log: `~/Library/Logs/devya-devto-replies.log`. Tests: `node --test social/devto/*.test.mjs`. They mock all HTTP and the drafter, and run in `scripts/ci-local.sh` and GitHub CI.
+
+## Series (`devto series`)
+
+His articles are grouped into dev.to series ("Postgres in Production (5 Part Series)"). [`series.json`](series.json) is the map: each series has a name, a one-line `why`, its article ids in reading order, and `match` rules (tags, title patterns) that only feed suggestions. Articles listed under `standalone` stay out of every series. Change it by PR.
+
+```
+devto series            # read-only: the map against dev.to: in place, to set, blocked, new articles with a suggested series
+devto series apply      # set the series of every mapped article that is not in place (--only <ids>, --dry-run)
+devto series verify     # each mapped article: collection_id through the API, and its public page shows the series by name, with the right part number
+devto series undo       # put back the series each article had before apply (--only <ids>, --dry-run)
+```
+
+- **The only write** is `PUT /api/articles/{id}` with the body `{"article":{"series":"…"}}` (or `null` to take an article out of a series), one article at a time, `DEVTO_SERIES_PAUSE_MS` apart (default 4000). Before each write the article's title, tags, canonical URL, publish date and the SHA-256 of its Markdown are read, and after it they must be the same, or the run stops (exit 3).
+- **Log**: every write goes to `~/.config/devya-social/devto/series/applied.jsonl` (`action`, article id, old and new series with their collection ids, `guardUnchanged`, `ok`). `undo` reads it. The Forem API returns a `collection_id` but no series name, so the log is also where the tools learn which collection each name got.
+- **Front matter**: dev.to re-reads an article's front matter on every save, and a `title:` there clears a series set through the API. Such an article is reported as `blocked` with the `series: "…"` line to add to its front matter; the tools never change a body.
+- **Order**: dev.to always lists a series in publish-date order. `series.json` keeps the intended reading order, and `verify` prints where the two differ. It never changes a date.
+- **New posts**: articles are published by the daily cross-post in `main-portfolio` (`scripts/publish-devto.mjs`). A publisher can send the series at publish time with `withSeries(payload, name)` (API payload) or `frontMatterSeries(markdown, name)` (front matter). Otherwise `devto series` lists the new article with a suggested series; add its id to `series.json` and run `devto series apply`.
+
+Tests: `series.test.mjs` (mocked HTTP and pages: only the series field is sent, the pause, the guard stop, the front-matter block, a collapsed long series box, undo).

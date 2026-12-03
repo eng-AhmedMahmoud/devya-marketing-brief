@@ -10,6 +10,7 @@
 #   devto feedback                what the feedback loop has collected and not yet distilled
 #   devto lessons [<v>]           the lessons file the drafter reads; `devto lessons rollback <v>` restores a version
 #   devto status                  loaded?, paused?, queue counts, last run, Keychain check
+#   devto series [plan|apply|verify|undo]  his articles' dev.to series against social/devto/series.json
 #   devto run                     fire one draft run now (never posts)
 #   devto discover-run            fire one discovery run now (drafts comments/reactions/follows; never posts)
 #   devto pause [why] | resume    keep the schedule, make draft runs exit at once
@@ -85,7 +86,7 @@ cmd_status() {
 case "${1:-status}" in
   install) cmd_install ;;
   status) cmd_status ;;
-  review|approve|reject|edit|feedback|lessons) node "$DEVTO_JS" "$@" ;;
+  review|approve|reject|edit|feedback|lessons|series) node "$DEVTO_JS" "$@" ;;
   post) exec "$BIN/run-devto-replies.sh" post ;;
   run) launchctl kickstart "gui/$UIDN/$LABEL" && echo "started a draft run; follow: tail -f $LOG" ;;
   discover-run) launchctl kickstart "gui/$UIDN/$DLABEL" && echo "started a discovery run; follow: tail -f $LOG" ;;
@@ -93,5 +94,5 @@ case "${1:-status}" in
   resume) rm -f "$DEVTO_HOME/paused"; echo "resumed" ;;
   log) tail -n "${2:-40}" "$LOG" ;;
   uninstall) launchctl bootout "gui/$UIDN/$LABEL" 2>/dev/null || true; launchctl bootout "gui/$UIDN/$DLABEL" 2>/dev/null || true; rm -f "$PLIST" "$DPLIST"; echo "uninstalled (queue, state and logs kept in $DEVTO_HOME)" ;;
-  *) echo "usage: devto review [--all] | approve <ids> | reject <ids> | edit <id> | post | status | feedback | lessons [<v>|rollback <v>] | run | discover-run | pause [why] | resume | log | install | uninstall"; exit 1 ;;
+  *) echo "usage: devto review [--all] | approve <ids> | reject <ids> | edit <id> | post | status | feedback | lessons [<v>|rollback <v>] | series [plan|apply|verify|undo] | run | discover-run | pause [why] | resume | log | install | uninstall"; exit 1 ;;
 esac
