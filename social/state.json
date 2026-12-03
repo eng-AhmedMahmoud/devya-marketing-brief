@@ -444,6 +444,32 @@
         "by": "routine",
         "proof": "proof/2026-12-02-instagram.jpg"
       }
+    },
+    "2026-12-03": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7534215957863395329/",
+        "at": "2026-12-03 14:15",
+        "by": "routine",
+        "proof": "proof/2026-12-03-linkedin.jpg"
+      },
+      "linkedin_video": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534226309166612480/",
+        "at": "2026-12-03 14:15",
+        "by": "routine",
+        "proof": "proof/2026-12-03-linkedin_video.jpg"
+      },
+      "facebook_reel": {
+        "url": "https://www.facebook.com/reel/1385865243477197/",
+        "at": "2026-12-03 14:15",
+        "by": "routine",
+        "proof": "proof/2026-12-03-facebook_reel.jpg"
+      },
+      "instagram_reel": {
+        "url": "https://www.instagram.com/devyasoftware/reel/DgfGoOJJtX0/",
+        "at": "2026-12-03 14:15",
+        "by": "routine",
+        "proof": "proof/2026-12-03-instagram_reel.jpg"
+      }
     }
   }
 }
