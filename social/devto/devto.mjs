@@ -27,6 +27,9 @@
 //   node devto.mjs post-plan                approved drafts that may be posted now, re-checked on dev.to (JSON)
 //   node devto.mjs post-record < result     record the browser session's RESULT_JSON (verified on dev.to)
 //   node devto.mjs post-reactions           post the approved reactions in the plan through the API
+//   node devto.mjs series [plan|apply|verify|undo] [--only ids] [--dry-run]
+//       his articles' dev.to series against series.json (see series.mjs); only
+//       `apply` and `undo` write, and only the series field
 //
 // Exit: 0 ok · 1 error · 2 usage · 5 NEEDS-YOU (API key missing, rejected or
 // another account's) · 6 stopped on a usage limit (the rest is retried next run).
@@ -40,6 +43,7 @@ import { claudeDrafter, systemPrompt } from './drafts.mjs';
 import { decisionEvents, distillSystemPrompt, lessonsLog, lessonsVersion, loadLessons, saveLessons } from './feedback.mjs';
 import { approve, edit, postPlan, postReactions, recheck, recordPosted, reject } from './gate.mjs';
 import { lastRunLines, pendingText, runScan, summaryLine } from './scan.mjs';
+import { createSeriesApi, loadSeriesMap, seriesCommand } from './series.mjs';
 import { defaultHome, openStore } from './store.mjs';
 import { renderQueue } from './view.mjs';
 
@@ -249,8 +253,18 @@ async function main() {
       for (const k of ['stale', 'failed', 'unverified', 'ignored']) for (const x of r[k]) console.log(`${k} ${x.id}: ${x.reason}`);
       process.exit(r.failed.length || r.unverified.length ? 3 : 0);
     }
+    case 'series': {
+      const c = await client(); // checks the key belongs to the right account first
+      const only = opt('--only', '') ? new Set(opt('--only').split(',').map(Number)) : null;
+      process.exit(await seriesCommand({
+        sub: argv[1] && !argv[1].startsWith('--') ? argv[1] : 'plan', only, dryRun: flag('--dry-run'),
+        map: loadSeriesMap(process.env.DEVTO_SERIES_MAP || undefined),
+        api: createSeriesApi({ apiKey: readKeychainKey({ service: SERVICE, account: ACCOUNT }) }),
+        listArticles: () => c.listArticles(USERNAME), store,
+      }));
+    }
     default:
-      console.error('usage: devto.mjs scan [--dry-run|--no-draft|--no-distill|--redraft [ids]] | discover [--dry-run|--no-draft] | post-reactions | review [--all] | approve <ids> | reject <ids> | edit <id> [--text …] | status | feedback | lessons [<v>|rollback <v>] | post-plan | post-record < result');
+      console.error('usage: devto.mjs scan [--dry-run|--no-draft|--no-distill|--redraft [ids]] | discover [--dry-run|--no-draft] | post-reactions | review [--all] | approve <ids> | reject <ids> | edit <id> [--text …] | status | feedback | lessons [<v>|rollback <v>] | post-plan | post-record < result | series [plan|apply|verify|undo]');
       process.exit(2);
   }
 }

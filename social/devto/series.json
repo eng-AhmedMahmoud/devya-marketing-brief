@@ -1,0 +1,300 @@
+{
+  "about": "dev.to series of @ahmed_mahmoud360: each series lists its article ids in reading order (dev.to itself shows a series in publish-date order). `match` only feeds the suggestion `devto series plan` prints for an article that is not in the map yet (tags 1 point each, a title pattern 2); nothing is applied from it. Standalone articles stay out of every series. Edit by PR, then run `devto series apply`.",
+  "series": [
+    {
+      "name": "React in Production",
+      "why": "React features I run in real apps: Server Components, optimistic mutations, data fetching beside RSC, the Compiler and cancellation.",
+      "match": {
+        "tags": [
+          "react"
+        ],
+        "title": [
+          "React (Compiler|19|Server Components)",
+          "useOptimistic|TanStack Query|AbortController|Signals"
+        ]
+      },
+      "articles": [
+        4008686,
+        4122700,
+        4122717,
+        4122752,
+        4008695,
+        4285332
+      ]
+    },
+    {
+      "name": "Upgrading the Stack in 2026",
+      "why": "The 2026 upgrade wave on production repos (Next.js 16, Tailwind v4, Biome, Zod 4, Turborepo, tsgo, Node 24), each with what broke.",
+      "match": {
+        "tags": [],
+        "title": [
+          "^Upgrading |Migrat|What Changed in|What Actually Changed| v\\d+:|End-of-Life|I Replaced .* with",
+          "Turborepo|tsgo"
+        ]
+      },
+      "articles": [
+        4080579,
+        4122038,
+        4122728,
+        4202482,
+        4562150,
+        4804913,
+        4967245
+      ]
+    },
+    {
+      "name": "Next.js Performance",
+      "why": "Rendering, caching and Core Web Vitals in the App Router, from the static shell to prerendered navigations.",
+      "match": {
+        "tags": [
+          "performance",
+          "webperf"
+        ],
+        "title": [
+          "Next\\.js.*(LCP|INP|Prerender|Cache Components|Bundle|Layout Shift|Speculation|CDN|Web Workers)|Fixing INP|Partial Prerendering|next/image|next/font|CDN Cache|Bundle Was Bigger"
+        ]
+      },
+      "articles": [
+        4122744,
+        4029562,
+        4155095,
+        4462008,
+        4579963,
+        4738757,
+        4854295,
+        4860269,
+        5149675
+      ]
+    },
+    {
+      "name": "Securing the Next.js App Router",
+      "why": "Locking down an App Router app: Server Actions as public endpoints, passkeys, CSP, rate limits and secrets.",
+      "match": {
+        "tags": [
+          "security"
+        ],
+        "title": [
+          "Server Actions Are Public|Passkeys|Content Security Policy|Rate Limiting|Environment Variables|Secret"
+        ]
+      },
+      "articles": [
+        4129166,
+        4384723,
+        4393501,
+        4431448,
+        4481280
+      ]
+    },
+    {
+      "name": "Next.js App Router: Routing and UI",
+      "why": "How the App Router behaves in the browser: hydration, transitions, error boundaries, URL state, modal routes and focus.",
+      "match": {
+        "tags": [
+          "nextjs"
+        ],
+        "title": [
+          "Hydration|View Transitions|Error Handling|URL State|Parallel Routes|Intercepting Routes|Focus Management|Loading UI|Suspense"
+        ]
+      },
+      "articles": [
+        4157457,
+        4171875,
+        4180575,
+        4188387,
+        4542787,
+        4729981
+      ]
+    },
+    {
+      "name": "Next.js App Router: Server Side",
+      "why": "The server half of the App Router: route handlers or Server Actions, middleware, push, uploads, webhooks, tracing and deploy skew.",
+      "match": {
+        "tags": [
+          "nextjs"
+        ],
+        "title": [
+          "Route Handlers|Middleware|Web Push|File Uploads|Webhooks|Observability|instrumentation|Deploy Broke|Deployment Skew"
+        ]
+      },
+      "articles": [
+        4193406,
+        4238844,
+        4414642,
+        4423017,
+        4471910,
+        4533454,
+        4881456
+      ]
+    },
+    {
+      "name": "Shipping LLM Features",
+      "why": "An LLM feature from first stream to production: gateway, typed output, sandboxed code, evals, cost and prompt injection.",
+      "match": {
+        "tags": [
+          "ai",
+          "llm"
+        ],
+        "title": [
+          "LLM|AI Responses|AI Route|AI Gateway|AI-Generated Code|Prompt (Caching|Injection)|generateObject|Golden Sets|Eval"
+        ]
+      },
+      "articles": [
+        4211399,
+        4281479,
+        4337355,
+        4351994,
+        4794567,
+        4810315,
+        4945464,
+        5102727
+      ]
+    },
+    {
+      "name": "Building with AI Agents",
+      "why": "Working with agents rather than bare models: a coding agent with MCP context, Agent SDK patterns that lasted, hooks as guardrails.",
+      "match": {
+        "tags": [
+          "claude",
+          "agents"
+        ],
+        "title": [
+          "Claude Code|Agent SDK|MCP|Coding Agents?"
+        ]
+      },
+      "articles": [
+        4008700,
+        4029406,
+        5039950
+      ]
+    },
+    {
+      "name": "Postgres in Production",
+      "why": "Postgres under real load: serverless connections, hybrid search, zero-downtime migrations, keyset pagination and lost updates.",
+      "match": {
+        "tags": [
+          "postgres",
+          "database"
+        ],
+        "title": [
+          "Postgres|pgvector|Pagination|Lost Updates|Overwrote Each Other|Database Connections|Migrations"
+        ]
+      },
+      "articles": [
+        4510301,
+        4588756,
+        4704043,
+        4919364,
+        4951293
+      ]
+    },
+    {
+      "name": "Modern Node.js",
+      "why": "What Node.js does natively now and where it bites: type stripping, the test runner, npm hardening, require(esm) and memory leaks.",
+      "match": {
+        "tags": [
+          "node"
+        ],
+        "title": [
+          "Node\\.js (Runs TypeScript|Has a Test Runner)|require\\(esm\\)|CommonJS|Supply-Chain|Heap Snapshots|Node Process Kept Growing"
+        ]
+      },
+      "articles": [
+        4291292,
+        4346533,
+        4647406,
+        4836140,
+        4865874
+      ]
+    },
+    {
+      "name": "Resilient Node.js Backends",
+      "why": "Keeping a Node.js and NestJS backend correct under failure: retries, graceful shutdown, the outbox, cache stampedes and job queues.",
+      "match": {
+        "tags": [
+          "nestjs",
+          "backend"
+        ],
+        "title": [
+          "Retries|Idempotency|Graceful Shutdown|SIGTERM|Outbox|Stampede|BullMQ|Job Queue"
+        ]
+      },
+      "articles": [
+        4938681,
+        5054899,
+        5130397,
+        5146668,
+        5173385
+      ]
+    },
+    {
+      "name": "Next.js and NestJS, End to End",
+      "why": "A Next.js front end on a NestJS API: cookies and CORS first, then typed contracts, then refresh-token rotation.",
+      "match": {
+        "tags": [
+          "nestjs"
+        ],
+        "title": [
+          "(Next\\.js.*NestJS|NestJS.*Next\\.js)"
+        ]
+      },
+      "articles": [
+        5112607,
+        5137335,
+        5157276
+      ]
+    },
+    {
+      "name": "Shipping on Vercel",
+      "why": "Vercel platform features in production: WebSockets on Functions, background work, typed config and feature flags.",
+      "match": {
+        "tags": [
+          "vercel"
+        ],
+        "title": [
+          "on Vercel|Vercel (Functions|Flags|Blob)|vercel\\.ts|waitUntil"
+        ]
+      },
+      "articles": [
+        4248287,
+        4357479,
+        4973715,
+        4997421
+      ]
+    },
+    {
+      "name": "Search Visibility",
+      "why": "Being found by search engines and AI assistants: GEO, a bilingual site crawlers read correctly, and JSON-LD.",
+      "match": {
+        "tags": [
+          "seo"
+        ],
+        "title": [
+          "GEO|JSON-LD|Crawlers|Search|Cited by"
+        ]
+      },
+      "articles": [
+        4028960,
+        4231185,
+        5122275
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "id": 1378562,
+      "why": "A 2023 JavaScript fundamentals post, from before the field-notes run; nothing else covers the basics."
+    },
+    {
+      "id": 4366059,
+      "why": "The only CSS article (container queries, :has(), subgrid)."
+    },
+    {
+      "id": 4552636,
+      "why": "The only date/time article (Temporal)."
+    },
+    {
+      "id": 4875613,
+      "why": "The only end-to-end testing article (Playwright in CI); a testing series could start from it later."
+    }
+  ]
+}
