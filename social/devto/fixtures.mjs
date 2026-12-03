@@ -38,8 +38,18 @@ const page = (rows, u) => {
 // script: optional [{match: RegExp, status, headers, times}] answered first.
 // pool: other people's articles, served by ?tag= and /articles/search.
 // writes: an array to record POST /api/reactions in (otherwise writes get 405).
-export function fakeDevto({ articles = [], comments = {}, bodies = {}, me = ME, key = KEY, script = [], pool = [], writes = null } = {}) {
+// edge: true puts dev.to's Fastly cache in front of the article and comment
+// listings: the first answer for a full URL (path + query) is served again for
+// that exact URL forever, whatever was published or commented since.
+export function fakeDevto({ articles = [], comments = {}, bodies = {}, me = ME, key = KEY, script = [], pool = [], writes = null, edge = false } = {}) {
   const calls = [];
+  const cache = new Map();
+  const cached = (u, rows) => {
+    if (!edge) return respond(rows);
+    const k = u.pathname + u.search;
+    if (!cache.has(k)) cache.set(k, structuredClone(rows));
+    return respond(structuredClone(cache.get(k)), 200, { age: '86000', 'x-cache': 'HIT' });
+  };
   const fetch = async (url, init = {}) => {
     const u = new URL(url);
     calls.push({ url: u, init });
@@ -57,8 +67,8 @@ export function fakeDevto({ articles = [], comments = {}, bodies = {}, me = ME, 
     if (u.pathname === '/api/articles' && u.searchParams.get('tag')) return respond(pool.filter((a) => (a.tag_list || []).includes(u.searchParams.get('tag'))));
     if (u.pathname === '/api/articles/search') return respond(pool.filter((a) => a.title.toLowerCase().includes(String(u.searchParams.get('q')).toLowerCase())));
     if (u.pathname === '/api/users/me') return respond({ username: me, name: 'Ahmed Mahmoud' });
-    if (u.pathname === '/api/articles') return respond(page(u.searchParams.get('username') === me ? articles : [], u));
-    if (u.pathname === '/api/comments') return respond(page(comments[u.searchParams.get('a_id')] || [], u));
+    if (u.pathname === '/api/articles') return cached(u, page(u.searchParams.get('username') === me ? articles : [], u));
+    if (u.pathname === '/api/comments') return cached(u, page(comments[u.searchParams.get('a_id')] || [], u));
     const m = u.pathname.match(/^\/api\/articles\/(\d+)$/);
     if (m) {
       const a = [...articles, ...pool].find((x) => String(x.id) === m[1]);
