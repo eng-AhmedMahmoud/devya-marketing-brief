@@ -1,7 +1,7 @@
 // node --test social/devto/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ACCEPT, ForemError, KEYCHAIN, createClient, keychainCommand, readKeychainKey } from './forem.mjs';
+import { ACCEPT, FRESH_PARAM, ForemError, KEYCHAIN, createClient, keychainCommand, readKeychainKey } from './forem.mjs';
 import { KEY, ME, article, comment, fakeDevto, noSleep } from './fixtures.mjs';
 
 const client = (fake, over = {}) => createClient({ apiKey: KEY, fetch: fake.fetch, sleep: noSleep, minIntervalMs: 0, ...over });
@@ -47,6 +47,50 @@ test('comment trees are paged by top-level comment with a_id and per_page', asyn
   assert.equal(got.length, 3);
   assert.equal(got[0].children.length, 1);
   assert.deepEqual(fake.calls.map((c) => [c.url.pathname, c.url.searchParams.get('a_id'), c.url.searchParams.get('page')]), [['/api/comments', '9', '1'], ['/api/comments', '9', '2']]);
+});
+
+// One fake dev.to behind its edge cache; the test publishes and comments by
+// changing the origin data in place, after the first listings were cached.
+function edgeWorld() {
+  const articles = [article(1)];
+  const comments = { 1: [comment('sara', 'first')] };
+  const fake = fakeDevto({ edge: true, articles, comments });
+  const publish = () => { articles.unshift(article(2)); comments[1].push(comment('omar', 'second')); };
+  return { fake, publish };
+}
+
+test("article and comment listings bypass dev.to's edge cache: a new fresh value per listing, shared by its pages", async () => {
+  const { fake, publish } = edgeWorld();
+  let n = 0;
+  const c = client(fake, { perPage: 1, stamp: () => `s${++n}` });
+  assert.equal((await c.listArticles(ME)).length, 1);
+  assert.equal((await c.listComments(1)).length, 1);
+  publish();
+  fake.calls.length = 0;
+  assert.deepEqual((await c.listArticles(ME)).map((a) => a.id), [2, 1]);
+  assert.deepEqual((await c.listComments(1)).map((x) => x.user.username), ['sara', 'omar']);
+  const urls = fake.calls.map((x) => [x.url.pathname, x.url.searchParams.get('page'), x.url.searchParams.get(FRESH_PARAM)]);
+  assert.deepEqual(urls, [['/api/articles', '1', 's3'], ['/api/articles', '2', 's3'], ['/api/articles', '3', 's3'], ['/api/comments', '1', 's4'], ['/api/comments', '2', 's4'], ['/api/comments', '3', 's4']]);
+
+  // The default stamp differs between listings, even within one millisecond.
+  const d = fakeDevto({ articles: [article(1)], comments: { 1: [] } });
+  const dc = createClient({ apiKey: KEY, fetch: d.fetch, sleep: noSleep, minIntervalMs: 0 });
+  await dc.listComments(1);
+  await dc.listComments(1);
+  await dc.listArticles(ME);
+  const stamps = d.calls.map((x) => x.url.searchParams.get(FRESH_PARAM));
+  assert.equal(new Set(stamps).size, 3);
+  for (const s of stamps) assert.match(s, /^[0-9a-z]{4,}$/);
+});
+
+test('the same URL twice is served from the edge, missing what was published and commented since (the failure the fresh value prevents)', async () => {
+  const { fake, publish } = edgeWorld();
+  const c = client(fake, { stamp: () => 'same' });
+  await c.listArticles(ME);
+  await c.listComments(1);
+  publish();
+  assert.deepEqual((await c.listArticles(ME)).map((a) => a.id), [1]);
+  assert.equal((await c.listComments(1)).length, 1);
 });
 
 test('429 waits for Retry-After and retries; 5xx retries; then it succeeds', async () => {

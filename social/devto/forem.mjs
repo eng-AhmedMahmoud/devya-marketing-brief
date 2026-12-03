@@ -51,6 +51,21 @@ const dedupe = (rows, key) => {
   });
 };
 
+// dev.to serves GET /api/articles and GET /api/comments from its Fastly edge
+// cache (Surrogate-Control of a day or more), keyed by the full URL, and an
+// api-key header does not bypass it. Publishing an article or adding a comment
+// does not purge those listings, so a run could read the list an earlier run
+// cached: from 2026-11-29 to 2026-12-01 three runs in a row got an article list
+// without the 2-3 newest articles (their comments were never read), and a stale
+// comment tree hides new comments and the replies a post run must read back
+// (post-plan, post-record). Every article and comment listing therefore carries a
+// query parameter dev.to ignores, with a new value per listing; the edge has no
+// entry for that URL and asks dev.to's servers. All pages of one listing share
+// the value.
+export const FRESH_PARAM = 'fresh';
+let freshSeq = 0;
+const freshStamp = () => `${Date.now().toString(36)}${(freshSeq++ % 1296).toString(36).padStart(2, '0')}`;
+
 export function createClient({
   apiKey,
   fetch = globalThis.fetch,
@@ -60,6 +75,7 @@ export function createClient({
   maxTries = 4,
   minIntervalMs = 350,
   sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+  stamp = freshStamp,
 } = {}) {
   if (!apiKey) throw new ForemError('no dev.to API key');
   let last = 0;
@@ -108,8 +124,8 @@ export function createClient({
 
   return {
     me: () => getJson('/users/me'),
-    listArticles: async (username) => dedupe(await paginate('/articles', { username }), (a) => a?.id),
-    listComments: async (articleId) => dedupe(await paginate('/comments', { a_id: articleId }), (c) => c?.id_code),
+    listArticles: async (username) => dedupe(await paginate('/articles', { username, [FRESH_PARAM]: stamp() }), (a) => a?.id),
+    listComments: async (articleId) => dedupe(await paginate('/comments', { a_id: articleId, [FRESH_PARAM]: stamp() }), (c) => c?.id_code),
     getArticle: (id) => getJson(`/articles/${encodeURIComponent(id)}`),
     // Discovery: one page each (most popular in the last `top` days).
     articlesByTag: (tag, top, perPage = 30) => getJson('/articles', { tag, top, per_page: perPage }),

@@ -85,6 +85,35 @@ test('second run finds nothing new: no model call, no duplicate queue items', as
   }
 });
 
+test("next day's run drafts comments on an article published after the last run, and new comments on an old one, through dev.to's edge cache", async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'devto-scan-edge-'));
+  try {
+    const articles = [article(1, { comments_count: 1 }), article(2, { comments_count: 0 })];
+    const comments = { 1: [comment('sara', 'Does the retry respect Retry-After?', [], { id: 'old1' })] };
+    const fake = fakeDevto({ edge: true, articles, comments });
+    const store = openStore(dir);
+    // A new client per run, as each launchd run is a new process.
+    const run = (at) => runScan({ client: createClient({ apiKey: KEY, fetch: fake.fetch, sleep: noSleep, minIntervalMs: 0 }), store, username: ME, runModel: fakeModel(), now: () => new Date(at) });
+    const day1 = await run('2026-12-01T06:30:00Z');
+    assert.deepEqual([day1.summary.articles, day1.summary.newComments, day1.summary.drafted], [2, 1, 1]);
+
+    // During the day: a new article gets a comment, article 2 gets its first, article 1 a second.
+    articles.unshift(article(3, { comments_count: 1 }));
+    articles.find((a) => a.id === 2).comments_count = 1;
+    articles.find((a) => a.id === 1).comments_count = 2;
+    comments[3] = [comment('omar', 'How do you test the stalled-job path?', [], { id: 'new3' })];
+    comments[2] = [comment('lina', 'Which Node version did you use?', [], { id: 'new2' })];
+    comments[1].push(comment('dina', 'And with a 503?', [], { id: 'late1' }));
+
+    const day2 = await run('2026-12-02T06:30:00Z');
+    assert.equal(day2.summary.articles, 3, 'the article published after day 1 is listed');
+    assert.deepEqual([day2.summary.scanned, day2.summary.newComments, day2.summary.drafted, day2.summary.seenBefore], [3, 3, 3, 1]);
+    assert.deepEqual(store.loadQueue().items.map((x) => x.id).sort(), ['late1', 'new2', 'new3', 'old1']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('a comment that fails drafting stays unseen and is retried; after 3 runs it is flagged', async () => {
   const h = harness();
   try {
