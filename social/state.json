@@ -488,6 +488,14 @@
         "by": "routine",
         "proof": "proof/2026-12-03-instagram.jpg"
       }
+    },
+    "2026-12-05": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7534890142189154305/",
+        "at": "2026-12-05 10:04",
+        "by": "routine",
+        "proof": "proof/2026-12-05-linkedin.jpg"
+      }
     }
   }
 }
