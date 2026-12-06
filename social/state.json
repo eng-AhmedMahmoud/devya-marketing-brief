@@ -539,6 +539,24 @@
         "at": "2026-12-06 10:22",
         "by": "routine",
         "proof": "proof/2026-12-06-linkedin.jpg"
+      },
+      "linkedin_video": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535299252722487296/",
+        "at": "2026-12-06 13:18",
+        "by": "routine",
+        "proof": "proof/2026-12-06-linkedin_video.jpg"
+      },
+      "facebook_reel": {
+        "url": "https://www.facebook.com/reel/1805493294914030/",
+        "at": "2026-12-06 13:18",
+        "by": "routine",
+        "proof": "proof/2026-12-06-facebook_reel.jpg"
+      },
+      "instagram_reel": {
+        "url": "https://www.instagram.com/devyasoftware/reel/DgmubCXpKdF/",
+        "at": "2026-12-06 13:18",
+        "by": "routine",
+        "proof": "proof/2026-12-06-instagram_reel.jpg"
       }
     }
   }
