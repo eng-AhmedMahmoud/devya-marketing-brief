@@ -596,6 +596,14 @@
         "by": "routine",
         "proof": "proof/2026-12-07-facebook_story.jpg"
       }
+    },
+    "2026-12-08": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7535977097635217409",
+        "at": "2026-12-08 10:03",
+        "by": "routine",
+        "proof": "proof/2026-12-08-linkedin.jpg"
+      }
     }
   }
 }
