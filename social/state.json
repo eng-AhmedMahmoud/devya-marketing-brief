@@ -622,6 +622,14 @@
         "by": "routine",
         "proof": "proof/2026-12-08-instagram_reel.jpg"
       }
+    },
+    "2026-12-09": {
+      "linkedin": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:7536339214368571392/",
+        "at": "2026-12-09 10:01",
+        "by": "routine",
+        "proof": "proof/2026-12-09-linkedin.jpg"
+      }
     }
   }
 }
