@@ -673,6 +673,24 @@
         "at": "2026-12-10 10:13",
         "by": "routine",
         "proof": "proof/2026-12-10-linkedin.jpg"
+      },
+      "linkedin_video": {
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536747318566592512/",
+        "at": "2026-12-10 13:08",
+        "by": "routine",
+        "proof": "proof/2026-12-10-linkedin_video.jpg"
+      },
+      "facebook_reel": {
+        "url": "https://www.facebook.com/reel/1143807061758687/",
+        "at": "2026-12-10 13:08",
+        "by": "routine",
+        "proof": "proof/2026-12-10-facebook_reel.jpg"
+      },
+      "instagram_reel": {
+        "url": "https://www.instagram.com/devyasoftware/reel/DgxAiBNpAKE/",
+        "at": "2026-12-10 13:08",
+        "by": "routine",
+        "proof": "proof/2026-12-10-instagram_reel.jpg"
       }
     }
   }
