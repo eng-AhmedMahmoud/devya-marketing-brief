@@ -36,6 +36,15 @@ Slots: LinkedIn 10:00, LinkedIn video + Reels 13:00, Facebook + Story 19:30, Ins
 | 29 | Sun 13 Dec | product | product | Moving Stores: an online store whose menu comes from the till | AR / EN |
 | 30 | Mon 14 Dec | engineering | code | OFFSET pagination slows down on every page: keyset cursors | AR / EN |
 | 31 | Tue 15 Dec | product | checklist | Moving Accounting: double-entry books with ZATCA and ETA e-invoicing built in | EN / AR |
+| 32 | Wed 16 Dec | client-value | compare | Ask your vendor for a glossary of your terms before the first screen | AR / EN |
+| 33 | Thu 17 Dec | engineering | code | Four Content Security Policy directives that need no nonce | AR / EN |
+| 34 | Fri 18 Dec | bts | statement | Found a vulnerability in a Devya system? How we handle the report | AR / EN |
+| 35 | Sat 19 Dec | bts | terminal | Same name, different company: how to know it's really Devya | EN / AR |
+| 36 | Sun 20 Dec | client-value | checklist | Ask your vendor for a one-page escalation chain at kickoff | AR / EN |
+| 37 | Mon 21 Dec | engineering | compare | A CSP nonce makes every page dynamic: scope it, roll out report-only | AR / EN |
+| 38 | Tue 22 Dec | product | product | Devya X-Ray: a free snapshot first, then a two-week review verified in code | EN / AR |
+| 39 | Wed 23 Dec | client-value | checklist | Ask for staff training and a one-page guide with every release | AR / EN |
+| 40 | Thu 24 Dec | engineering | terminal | A key committed once stays in git history: block secrets before the commit | AR / EN |
 
 ## Day 1 · Sun 15 Nov · Three open-source guardrails on every repo: leakhook, envcheck, i18n-check
 
@@ -2958,3 +2967,905 @@ Details: https://www.devya.dev/projects/moving-accounting?utm_source=facebook&ut
 ```
 
 **Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 32 · Wed 16 Dec · Ask your vendor for a glossary of your terms before the first screen
+
+Pillar **client-value** · layout **compare** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (build a glossary of the client's terms in discovery and check every screen against it), phrased as buyer advice for any vendor; devya.dev/solutions process step 1 'Discovery & Assessment' before step 2 'Solution Design' (page copy read from the site source, messages/en.json serviceSolutions)
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-16/linkedin.png" alt="LinkedIn card, 2026-12-16" width="480"> `1200×627`
+
+```text
+Wrong terminology is one of the cheapest problems to prevent in a software project, and one of the most expensive to fix late.
+
+In health, finance, science or government, words have exact meanings. A screen that says 'member' where your staff say 'patient', or 'invoice' where your regulator says 'tax invoice', isn't a small typo to the people using it. It tells them the team didn't understand their work, and every mismatch costs another review round.
+
+Before anyone designs a screen, ask your vendor for a shared glossary, built with you during discovery:
+→ Every domain term your staff use, with its meaning in one line.
+→ The Arabic and English pair for each, so both versions say the same thing.
+→ The terms to avoid, and why.
+→ A rule that every label, message and email is checked against it before you review a build.
+
+It's a short document, written once, and it pays off on every screen after.
+
+In our process, discovery and assessment come first, before any solution design.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms
+
+#ProductDevelopment #SoftwareDevelopment #MENA #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-16/facebook.png" alt="Facebook card, 2026-12-16" width="320"> `1080×1350`
+
+```text
+قاموس المصطلحات خطوة صغيرة توفّر عليك جولات مراجعة كثيرة.
+
+في مجالات مثل الصحة والمالية والعمل الحكومي، لكل كلمة معنى دقيق. وحين يرى المستخدم في التطبيق كلمة غير التي يستخدمها في عمله، يشعر أن من بناه لم يفهم مجاله.
+
+لذلك اطلب من شركة البرمجة في مرحلة الاكتشاف قاموسًا مشتركًا تكتبانه معًا: كل مصطلح يستخدمه فريقك ومعناه في سطر واحد، ومقابله بالعربية والإنجليزية، ثم مراجعة كل شاشة ورسالة عليه قبل أن تستلم أي نسخة.
+
+تخطط لتطبيق في مجال متخصص؟ اطّلع على طريقة عملنا.
+
+التفاصيل: https://www.devya.dev/solutions?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-16/instagram.png" alt="Instagram card, 2026-12-16" width="320"> `1080×1350`
+
+```text
+Ask your vendor for a glossary before the first screen.
+In health, finance or government apps, the wrong word on a screen costs a review round and tells users the team didn't get their field.
+Build a shared glossary in discovery: your terms, their meaning, the Arabic and English pair, and every label checked against it.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms
+
+#BuildWithDevya #ProductDesign #Startups #MENA
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-16/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Health, finance or government app? Ask your vendor for a glossary of your terms before the first screen is built.
+
+One-liner AR: اطلب من شركة البرمجة قاموس المصطلحات الخاصة بمجالك قبل بناء أول شاشة.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Health, finance or government app? Ask your vendor for a glossary of your terms before the first screen is built.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms&utm_content=reel
+
+#ProductDevelopment #SoftwareDevelopment #MENA
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+اطلب من شركة البرمجة قاموس المصطلحات الخاصة بمجالك قبل بناء أول شاشة.
+
+التفاصيل: https://www.devya.dev/solutions?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms&utm_content=reel
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Health, finance or government app? Ask your vendor for a glossary of your terms before the first screen is built.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-16-ask-your-vendor-for-a-glossary-of-your-terms&utm_content=reel
+
+#BuildWithDevya #ProductDesign #Startups #MENA
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 33 · Thu 17 Dec · Four Content Security Policy directives that need no nonce
+
+Pillar **engineering** · layout **code** · source https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes
+
+Basis: Devya blog field notes: Content Security Policy in the Next.js App Router (object-src 'none', base-uri 'self', form-action 'self' and frame-ancestors 'none' need no nonce and stay cacheable in next.config.js headers(); script-src is the expensive directive). Post body read from its canonical cross-post copy (~/.config/devya-social/devto/series/4393501-body-before.md): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-17/linkedin.png" alt="LinkedIn card, 2026-12-17" width="480"> `1200×627`
+
+```text
+A Content Security Policy doesn't have to start with the hard part.
+
+Most CSP guides open with script-src and nonces. In the Next.js App Router that is the expensive directive: generating a per-request nonce takes every route it covers out of static rendering.
+
+Four directives paid for themselves in our apps before we touched script-src. None needs a nonce, none breaks anything, and all four can sit in the headers() function in next.config.js, so pages stay fully cacheable:
+
+→ object-src 'none' removes the legacy plugin vector.
+→ base-uri 'self' stops an injected <base> tag from silently repointing every relative URL on the page.
+→ form-action 'self' stops an injected form from posting credentials to another origin.
+→ frame-ancestors 'none' is the modern replacement for X-Frame-Options. Keeping X-Frame-Options: DENY next to it costs nothing and covers very old browsers.
+
+Ship these this week. Leave script-src, the directive that needs the nonce, for a planned change on the routes that render user input.
+
+Field notes, including the full nonce setup:
+https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that
+
+#WebSecurity #NextJS #CSP #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-17/facebook.png" alt="Facebook card, 2026-12-17" width="320"> `1080×1350`
+
+```text
+سياسة أمان المحتوى (CSP) تمنع المتصفح من تشغيل أكواد لم تكتبها، وجزء منها لا يكلّف شيئًا.
+
+أربعة توجيهات نضيفها قبل أي شيء آخر: منع الإضافات القديمة، ومنع تغيير العنوان الأساسي لروابط الصفحة، ومنع إرسال النماذج إلى موقع آخر، ومنع عرض موقعك داخل إطار في صفحة أخرى.
+
+هذه التوجيهات تُضاف في ملف next.config.js ولا تحتاج إلى رمز خاص لكل زيارة، فتبقى صفحاتك سريعة ومخزنة مؤقتًا كما هي.
+
+اطلب من فريقك التقني إضافتها هذا الأسبوع.
+
+التفاصيل: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-17/instagram.png" alt="Instagram card, 2026-12-17" width="320"> `1080×1350`
+
+```text
+Content Security Policy: start with the four free directives.
+object-src 'none', base-uri 'self', form-action 'self' and frame-ancestors 'none' need no nonce and break nothing. Put them in next.config.js headers() and every page stays cacheable.
+script-src is the expensive one. Plan it separately.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that
+
+#BuildWithDevya #WebSecurity #NextJS #WebDevelopment
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-17/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Content Security Policy without a nonce: four directives that block real attacks and keep every page cacheable.
+
+One-liner AR: سياسة أمان المحتوى بلا nonce: أربعة توجيهات تسد ثغرات حقيقية وتبقي صفحاتك قابلة للتخزين المؤقت.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Content Security Policy without a nonce: four directives that block real attacks and keep every page cacheable.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that&utm_content=reel
+
+#WebSecurity #NextJS #CSP
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+سياسة أمان المحتوى بلا nonce: أربعة توجيهات تسد ثغرات حقيقية وتبقي صفحاتك قابلة للتخزين المؤقت.
+
+التفاصيل: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that&utm_content=reel
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Content Security Policy without a nonce: four directives that block real attacks and keep every page cacheable.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-17-four-content-security-policy-directives-that&utm_content=reel
+
+#BuildWithDevya #WebSecurity #NextJS #WebDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 34 · Fri 18 Dec · Found a vulnerability in a Devya system? How we handle the report
+
+Pillar **bts** · layout **statement** · source https://www.devya.dev/security
+
+Basis: devya.dev/security 'Responsible Disclosure': report with enough detail to reproduce, to the address on the page; prompt acknowledgement, updates while investigating, no legal action against good-faith research; reasonable time before public disclosure; don't access or modify data that isn't yours (page copy read from the site source, app/security and messages/en.json). The email address is left out of captions: the validator reads '@' as a mention
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-18/linkedin.png" alt="LinkedIn card, 2026-12-18" width="480"> `1200×627`
+
+```text
+Found a security vulnerability in a Devya system? Here's what we promise in return, and what we ask.
+
+The responsible-disclosure section of our security page asks for one thing: enough detail to reproduce the issue, sent to the contact address listed there.
+
+What we commit to:
+→ We acknowledge your report promptly.
+→ We keep you informed while we investigate.
+→ We will not pursue legal action against good-faith security research.
+
+What we ask of researchers:
+→ Give us reasonable time to fix it before any public disclosure.
+→ Don't access or modify data that isn't yours.
+
+Why publish it? A researcher who can't find a reporting channel, or worries about a lawyer's letter, often says nothing. Then the first person to act on the flaw is the wrong one.
+
+If you're assessing any software vendor, ask whether they publish a disclosure policy. It shows how they will behave on the day something goes wrong.
+
+Details: https://www.devya.dev/security?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we
+
+#CyberSecurity #ResponsibleDisclosure #InfoSec #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-18/facebook.png" alt="Facebook card, 2026-12-18" width="320"> `1080×1350`
+
+```text
+وجدت ثغرة أمنية في أحد أنظمة Devya؟ هذا ما نطلبه منك وما نلتزم به.
+
+أرسل إلينا تفاصيل تكفي لتكرار المشكلة، على عنوان البريد المذكور في صفحة الأمان.
+
+في المقابل نؤكد استلام البلاغ سريعًا، ونبقيك على اطلاع أثناء التحقيق، ولا نتخذ أي إجراء قانوني ضد البحث الأمني بحسن نية.
+
+ونطلب منك أن تمنحنا وقتًا معقولًا للإصلاح قبل أي نشر علني، وألا تصل إلى بيانات لا تخصك أو تعدّلها.
+
+وإن كنت تقيّم أي شركة برمجة، فاسألها: هل لديكم سياسة منشورة للإفصاح عن الثغرات؟
+
+التفاصيل: https://www.devya.dev/security?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we
+
+#الأمن_السيبراني #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-18/instagram.png" alt="Instagram card, 2026-12-18" width="320"> `1080×1350`
+
+```text
+Tell us first if you find a security vulnerability in a Devya system.
+Send enough detail to reproduce it to the address on our security page. We acknowledge it promptly, keep you posted, and take no legal action over good-faith research. We only ask for reasonable time to fix it before it goes public.
+
+Details: https://www.devya.dev/security?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we
+
+#BuildWithDevya #CyberSecurity #InfoSec #BehindTheScenes
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-18/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Found a security vulnerability in a Devya system? Report it, and good-faith research never meets legal action.
+
+One-liner AR: وجدت ثغرة أمنية في أحد أنظمة Devya؟ أبلغنا، ولن نتخذ إجراءً قانونيًا ضد البحث بحسن نية.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Found a security vulnerability in a Devya system? Report it, and good-faith research never meets legal action.
+
+Details: https://www.devya.dev/security?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we&utm_content=reel
+
+#CyberSecurity #ResponsibleDisclosure #InfoSec
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+وجدت ثغرة أمنية في أحد أنظمة Devya؟ أبلغنا، ولن نتخذ إجراءً قانونيًا ضد البحث بحسن نية.
+
+التفاصيل: https://www.devya.dev/security?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we&utm_content=reel
+
+#الأمن_السيبراني #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Found a security vulnerability in a Devya system? Report it, and good-faith research never meets legal action.
+
+Details: https://www.devya.dev/security?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-18-found-a-vulnerability-in-a-devya-system-how-we&utm_content=reel
+
+#BuildWithDevya #CyberSecurity #InfoSec #BehindTheScenes
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 35 · Sat 19 Dec · Same name, different company: how to know it's really Devya
+
+Pillar **bts** · layout **terminal** · source https://www.devya.dev/
+
+Basis: devya.dev home page FAQ: the only official domain is devya.dev; founded in 2022, headquartered in Cairo; reach the team through the contact form at devya.dev/contact; other companies with Devya in their name (in Egypt, the UAE and further away) are not affiliated (page copy read from the site source, components/faq and messages/en.json faq.items brand-2, brand-4, brand-5, brand-6). No other company is named
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-19/linkedin.png" alt="LinkedIn card, 2026-12-19" width="480"> `1200×627`
+
+```text
+Devya is a name more than one company uses. Before you sign, pay or send a file, here's how to know it's us.
+
+The FAQ on our home page answers it:
+→ Our only official domain is devya.dev.
+→ We're a software development company, founded in 2022 and headquartered in Cairo, Egypt.
+→ You can reach the team through the contact form at devya.dev/contact.
+→ Other companies with Devya in their name, in Egypt, the Gulf and further away, are not affiliated with us.
+
+Why say it out loud? A shared name causes honest mix-ups: a review left on the wrong profile, an invoice sent to the wrong company, a job application that lands somewhere else. Checking the domain clears up all of them.
+
+So if a message, proposal or job offer says it comes from Devya and its link or address isn't on devya.dev, ask us before you reply.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s
+Details: https://www.devya.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s
+
+#SoftwareDevelopment #Egypt #MENA #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2026-12-19/facebook.png" alt="Facebook card, 2026-12-19" width="320"> `1080×1350`
+
+```text
+Talking to someone who says they're from Devya? Check one thing first: the domain.
+
+More than one company carries the Devya name. Ours is the software development company founded in Cairo in 2022, and our only official domain is devya.dev, for the website and for email.
+
+If a message, offer or invoice uses the Devya name from any other address, ask us before you reply, pay or share a file.
+
+Contact: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s
+
+#BuildWithDevya #Egypt
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2026-12-19/instagram.png" alt="Instagram card, 2026-12-19" width="320"> `1080×1350`
+
+```text
+أكثر من شركة تحمل اسم Devya، فكيف تتأكد أنك تتعامل معنا؟
+انظر إلى النطاق: موقعنا الرسمي الوحيد هو devya.dev، ومنه بريدنا الإلكتروني أيضًا.
+نحن شركة تطوير برمجيات تأسست في القاهرة عام 2022.
+وإن وصلتك رسالة أو عرض باسم Devya من عنوان آخر، فراسلنا قبل أن ترد.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s
+
+#مصر #تطوير_البرمجيات #ريادة_الأعمال #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-19/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Several companies use the name Devya. Ours is the one at devya.dev, founded in Cairo in 2022.
+
+One-liner AR: أكثر من شركة تحمل اسم Devya، وشركتنا صاحبة الموقع الرسمي devya.dev وتأسست في القاهرة عام 2022.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Several companies use the name Devya. Ours is the one at devya.dev, founded in Cairo in 2022.
+
+Details: https://www.devya.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s&utm_content=reel
+
+#SoftwareDevelopment #Egypt #MENA
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Several companies use the name Devya. Ours is the one at devya.dev, founded in Cairo in 2022.
+
+Details: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s&utm_content=reel
+
+#BuildWithDevya #Egypt
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+أكثر من شركة تحمل اسم Devya، وشركتنا صاحبة الموقع الرسمي devya.dev وتأسست في القاهرة عام 2022.
+
+التفاصيل: https://www.devya.dev/?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-19-same-name-different-company-how-to-know-it-s&utm_content=reel
+
+#مصر #تطوير_البرمجيات #ريادة_الأعمال #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 36 · Sun 20 Dec · Ask your vendor for a one-page escalation chain at kickoff
+
+Pillar **client-value** · layout **checklist** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (a one-page escalation chain at kickoff with response times and out-of-hours contacts; agree in writing what counts as urgent), phrased as buyer advice for any vendor; no claim about Devya's own contracts
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-20/linkedin.png" alt="LinkedIn card, 2026-12-20" width="480"> `1200×627`
+
+```text
+Most early friction on a software project isn't a bug. It's two sides disagreeing on what counts as urgent.
+
+You see a broken checkout as a fire. The team logged it as a normal ticket for next sprint. Nobody was careless; nobody had written it down.
+
+At kickoff, ask your vendor for a one-page escalation chain:
+1. The delivery lead, with a response time.
+2. The head of engineering, next in line, with a response time.
+3. The founder or managing partner, as the last step.
+4. An out-of-hours contact for each, and when you may use it.
+5. A written list of what counts as urgent, such as failed payments, sign-in down or exposed data, and what doesn't.
+
+You may never need it. That is the point: knowing whom to call is what keeps the day something breaks calm.
+
+Planning a build? Talk to us.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain
+
+#ProjectManagement #SoftwareDevelopment #Startups #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-20/facebook.png" alt="Facebook card, 2026-12-20" width="320"> `1080×1350`
+
+```text
+عندما يتعطل شيء عاجل في تطبيقك، هل تعرف بمن تتصل؟
+
+كثير من الخلاف في بداية المشاريع سببه أن صاحب المشروع وفريق التطوير لا يتفقان على ما يُعد عاجلًا.
+
+لذلك اطلب من شركة البرمجة عند بداية المشروع صفحة واحدة لسلسلة التصعيد: مدير التسليم، ثم رئيس الهندسة، ثم المؤسس، ولكل منهم زمن للرد ورقم لخارج أوقات العمل. واتفقا كتابةً على ما يُعد عاجلًا، مثل تعطل الدفع أو تسجيل الدخول.
+
+قد لا تحتاج إليها أبدًا، لكنك ستعرف بمن تتصل.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-20/instagram.png" alt="Instagram card, 2026-12-20" width="320"> `1080×1350`
+
+```text
+Who do you call when it's urgent?
+Ask your vendor for a one-page escalation chain at kickoff: delivery lead, head of engineering, founder, each with a response time and an out-of-hours contact.
+Then agree in writing what counts as urgent.
+Save this for your next project.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain
+
+#BuildWithDevya #Startups #ProjectManagement #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-20/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Before kickoff, ask your vendor for a one-page escalation chain: who to call, how fast they answer, and what counts as urgent.
+
+One-liner AR: قبل بداية المشروع اطلب من شركة البرمجة صفحة واحدة لسلسلة التصعيد: بمن تتصل، ومتى يرد، وما الذي يُعد عاجلًا.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Before kickoff, ask your vendor for a one-page escalation chain: who to call, how fast they answer, and what counts as urgent.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain&utm_content=reel
+
+#ProjectManagement #SoftwareDevelopment #Startups
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+قبل بداية المشروع اطلب من شركة البرمجة صفحة واحدة لسلسلة التصعيد: بمن تتصل، ومتى يرد، وما الذي يُعد عاجلًا.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain&utm_content=reel
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Before kickoff, ask your vendor for a one-page escalation chain: who to call, how fast they answer, and what counts as urgent.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-20-ask-your-vendor-for-a-one-page-escalation-chain&utm_content=reel
+
+#BuildWithDevya #Startups #ProjectManagement #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 37 · Mon 21 Dec · A CSP nonce makes every page dynamic: scope it, roll out report-only
+
+Pillar **engineering** · layout **compare** · source https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes
+
+Basis: Devya blog field notes: CSP in the Next.js App Router (reading the nonce with headers() renders every route under the layout per request; nonce plus 'strict-dynamic' behind a login, static policy on content-heavy sites, scoped with the middleware matcher; Content-Security-Policy-Report-Only for at least a week; filter chrome-extension:/moz-extension: reports). Post body read from its canonical cross-post copy (~/.config/devya-social/devto/series/4393501-body-before.md): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-21/linkedin.png" alt="LinkedIn card, 2026-12-21" width="480"> `1200×627`
+
+```text
+Adding a CSP nonce in Next.js cost us our static pages, a cost we hadn't budgeted for.
+
+A nonce is a random token generated per request; it appears in script-src and on every allowed <script>. It only protects you while it's unpredictable. Cached HTML that hands every visitor the same nonce is no safer than 'unsafe-inline'. So Next.js treats headers() as a dynamic API: once the root layout reads the nonce, every route under it renders on each request. Our prerendered marketing pages became server-rendered on every hit.
+
+What we do now:
+→ Nonce plus 'strict-dynamic' on anything behind a login.
+→ A static policy on content-heavy pages, which stay prerendered. The middleware matcher decides which routes get a nonce, and skips prefetch requests.
+→ The same policy goes out as Content-Security-Policy-Report-Only for at least a week, so weekday and weekend traffic both show up. A mistake becomes a log line instead of a blank page.
+→ Reports from chrome-extension: and moz-extension: origins get filtered before any alert. On the first day they were most of the noise.
+
+Field notes:
+https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it
+
+#NextJS #WebSecurity #WebPerformance #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-21/facebook.png" alt="Facebook card, 2026-12-21" width="320"> `1080×1350`
+
+```text
+هل أضاف فريقك سياسة أمان المحتوى (CSP) إلى موقعك؟ اسأله عن أثرها على السرعة.
+
+أقوى صورة منها تعتمد على رمز عشوائي جديد في كل طلب اسمه nonce. هذا الرمز يمنع تشغيل الأكواد المحقونة، لكنه يمنع أيضًا تجهيز الصفحات مسبقًا، فتُبنى كل صفحة من جديد عند كل زيارة.
+
+ما نعتمده: الحماية الكاملة للصفحات التي تقع خلف تسجيل الدخول، وسياسة ثابتة للصفحات التعريفية فتبقى سريعة. ونجرّب السياسة أسبوعًا كاملًا على الأقل في وضع المراقبة قبل أن نفعّلها.
+
+التفاصيل: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-21/instagram.png" alt="Instagram card, 2026-12-21" width="320"> `1080×1350`
+
+```text
+A CSP nonce turns every page it covers into a per-request render.
+Behind a login, that's the right trade: injected scripts don't run. Content-heavy pages can keep a static policy and stay prerendered.
+Scope the nonce with the middleware matcher, and run the policy as Report-Only for at least a week first.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it
+
+#BuildWithDevya #NextJS #WebSecurity #JavaScript #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-21/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A CSP nonce turns every page it covers dynamic. Scope it to the routes that render user input.
+
+One-liner AR: رمز nonce في سياسة أمان المحتوى يجعل كل صفحة يغطيها ديناميكية، فاقصره على الصفحات التي تعرض محتوى المستخدمين.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A CSP nonce turns every page it covers dynamic. Scope it to the routes that render user input.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it&utm_content=reel
+
+#NextJS #WebSecurity #WebPerformance
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+رمز nonce في سياسة أمان المحتوى يجعل كل صفحة يغطيها ديناميكية، فاقصره على الصفحات التي تعرض محتوى المستخدمين.
+
+التفاصيل: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it&utm_content=reel
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A CSP nonce turns every page it covers dynamic. Scope it to the routes that render user input.
+
+Details: https://www.devya.dev/blogs/csp-nonce-nextjs-app-router-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-21-a-csp-nonce-makes-every-page-dynamic-scope-it&utm_content=reel
+
+#BuildWithDevya #NextJS #WebSecurity #JavaScript #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 38 · Tue 22 Dec · Devya X-Ray: a free snapshot first, then a two-week review verified in code
+
+Pillar **product** · layout **product** · source https://www.devya.dev/x-ray
+
+Basis: devya.dev/x-ray (page copy read from the site source, messages/en.json serviceXray): free self-serve snapshot in minutes, no commitment; paid deep review of codebase, infrastructure and delivery against a 7-pillar, 114-practice framework; every finding traced to a place in the code or infrastructure and ranked by impact; report plus 90-day remediation roadmap; delivered in 2 weeks; Devya's own engineering scored 87% under an international engineering accelerator. Prices left out on purpose
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-22/linkedin.png" alt="LinkedIn card, 2026-12-22" width="480"> `1200×627`
+
+```text
+Before you hire a new team to rescue a stalled product, get a code review of what's actually in the repository.
+
+Most audits interview your team and take their word for it. Devya X-Ray reads the code.
+
+How it works:
+→ Start with the free self-serve snapshot. It shows where you stand in minutes, with no commitment.
+→ The paid deep review assesses your codebase, infrastructure and delivery practices against 114 practices in seven pillars: code quality, architecture, security, testing, delivery, operations and team.
+→ Every finding is traced to a specific place in your code or infrastructure and ranked by impact, so you know what to fix first.
+→ You get the report and a 90-day remediation roadmap. The full review runs end to end in two weeks.
+
+We built it from the inside: Devya's own engineering was assessed under an international engineering accelerator and scored 87%. X-Ray turns that framework into a service for other teams.
+
+Try it: https://xray.devya.dev/en?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+Details: https://www.devya.dev/x-ray?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+
+#CodeReview #EngineeringLeadership #CTO #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2026-12-22/facebook.png" alt="Facebook card, 2026-12-22" width="320"> `1080×1350`
+
+```text
+A code review that checks every claim in the code itself: Devya X-Ray.
+
+Thinking of handing a stalled app to a new team? Find out what's in it first.
+
+Start with the free snapshot. It shows where your engineering stands in minutes. The paid deep review checks your code against 114 practices in seven pillars, traces every finding to a place in your code or infrastructure, and ends with a 90-day plan of what to fix first. It runs in two weeks.
+
+Try it: https://xray.devya.dev/en?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+Details: https://www.devya.dev/x-ray?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+
+#BuildWithDevya #CodeReview #Startups
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2026-12-22/instagram.png" alt="Instagram card, 2026-12-22" width="320"> `1080×1350`
+
+```text
+مراجعة الكود نفسه، لا الاكتفاء بسؤال الفريق: هذا ما تقدمه Devya X-Ray.
+ابدأ بلقطة مجانية تعرف منها وضعك الهندسي في دقائق.
+وعندما تحتاج إلى العمق، تفحص المراجعة الكاملة 114 ممارسة في سبعة محاور على الكود الفعلي، وتربط كل ملاحظة بموضعها، وتنتهي بخطة إصلاح لمدة 90 يومًا خلال أسبوعين.
+
+جرّبها: https://xray.devya.dev/en?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+التفاصيل: https://www.devya.dev/x-ray?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two
+
+#مراجعة_الكود #تطوير_البرمجيات #السعودية #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-22/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Before a rescue, a code review: Devya X-Ray starts free and ends with a 90-day roadmap verified in your code.
+
+One-liner AR: مراجعة الكود نفسه مع Devya X-Ray: لقطة مجانية أولًا، ثم تقرير موثّق وخطة 90 يومًا خلال أسبوعين.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Before a rescue, a code review: Devya X-Ray starts free and ends with a 90-day roadmap verified in your code.
+
+Details: https://www.devya.dev/x-ray?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two&utm_content=reel
+
+#CodeReview #EngineeringLeadership #CTO
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Before a rescue, a code review: Devya X-Ray starts free and ends with a 90-day roadmap verified in your code.
+
+Details: https://www.devya.dev/x-ray?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two&utm_content=reel
+
+#BuildWithDevya #CodeReview #Startups
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+مراجعة الكود نفسه مع Devya X-Ray: لقطة مجانية أولًا، ثم تقرير موثّق وخطة 90 يومًا خلال أسبوعين.
+
+التفاصيل: https://www.devya.dev/x-ray?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-22-devya-x-ray-a-free-snapshot-first-then-a-two&utm_content=reel
+
+#مراجعة_الكود #تطوير_البرمجيات #السعودية #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 39 · Wed 23 Dec · Ask for staff training and a one-page guide with every release
+
+Pillar **client-value** · layout **checklist** · source https://www.devya.dev/solutions
+
+Basis: devya.dev/solutions process step 6 'Training & Support' after step 5 'Deployment & Integration' (page copy read from the site source, messages/en.json serviceSolutions); competitor intel guide.do (adoption kit: a short live training and a one-page guide in the staff's language), phrased as buyer advice
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-23/linkedin.png" alt="LinkedIn card, 2026-12-23" width="480"> `1200×627`
+
+```text
+Training is the part of a software release that decides whether anyone uses it.
+
+A new system your staff don't adopt reads as a failed project, even when the code is good. The cashier goes back to the old spreadsheet, the branch manager asks IT for every report, and a few months later someone asks what the money bought.
+
+So when a release reaches many users, ask your vendor for an adoption kit as part of the scope:
+→ A short live training for the people who will use it, not only the managers who approved it.
+→ A one-page guide for each role, in their language: Arabic and English if your team works in both.
+→ Written around the screens they will open, not the full feature list.
+→ A named contact for questions in the first weeks after launch.
+
+It's a small part of the scope, and it makes the success visible to the people who paid for it.
+
+In our process, training and support is the last step, after deployment and integration with your existing systems.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with
+
+#DigitalTransformation #ChangeManagement #SoftwareDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-23/facebook.png" alt="Facebook card, 2026-12-23" width="320"> `1080×1350`
+
+```text
+تدريب الموظفين جزء من المشروع، لا خدمة إضافية بعده.
+
+النظام الجديد الذي لا يستخدمه فريقك يبدو مشروعًا فاشلًا، حتى لو كان الكود ممتازًا.
+
+لذلك اطلب من شركة البرمجة مع كل إصدار: تدريبًا مباشرًا قصيرًا لمن سيستخدمون النظام فعلًا، ودليلًا من صفحة واحدة لكل دور بلغتهم، وجهة تواصل محددة للأسئلة في الأسابيع الأولى.
+
+والتدريب والدعم هما آخر خطوة في طريقة عملنا، بعد النشر والربط بأنظمتك الحالية.
+
+التفاصيل: https://www.devya.dev/solutions?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with
+
+#التحول_الرقمي #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-23/instagram.png" alt="Instagram card, 2026-12-23" width="320"> `1080×1350`
+
+```text
+Shipped isn't adopted. Ask for staff training with every release.
+A system your team doesn't use reads as a failed project, even with good code.
+Ask your vendor for a short live training for the real users, a one-page guide per role in their language, and a named contact for the first weeks.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with
+
+#BuildWithDevya #DigitalTransformation #SmallBusiness #Startups
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-23/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A release your staff don't use reads as a failed project. Ask your vendor for training and a one-page guide.
+
+One-liner AR: نظام لا يستخدمه الموظفون يبدو مشروعًا فاشلًا، فاطلب تدريبًا ودليلًا من صفحة واحدة مع كل إصدار.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A release your staff don't use reads as a failed project. Ask your vendor for training and a one-page guide.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with&utm_content=reel
+
+#DigitalTransformation #ChangeManagement #SoftwareDevelopment
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+نظام لا يستخدمه الموظفون يبدو مشروعًا فاشلًا، فاطلب تدريبًا ودليلًا من صفحة واحدة مع كل إصدار.
+
+التفاصيل: https://www.devya.dev/solutions?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with&utm_content=reel
+
+#التحول_الرقمي #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A release your staff don't use reads as a failed project. Ask your vendor for training and a one-page guide.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-23-ask-for-staff-training-and-a-one-page-guide-with&utm_content=reel
+
+#BuildWithDevya #DigitalTransformation #SmallBusiness #Startups
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 40 · Thu 24 Dec · A key committed once stays in git history: block secrets before the commit
+
+Pillar **engineering** · layout **terminal** · source https://www.devya.dev/projects/leakhook
+
+Basis: devya.dev/projects/leakhook, Devya's open-source pre-commit hook: scans the staged diff for AWS, GitHub, Stripe, Slack and Google keys, private-key blocks, JWTs and database URLs with credentials; zero dependencies (facts as in the 2026-11-15 post sourced from that page; repository link from social/projects.json)
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-24/linkedin.png" alt="LinkedIn card, 2026-12-24" width="480"> `1200×627`
+
+```text
+Deleting a leaked secret from the code doesn't delete it from git history: once an API key is committed and pushed, anyone with a clone can still find it.
+
+So the cheapest place to catch a secret is before the commit exists.
+
+leakhook is the pre-commit hook we built for our own repositories and open-sourced. On every commit it scans the staged diff for:
+→ AWS, GitHub, Stripe, Slack and Google keys
+→ private-key blocks
+→ JWTs
+→ database URLs with credentials in them
+
+When it finds one, the commit stops, and the developer fixes it before anything leaves the laptop. Nothing to rotate in a hurry, no history to rewrite.
+
+It has zero dependencies and is small enough to read in one sitting, which matters for a tool that sees every line you commit.
+
+Project: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+Details: https://www.devya.dev/projects/leakhook?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+
+#DevSecOps #Git #OpenSource #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-24/facebook.png" alt="Facebook card, 2026-12-24" width="320"> `1080×1350`
+
+```text
+المفاتيح السرية وكلمات المرور التي تُرفع إلى المستودع لا تختفي بحذفها من الكود، فهي تبقى في سجل git.
+
+لذلك نوقفها قبل أن تُحفظ أصلًا. أداة leakhook التي بنيناها لمشاريعنا وأتحناها مفتوحة المصدر تفحص التغييرات قبل كل حفظ، وتبحث عن مفاتيح خدمات مثل AWS وStripe وGoogle، وعن المفاتيح الخاصة، وعن روابط قواعد البيانات التي تحمل كلمات مرور.
+
+إن وجدت شيئًا أوقفت الحفظ، فيصلحه المطور قبل أن يغادر أي شيء جهازه.
+
+رابط المشروع: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+التفاصيل: https://www.devya.dev/projects/leakhook?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+
+#أمن_المعلومات #برمجة #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-24/instagram.png" alt="Instagram card, 2026-12-24" width="320"> `1080×1350`
+
+```text
+An API key committed once stays in git history, even after you delete it.
+leakhook, our open-source pre-commit hook, scans the staged diff for cloud keys, private keys, JWTs and database URLs with passwords, and stops the commit before anything leaves the laptop.
+
+Project: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+Details: https://www.devya.dev/projects/leakhook?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block
+
+#BuildWithDevya #OpenSource #DevSecOps #Git #WebDevelopment
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-24/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A secret committed once stays in git history. leakhook blocks API keys, JWTs and database URLs before the commit.
+
+One-liner AR: المفاتيح السرية التي تصل إلى git تبقى في سجله، وأداة leakhook توقفها قبل الحفظ.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A secret committed once stays in git history. leakhook blocks API keys, JWTs and database URLs before the commit.
+
+Project: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+Details: https://www.devya.dev/projects/leakhook?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+
+#DevSecOps #Git #OpenSource
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+المفاتيح السرية التي تصل إلى git تبقى في سجله، وأداة leakhook توقفها قبل الحفظ.
+
+رابط المشروع: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+التفاصيل: https://www.devya.dev/projects/leakhook?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+
+#أمن_المعلومات #برمجة #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A secret committed once stays in git history. leakhook blocks API keys, JWTs and database URLs before the commit.
+
+Project: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+Details: https://www.devya.dev/projects/leakhook?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
+
+#BuildWithDevya #OpenSource #DevSecOps #Git #WebDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
