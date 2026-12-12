@@ -116,7 +116,7 @@ Each use case produces **signals**, never content. A signal becomes a post only 
 ### 8.2 Hooks and formats of top short videos in our niche → the daily 10 s reels
 
 - **Question:** how do the best short videos on software, AI coding and small-business tech open, and which formats hold attention?
-- **Sources:** YouTube Shorts search (Data API, `videoDuration=short`) and TikTok search (Monid) for the week's topics; transcripts of the top 10 (Monid) for the first sentence only.
+- **Sources:** YouTube search for short videos (Data API, `videoDuration=short`, which returns videos under four minutes; keep those of three minutes or less) and TikTok search (Monid) for the week's topics; transcripts of the top 10 (Monid) for the first sentence only.
 - **Output:** a hook-pattern list, as patterns and never as lines (a question to the viewer, "the mistake", before/after, one command, "stop doing X"), with which patterns topped this week's results and in which language. It feeds the `reel.en` / `reel.ar` one-liners the top-up writes.
 - **Pillars:** all of them; this shapes how a day's hook is written, not what it says. A number in a hook must still come from the day's Devya source.
 - **Calls:** 26 Monid (6 TikTok searches, 10 TikTok transcripts, 10 YouTube transcripts) + about 4 YouTube API searches.
@@ -166,7 +166,7 @@ launchd (Sat 09:00 Cairo)
 
 ### 9.3 The weekly report
 
-Saturday 09:00 Cairo: Egypt's weekend, before the 10:00 social run, so that day's top-up can use it. Sections:
+Saturday 09:00 Cairo: Egypt's weekend, before the 10:00 social run, so the next top-up (it runs on whichever day fewer than 7 days are left) reads the newest report. Sections:
 
 1. **Buyer questions** (8.1): paraphrase, count, platforms, thread links. No usernames, no quotes, no author fields.
 2. **Hook patterns** (8.2): pattern names with one Devya-written example each, never a creator's line.
