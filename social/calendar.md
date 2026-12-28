@@ -45,6 +45,20 @@ Slots: LinkedIn 10:00, LinkedIn video + Reels 13:00, Facebook + Story 19:30, Ins
 | 38 | Tue 22 Dec | product | product | Devya X-Ray: a free snapshot first, then a two-week review verified in code | EN / AR |
 | 39 | Wed 23 Dec | client-value | checklist | Ask for staff training and a one-page guide with every release | AR / EN |
 | 40 | Thu 24 Dec | engineering | terminal | A key committed once stays in git history: block secrets before the commit | AR / EN |
+| 41 | Fri 25 Dec | bts | code | npm install runs other people's scripts: how we switch them off | AR / EN |
+| 42 | Sat 26 Dec | culture | statement | Remote-first at Devya: work from anywhere, set your own hours | EN / AR |
+| 43 | Sun 27 Dec | client-value | checklist | Sign a one-page acceptance list before the first line of code | AR / EN |
+| 44 | Mon 28 Dec | engineering | code | An instant ALTER TABLE can still freeze production: set lock_timeout | AR / EN |
+| 45 | Tue 29 Dec | product | product | CopyForge: a Salla or Zid product description from one generation | EN / AR |
+| 46 | Wed 30 Dec | client-value | compare | Buy the design as its own first phase, with files you keep | AR / EN |
+| 47 | Thu 31 Dec | engineering | terminal | Exit code 137: the Node.js container that never got to say goodbye | AR / EN |
+| 48 | Fri 1 Jan | bts | statement | Today, according to whom? The date bug we stopped patching | AR / EN |
+| 49 | Sat 2 Jan | case-study | checklist | Arabic Business Resources: what every source has to show on its card | EN / AR |
+| 50 | Sun 3 Jan | client-value | checklist | Buying an AI feature? Agree on a short trial and a quality bar first | AR / EN |
+| 51 | Mon 4 Jan | engineering | code | Two open tabs, one lost price: stop silent overwrites with a version column | AR / EN |
+| 52 | Tue 5 Jan | product | product | Moving POS: food cost from the recipe, not from a month-end guess | EN / AR |
+| 53 | Wed 6 Jan | client-value | compare | Tie each payment to a milestone you accepted, not to a date | AR / EN |
+| 54 | Thu 7 Jan | engineering | terminal | ChunkLoadError after a deploy: the tab that was already open | AR / EN |
 
 ## Day 1 · Sun 15 Nov · Three open-source guardrails on every repo: leakhook, envcheck, i18n-check
 
@@ -3866,6 +3880,1439 @@ Project: https://github.com/eng-AhmedMahmoud/leakhook?utm_source=instagram&utm_m
 Details: https://www.devya.dev/projects/leakhook?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-24-a-key-committed-once-stays-in-git-history-block&utm_content=reel
 
 #BuildWithDevya #OpenSource #DevSecOps #Git #WebDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 41 · Fri 25 Dec · npm install runs other people's scripts: how we switch them off
+
+Pillar **bts** · layout **code** · source https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes
+
+Basis: Devya blog field notes: npm supply-chain hardening (ignore-scripts, minimumReleaseAge cooldown of three days, npm ci, no secrets in the install job). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-25/linkedin.png" alt="LinkedIn card, 2026-12-25" width="480"> `1200×627`
+
+```text
+npm install runs code from packages you never chose, before any of your own code runs.
+
+Every package in the tree can declare a postinstall script. It executes with the developer's permissions, next to SSH keys and cloud credentials. Five direct dependencies routinely resolve to several hundred packages, and each one can claim that right.
+
+The settings we use:
+→ ignore-scripts=true in .npmrc, plus an allow-list for the few native modules that need to compile. npm's flag also disables your own scripts, so git-hook setup moves to an explicit command.
+→ A release cooldown. minimumReleaseAge refuses versions younger than three days. Malicious versions are usually found and pulled within hours to a few days.
+→ npm ci in the pipeline, so CI installs exactly the lockfile that was reviewed.
+→ No publish token or cloud key in the job that installs dependencies.
+
+The cooldown has a cost: security patches arrive late too. Keep a documented override for the urgent ones.
+
+If you can only do one this week, pick the cooldown. It needs no allow-list and no change in habits.
+
+Details: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we
+
+#NodeJS #SupplyChainSecurity #DevSecOps #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-25/facebook.png" alt="Facebook card, 2026-12-25" width="320"> `1080×1350`
+
+```text
+البرمجيات الجاهزة التي يعتمد عليها تطبيقك قد تشغّل أكوادها على جهاز المطوّر لحظة تثبيتها.
+
+يعتمد أي تطبيق حديث على مئات الحزم التي كتبها آخرون، ويحق لكل حزمة أن تشغّل برنامجًا صغيرًا أثناء التثبيت، بصلاحيات المطوّر نفسه.
+
+لذلك نتبع ثلاث قواعد: نوقف هذه البرامج افتراضيًا ولا نسمح إلا لما يحتاج إليها فعلًا، وننتظر ثلاثة أيام قبل تثبيت أي إصدار جديد لأن الإصدارات الخبيثة تُكتشف عادةً خلال ساعات أو أيام قليلة، ولا نضع مفاتيح سرية في خطوة التثبيت.
+
+اسأل فريقك: ماذا يعمل على أجهزتنا عند تثبيت حزمة جديدة؟
+
+التفاصيل: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-25/instagram.png" alt="Instagram card, 2026-12-25" width="320"> `1080×1350`
+
+```text
+One npm install, several hundred packages, and any of them can run a script on your machine.
+Two lines close most of that door: ignore-scripts=true in .npmrc, and a three-day cooldown on new versions. Bad releases are usually caught within hours to a few days, so being a little late is the point.
+
+Details: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we
+
+#BuildWithDevya #NodeJS #DevSecOps #BehindTheScenes
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-25/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: npm install runs scripts from packages you never chose. Switch them off and wait three days before new versions.
+
+One-liner AR: تثبيت حزم npm يشغّل سكربتات لم تخترها. أوقفها، وانتظر ثلاثة أيام قبل أي إصدار جديد.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+npm install runs scripts from packages you never chose. Switch them off and wait three days before new versions.
+
+Details: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we&utm_content=reel
+
+#NodeJS #SupplyChainSecurity #DevSecOps
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+تثبيت حزم npm يشغّل سكربتات لم تخترها. أوقفها، وانتظر ثلاثة أيام قبل أي إصدار جديد.
+
+التفاصيل: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we&utm_content=reel
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+npm install runs scripts from packages you never chose. Switch them off and wait three days before new versions.
+
+Details: https://www.devya.dev/blogs/npm-supply-chain-hardening-lifecycle-scripts-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-25-npm-install-runs-other-people-s-scripts-how-we&utm_content=reel
+
+#BuildWithDevya #NodeJS #DevSecOps #BehindTheScenes
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 42 · Sat 26 Dec · Remote-first at Devya: work from anywhere, set your own hours
+
+Pillar **culture** · layout **statement** · source https://www.devya.dev/careers/benefits-perks
+
+Basis: devya.dev/careers/benefits-perks: remote-first and fully distributed team, flexible hours, competitive pay with performance bonuses, health insurance options and wellness programmes, courses, conferences and a learning budget (page copy read from the site source, app/careers/benefits-perks and messages/en.json careers.benefits: the live fetch was blocked in this run)
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-26/linkedin.png" alt="LinkedIn card, 2026-12-26" width="480"> `1200×627`
+
+```text
+Remote-first can mean many things in a job ad, so here is what it means on ours.
+
+From our benefits page:
+→ Work from anywhere. The team is fully distributed, and we hire the best person regardless of location.
+→ Flexible hours. You set your own schedule and work when you're most productive.
+→ Learning. Online courses, conferences and a dedicated budget for professional growth.
+→ Health. Insurance options and wellness programmes.
+→ Pay. Competitive salaries, with bonuses based on performance.
+
+Comparing remote offers? Three questions are worth asking any employer before you sign:
+1. Which hours must overlap with the team, and which are yours?
+2. Where are decisions written down when nobody shares an office?
+3. Is the learning budget a real line, and who approves it?
+
+The answers say more about daily life than the word “remote” does.
+
+If ours sound right to you, the page has the details and a link to our openings.
+
+Details: https://www.devya.dev/careers/benefits-perks?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set
+
+#RemoteWork #Careers #SoftwareEngineering #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2026-12-26/facebook.png" alt="Facebook card, 2026-12-26" width="320"> `1080×1350`
+
+```text
+Looking for a remote job in software or design? Here's how we work at Devya.
+
+We're remote-first: the team is fully distributed, and you can work from anywhere. You set your own schedule around the hours when you do your best work. There's a dedicated budget for courses and conferences, plus health insurance options and performance-based bonuses.
+
+Know someone who would enjoy working this way? Share this with them.
+
+Details: https://www.devya.dev/careers/benefits-perks?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set
+
+#BuildWithDevya #RemoteWork #Careers
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2026-12-26/instagram.png" alt="Instagram card, 2026-12-26" width="320"> `1080×1350`
+
+```text
+العمل عن بعد هو الأصل عندنا وليس استثناءً.
+فريق Devya موزّع بالكامل، ويمكنك أن تعمل من أي مكان، وأن تختار الساعات التي تنجز فيها أفضل ما لديك.
+ولك أيضًا ميزانية للدورات والمؤتمرات، وخيارات تأمين صحي، ومكافآت مرتبطة بالأداء.
+أرسل المنشور إلى صديق يبحث عن بيئة عمل كهذه.
+
+التفاصيل: https://www.devya.dev/careers/benefits-perks?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set
+
+#العمل_عن_بعد #وظائف #برمجة #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-26/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Remote-first at Devya: work from anywhere, set your own hours, and get a budget for learning.
+
+One-liner AR: العمل عن بعد هو الأصل في Devya: اعمل من أي مكان، واختر ساعاتك، ولك ميزانية للتعلّم.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Remote-first at Devya: work from anywhere, set your own hours, and get a budget for learning.
+
+Details: https://www.devya.dev/careers/benefits-perks?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set&utm_content=reel
+
+#RemoteWork #Careers #SoftwareEngineering
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Remote-first at Devya: work from anywhere, set your own hours, and get a budget for learning.
+
+Details: https://www.devya.dev/careers/benefits-perks?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set&utm_content=reel
+
+#BuildWithDevya #RemoteWork #Careers
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+العمل عن بعد هو الأصل في Devya: اعمل من أي مكان، واختر ساعاتك، ولك ميزانية للتعلّم.
+
+التفاصيل: https://www.devya.dev/careers/benefits-perks?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-26-remote-first-at-devya-work-from-anywhere-set&utm_content=reel
+
+#العمل_عن_بعد #وظائف #برمجة #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 43 · Sun 27 Dec · Sign a one-page acceptance list before the first line of code
+
+Pillar **client-value** · layout **checklist** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (turn the client's files into a one-page acceptance list before coding: each feature, what done means, who signs it off), phrased as buyer advice for any vendor; devya.dev/solutions process step 2 'Solution Design' before step 3 'Development' (page copy read from the site source, messages/en.json serviceSolutions). No claim about Devya's own contracts
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-27/linkedin.png" alt="LinkedIn card, 2026-12-27" width="480"> `1200×627`
+
+```text
+An acceptance list is the cheapest document in a software project, and the one you'll miss most if it goes wrong.
+
+You send design files, a spreadsheet and a few long emails. The vendor says “clear”. Months later you are both reading the same spreadsheet and seeing two different products.
+
+Before any code is written, ask your vendor to turn everything you sent into one page:
+1. Each feature on its own line, in your words.
+2. What “done” means for it. “A customer can pay by card and gets a receipt by email” is testable. “Payments” isn't.
+3. The file or screen it came from.
+4. How it will be tested, and on which devices.
+5. The one person on your side who signs it off.
+
+Then read it together and sign it. Anything missing from the page is a new request, with its own cost and date.
+
+Writing it takes some time up front. It also shows you, before you've paid for a build, whether the vendor understood you.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first
+
+#ProductManagement #SoftwareDevelopment #Startups #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-27/facebook.png" alt="Facebook card, 2026-12-27" width="320"> `1080×1350`
+
+```text
+مشروعك البرمجي يحتاج إلى صفحة واحدة قبل كتابة أي كود: قائمة القبول.
+
+ترسل إلى الشركة ملفات وجداول ورسائل، فيقولون «واضح». وبعد أشهر يكتشف الطرفان أن كلًّا منهما فهم شيئًا مختلفًا.
+
+لذلك اطلب من شركة البرمجة أن تلخّص كل ما أرسلته في صفحة واحدة: كل ميزة في سطر، ومعنى «تم» لها، وطريقة اختبارها، واسم من يعتمدها من جهتك.
+
+مثلًا، كلمة «الدفع» لا تكفي. اكتب: «يدفع العميل بالبطاقة ويصله إيصال بالبريد».
+
+وقّعا الصفحة معًا، وكل ما ليس فيها يصبح طلبًا جديدًا بتكلفة وموعد واضحين.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-27/instagram.png" alt="Instagram card, 2026-12-27" width="320"> `1080×1350`
+
+```text
+“Payments” isn't a requirement. “A customer pays by card and gets a receipt” is. That's what an acceptance list is for.
+Before coding starts, ask your vendor for one page: each feature, what done means, how it's tested, and who signs it off.
+If it isn't on the page, it's a new request.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first
+
+#BuildWithDevya #ProductManagement #Startups #SoftwareDevelopment
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-27/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A one-page acceptance list, signed before coding, settles most arguments about what was agreed.
+
+One-liner AR: قائمة القبول من صفحة واحدة، موقّعة قبل كتابة الكود، تحسم الخلاف حول ما اتُّفق عليه.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A one-page acceptance list, signed before coding, settles most arguments about what was agreed.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first&utm_content=reel
+
+#ProductManagement #SoftwareDevelopment #Startups
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+قائمة القبول من صفحة واحدة، موقّعة قبل كتابة الكود، تحسم الخلاف حول ما اتُّفق عليه.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first&utm_content=reel
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A one-page acceptance list, signed before coding, settles most arguments about what was agreed.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-27-sign-a-one-page-acceptance-list-before-the-first&utm_content=reel
+
+#BuildWithDevya #ProductManagement #Startups #SoftwareDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 44 · Mon 28 Dec · An instant ALTER TABLE can still freeze production: set lock_timeout
+
+Pillar **engineering** · layout **code** · source https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes
+
+Basis: Devya blog field notes: zero-downtime Postgres migrations (lock queue behind ALTER TABLE, lock_timeout of 3 s with retries, pg_blocking_pids, expand/contract, migrations as their own pipeline step). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-28/linkedin.png" alt="LinkedIn card, 2026-12-28" width="480"> `1200×627`
+
+```text
+One ALTER TABLE, one nullable column. Instant in staging. In production it hung, and the API stopped answering.
+
+The column wasn't slow. The queue was.
+
+ALTER TABLE needs the strongest lock Postgres has. If a long SELECT is already holding the table, the ALTER waits. Postgres serves lock requests in arrival order, so every query that arrives after it waits too. A one-millisecond change becomes an outage as long as whatever was running first.
+
+What we do now:
+→ SET lock_timeout = '3s' before the change. If it can't get the lock in three seconds, it fails and frees the queue.
+→ Retry with backoff. A lock timeout is an expected result, not an incident.
+→ Never rename a column in a live deploy. Add the new one, copy the data in batches, switch reads, and drop the old one last.
+→ Run migrations as their own pipeline step, before new code takes traffic, never at application boot.
+
+The field notes include a table of which statements are safe and which rewrite every row.
+
+Details: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze
+
+#PostgreSQL #DevOps #BackendDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-28/facebook.png" alt="Facebook card, 2026-12-28" width="320"> `1080×1350`
+
+```text
+قاعدة البيانات قد توقف موقعك بسبب تعديل لا يستغرق سوى لحظة.
+
+تخيّل طابورًا أمام شباك واحد. يقف في أوله عميل معاملته طويلة، ثم يصل موظف يحتاج إلى إغلاق الشباك لحظة واحدة. ينتظر الموظف، وينتظر خلفه كل من يصل بعده.
+
+هذا ما يحدث عند إضافة عمود إلى جدول مشغول: التعديل نفسه سريع، لكن الطلبات كلها تتكدّس خلفه.
+
+لذلك نضع حدًا للانتظار مدته ثلاث ثوانٍ. إن لم يجد التعديل فرصته تراجع وحاول لاحقًا، ويستمر الموقع في العمل.
+
+اسأل فريقك: ماذا يحدث لزوارنا أثناء تعديل قاعدة البيانات؟
+
+التفاصيل: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze
+
+#قواعد_البيانات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-28/instagram.png" alt="Instagram card, 2026-12-28" width="320"> `1080×1350`
+
+```text
+Your ALTER TABLE takes a millisecond. The queue behind it can take minutes.
+If a long query holds the table, the change waits, and every request after it waits too.
+Set lock_timeout to three seconds, let it fail, and retry. Nobody behind it waits longer than that.
+
+Details: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze
+
+#BuildWithDevya #PostgreSQL #SQL #BackendDevelopment #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-28/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: An ALTER TABLE that takes a millisecond can still freeze production. Set lock_timeout first.
+
+One-liner AR: تعديل الجدول في لحظة قد يجمّد الموقع كله. اضبط lock_timeout قبل أن تبدأ.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+An ALTER TABLE that takes a millisecond can still freeze production. Set lock_timeout first.
+
+Details: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze&utm_content=reel
+
+#PostgreSQL #DevOps #BackendDevelopment
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+تعديل الجدول في لحظة قد يجمّد الموقع كله. اضبط lock_timeout قبل أن تبدأ.
+
+التفاصيل: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze&utm_content=reel
+
+#قواعد_البيانات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+An ALTER TABLE that takes a millisecond can still freeze production. Set lock_timeout first.
+
+Details: https://www.devya.dev/blogs/zero-downtime-postgres-migrations-expand-contract-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-28-an-instant-alter-table-can-still-freeze&utm_content=reel
+
+#BuildWithDevya #PostgreSQL #SQL #BackendDevelopment #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 45 · Tue 29 Dec · CopyForge: a Salla or Zid product description from one generation
+
+Pillar **product** · layout **product** · source https://www.devya.dev/projects/copyforge
+
+Basis: devya.dev/projects/copyforge (facts as in the 2026-11-24 post sourced from that page: Salla and Zid product descriptions, MSA/Egyptian/Khaleeji, credits that never expire, 20 free credits) and CopyForge's own site copy (SEO title, meta description, long-form text and feature bullets; one credit per generation; recent generations stay in the browser), read from the site source. New angle: product pages, not ads
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-29/linkedin.png" alt="LinkedIn card, 2026-12-29" width="480"> `1200×627`
+
+```text
+A product description is written once and read by every shopper who lands on the page. In many Arabic stores it's still the supplier's text, pasted in or machine-translated.
+
+CopyForge, one of our own products, writes the whole page text for Salla and Zid stores in one generation:
+→ An SEO title and a meta description for search results.
+→ The long description, plus feature bullets.
+→ HTML-ready output, so it can go straight into the store.
+
+You choose the voice: Modern Standard Arabic, Egyptian or Khaleeji. The text is written in that dialect, not translated into it.
+
+There's no subscription. One generation costs one credit, unused credits never expire, and a new account starts with 20 free ones. Recent generations stay in your browser.
+
+A fair way to test it: take your best-selling product, generate a description, and read both versions aloud to someone who has never seen the product.
+
+Project: https://copyforge.devya-solutions.com/?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+Details: https://www.devya.dev/projects/copyforge?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+
+#Ecommerce #Salla #ArabicContent #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2026-12-29/facebook.png" alt="Facebook card, 2026-12-29" width="320"> `1080×1350`
+
+```text
+Selling on Salla or Zid? Your product description does the talking when you're not there.
+
+CopyForge writes the full page text in Arabic in one go: a title and description for search engines, the long text, and the feature bullets. Pick Modern Standard Arabic, Egyptian or Khaleeji.
+
+There's no subscription. One generation uses one credit, credits never expire, and every new account starts with 20 free. Try it on one product and compare it with what's on your page today.
+
+Project: https://copyforge.devya-solutions.com/?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+Details: https://www.devya.dev/projects/copyforge?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+
+#BuildWithDevya #Ecommerce #Salla
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2026-12-29/instagram.png" alt="Instagram card, 2026-12-29" width="320"> `1080×1350`
+
+```text
+وصف المنتج في متجرك، هل كتبته أنت أم نسخته من المورّد؟
+أداة CopyForge تكتب نص الصفحة كاملًا لمتاجر سلة وزد في مرة واحدة: عنوان ووصف لمحركات البحث، ونص طويل، ونقاط للمزايا.
+اختر الفصحى أو المصرية أو الخليجية.
+لا يوجد اشتراك، والرصيد لا تنتهي صلاحيته، ولكل حساب جديد عشرون رصيدًا مجانيًا.
+
+رابط المشروع: https://copyforge.devya-solutions.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+التفاصيل: https://www.devya.dev/projects/copyforge?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description
+
+#التجارة_الإلكترونية #سلة #زد #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-29/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A Salla or Zid product description in Arabic, from SEO title to bullets, for one credit. CopyForge.
+
+One-liner AR: وصف المنتج لمتجرك في سلة أو زد، من عنوان البحث إلى نقاط المزايا، برصيد واحد مع CopyForge.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A Salla or Zid product description in Arabic, from SEO title to bullets, for one credit. CopyForge.
+
+Project: https://copyforge.devya-solutions.com/?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+Details: https://www.devya.dev/projects/copyforge?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+
+#Ecommerce #Salla #ArabicContent
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+A Salla or Zid product description in Arabic, from SEO title to bullets, for one credit. CopyForge.
+
+Project: https://copyforge.devya-solutions.com/?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+Details: https://www.devya.dev/projects/copyforge?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+
+#BuildWithDevya #Ecommerce #Salla
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+وصف المنتج لمتجرك في سلة أو زد، من عنوان البحث إلى نقاط المزايا، برصيد واحد مع CopyForge.
+
+رابط المشروع: https://copyforge.devya-solutions.com/?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+التفاصيل: https://www.devya.dev/projects/copyforge?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-29-copyforge-a-salla-or-zid-product-description&utm_content=reel
+
+#التجارة_الإلكترونية #سلة #زد #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 46 · Wed 30 Dec · Buy the design as its own first phase, with files you keep
+
+Pillar **client-value** · layout **compare** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (offer design as its own fixed-price first phase, with files the client keeps; compare every screen with the approved mockup), phrased as buyer advice for any vendor; devya.dev/solutions process step 2 'Solution Design' before step 3 'Development' (page copy read from the site source, messages/en.json serviceSolutions). No price or timeline given and no claim about Devya's own offer
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-30/linkedin.png" alt="LinkedIn card, 2026-12-30" width="480"> `1200×627`
+
+```text
+App design doesn't have to be bundled with the build. Bought on its own, it's the safest way to try a new software vendor.
+
+A full build asks you to trust people you've just met with your largest budget line. A design phase asks for much less, and you learn how they listen, how they handle feedback and whether they keep a date.
+
+What to ask for in the contract:
+→ A fixed price and an end date for the design phase alone.
+→ Every screen, including the empty, error and loading states, in Arabic and English if you need both.
+→ The editable source files, owned by you from the day you pay.
+→ No obligation to build with the same team.
+
+Once the screens are approved, quotes for the build get easier to compare, because every vendor prices the same thing.
+
+One more line for the build contract: a designer compares each finished screen with the approved one before you see the first version. First screens are where confidence is won or lost.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files
+
+#UXDesign #ProductDesign #Startups #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-30/facebook.png" alt="Facebook card, 2026-12-30" width="320"> `1080×1350`
+
+```text
+تصميم التطبيق يمكن أن يكون مشروعًا صغيرًا مستقلًا قبل أن تلتزم بالتنفيذ الكامل.
+
+عندما تتعامل مع شركة برمجة لأول مرة، لا تبدأ بأكبر عقد. اطلب مرحلة تصميم منفصلة بسعر ثابت وموعد نهائي، ومنها تعرف كيف يستمعون إليك وهل يلتزمون بالمواعيد.
+
+اشترط في العقد أمرين: أن تكون ملفات التصميم القابلة للتعديل ملكًا لك، وألا تكون ملزمًا بالتنفيذ مع الشركة نفسها.
+
+وبعد اعتماد الشاشات تصبح مقارنة عروض التنفيذ أسهل، لأن الجميع يسعّرون الشيء نفسه.
+
+هل لديك فكرة تطبيق؟ حدّثنا عنها.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files
+
+#تصميم_التطبيقات #ريادة_الأعمال #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-30/instagram.png" alt="Instagram card, 2026-12-30" width="320"> `1080×1350`
+
+```text
+Trying a new software team? Buy the app design first.
+Ask for a fixed price, an end date, and editable design files that belong to you. Then get quotes for the build from anyone you like, all pricing the same screens.
+A small first step shows you how a team really works.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files
+
+#BuildWithDevya #UXDesign #ProductDesign #Founders #MENA
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-30/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Not ready to commit to a full build? Buy the app design first, and keep the design files.
+
+One-liner AR: ابدأ بمرحلة التصميم وحدها قبل الالتزام بالتنفيذ الكامل، واحتفظ بملفات التصميم.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Not ready to commit to a full build? Buy the app design first, and keep the design files.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files&utm_content=reel
+
+#UXDesign #ProductDesign #Startups
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+ابدأ بمرحلة التصميم وحدها قبل الالتزام بالتنفيذ الكامل، واحتفظ بملفات التصميم.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files&utm_content=reel
+
+#تصميم_التطبيقات #ريادة_الأعمال #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Not ready to commit to a full build? Buy the app design first, and keep the design files.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-30-buy-the-design-as-its-own-first-phase-with-files&utm_content=reel
+
+#BuildWithDevya #UXDesign #ProductDesign #Founders #MENA
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 47 · Thu 31 Dec · Exit code 137: the Node.js container that never got to say goodbye
+
+Pillar **engineering** · layout **terminal** · source https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes
+
+Basis: Devya blog field notes: graceful shutdown in Node.js and NestJS on Docker (exit codes 137 and 143, exec-form CMD, init: true, enableShutdownHooks, onApplicationShutdown, 25 s hard deadline under a 30 s grace period). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2026-12-31/linkedin.png" alt="LinkedIn card, 2026-12-31" width="480"> `1200×627`
+
+```text
+Exit code 137 in docker ps -a explained a problem our logs didn't: a handful of 502s on every redeploy, and now and then a queue job that ran twice.
+
+137 is 128 + 9, which is SIGKILL. The container was cut off mid-work, and our shutdown code never ran. (Running out of memory gives the same code; docker inspect tells you which.)
+
+Docker sends SIGTERM first and waits 10 seconds by default. Three things stopped a clean exit:
+→ The signal may never reach Node.js. Shell-form CMD and npm start put another process in front. Use CMD ["node", "dist/main.js"] with init: true.
+→ NestJS ignores the signal until you call app.enableShutdownHooks().
+→ Closing the database in onModuleDestroy is too early, because requests are still running. onApplicationShutdown runs after the server has drained.
+
+We also set a 30-second grace period with a hard deadline at 25, so a stuck cleanup leaves a log line.
+
+This protects work in flight. Zero-downtime deploys still need a second instance taking traffic.
+
+Details: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never
+
+#NodeJS #Docker #NestJS #DevOps #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2026-12-31/facebook.png" alt="Facebook card, 2026-12-31" width="320"> `1080×1350`
+
+```text
+تحديث التطبيق قد يقطع عملية دفع أو طلبًا لم يكتمل، ولا يظهر أي خطأ في السجلات.
+
+السبب أن الخادم القديم يُوقف قبل أن ينهي ما بدأه. يرسل النظام إليه إشارة توقف وينتظر عشر ثوانٍ، ثم ينهيه قسرًا إن لم يستجب.
+
+الحل أن نعلّم التطبيق كيف يغلق أبوابه بهدوء: يتوقف عن استقبال طلبات جديدة، وينهي ما بين يديه، ثم يغلق اتصاله بقاعدة البيانات ويخرج.
+
+يشبه الأمر متجرًا يغلق بابه مساءً، لكنه يخدم من بقي في الداخل أولًا.
+
+اسأل فريقك: ماذا يحدث للطلبات الجارية عند نشر إصدار جديد؟
+
+التفاصيل: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2026-12-31/instagram.png" alt="Instagram card, 2026-12-31" width="320"> `1080×1350`
+
+```text
+Seeing exit code 137 after a deploy? Your container was killed, often in the middle of a request.
+Docker sends SIGTERM, waits 10 seconds, then pulls the plug. Start Node.js directly, listen for the signal, finish open requests, and close the database last.
+143 is the number you want to see from NestJS.
+
+Details: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never
+
+#BuildWithDevya #Docker #NodeJS #DevOps #NestJS
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2026-12-31/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Exit code 137 after a deploy? Docker killed your Node.js app before it could finish its requests.
+
+One-liner AR: تحديث التطبيق يقطع بعض الطلبات؟ ربما ينهي Docker الخادم قسرًا قبل أن يكمل عمله.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Exit code 137 after a deploy? Docker killed your Node.js app before it could finish its requests.
+
+Details: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never&utm_content=reel
+
+#NodeJS #Docker #NestJS
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+تحديث التطبيق يقطع بعض الطلبات؟ ربما ينهي Docker الخادم قسرًا قبل أن يكمل عمله.
+
+التفاصيل: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never&utm_content=reel
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Exit code 137 after a deploy? Docker killed your Node.js app before it could finish its requests.
+
+Details: https://www.devya.dev/blogs/graceful-shutdown-nodejs-nestjs-docker-sigterm-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2026-12-31-exit-code-137-the-node-js-container-that-never&utm_content=reel
+
+#BuildWithDevya #Docker #NodeJS #DevOps #NestJS
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 48 · Fri 1 Jan · Today, according to whom? The date bug we stopped patching
+
+Pillar **bts** · layout **statement** · source https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes
+
+Basis: Devya blog field notes: Temporal in production (Date knows only UTC and the host's zone; pick the type by what the value means; Temporal.Now.plainDateISO(zone); store the zone for future events; use a polyfill). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run. The 00:30 Cairo example is plain arithmetic (Cairo is UTC+2 in winter); the post's own 22:30 example is not used
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-01/linkedin.png" alt="LinkedIn card, 2027-01-01" width="480"> `1200×627`
+
+```text
+There's a date bug we've fixed more than once, and it has one cause: code that asks for “today” without saying where.
+
+A customer in Cairo orders at 00:30. The server runs in UTC, where it's still 22:30 the evening before. The report files the sale under yesterday, and someone spends a morning finding out why two totals differ.
+
+JavaScript's Date knows two time zones: UTC and whatever the machine is set to. So each fix was another patch on top.
+
+For one Next.js app we moved to Temporal, the API designed to replace Date. The useful part is that it makes you choose what a value means:
+→ A birthday or an invoice due date is a PlainDate. No time, no zone.
+→ An audit log entry is an Instant.
+→ “3pm in Cairo” is a ZonedDateTime.
+
+And asking for today's date takes a time zone as an argument.
+
+Native support is still uneven, so we use a polyfill.
+
+Even if you keep Date, borrow the question: today, according to whom?
+
+Details: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped
+
+#JavaScript #TypeScript #SoftwareEngineering #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-01/facebook.png" alt="Facebook card, 2027-01-01" width="320"> `1080×1350`
+
+```text
+التاريخ في تقاريرك قد يكون خاطئًا، حتى لو كانت الأرقام صحيحة.
+
+يطلب عميل في القاهرة بعد منتصف الليل بنصف ساعة، لكن الخادم يعمل بالتوقيت العالمي، والساعة عنده ما زالت العاشرة والنصف من مساء أمس. فيُسجَّل البيع في اليوم السابق، ولا يتطابق التقرير مع الصندوق.
+
+الخطأ ليس في الحساب، بل في سؤال ناقص: «اليوم» بتوقيت من؟
+
+لذلك نحدد المنطقة الزمنية صراحةً في كل موضع يسأل فيه النظام عن تاريخ اليوم.
+
+جرّب هذا في نظامك: سجّل عملية بعد منتصف الليل، وانظر في أي يوم تظهر.
+
+التفاصيل: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped
+
+#برمجة #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-01/instagram.png" alt="Instagram card, 2027-01-01" width="320"> `1080×1350`
+
+```text
+Same order, two different days. Blame the time zone.
+At 00:30 in Cairo it's still yesterday in UTC, so a server that never asks “where?” files the sale on the wrong day.
+We now name the zone every time code asks for today's date.
+Try it: place a test order just after midnight and check the report.
+
+Details: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped
+
+#BuildWithDevya #JavaScript #WebDevelopment #BehindTheScenes
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-01/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: The date bug every team meets: the server says yesterday, the customer says today. Name the time zone.
+
+One-liner AR: التاريخ عند الخادم أمس وعند العميل اليوم؟ حدّد المنطقة الزمنية صراحةً.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+The date bug every team meets: the server says yesterday, the customer says today. Name the time zone.
+
+Details: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped&utm_content=reel
+
+#JavaScript #TypeScript #SoftwareEngineering
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+التاريخ عند الخادم أمس وعند العميل اليوم؟ حدّد المنطقة الزمنية صراحةً.
+
+التفاصيل: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped&utm_content=reel
+
+#برمجة #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+The date bug every team meets: the server says yesterday, the customer says today. Name the time zone.
+
+Details: https://www.devya.dev/blogs/temporal-api-javascript-dates-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-01-today-according-to-whom-the-date-bug-we-stopped&utm_content=reel
+
+#BuildWithDevya #JavaScript #WebDevelopment #BehindTheScenes
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 49 · Sat 2 Jan · Arabic Business Resources: what every source has to show on its card
+
+Pillar **case-study** · layout **checklist** · source https://www.devya.dev/projects/arabic-business-resources
+
+Basis: devya.dev/projects/arabic-business-resources: 20+ verified sources, five categories, every entry tagged MSA or colloquial and free or paid, link to the primary source, visible last-verified date, a 'why this source' note (page copy read from the site source, lib/community-projects.ts: the live fetch was blocked in this run). New angle: the listing rules, not the launch
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-02/linkedin.png" alt="LinkedIn card, 2027-01-02" width="480"> `1200×627`
+
+```text
+Arabic resources for business and finance terms are easy to collect and hard to trust. When we built Arabic Business Resources, the list was the simple part. The rules for each card took more thought.
+
+Every source in the guide has to show five things:
+→ Its register. A government glossary and a colloquial podcast teach very different Arabic, so each entry is tagged MSA or colloquial.
+→ Its price: free or paid.
+→ A direct link to the primary source, whether that's a glossary, a course or an episode.
+→ The date it was last verified, in plain sight, so an old entry can't hide.
+→ A short note on why this source is there.
+
+The result is 20+ verified sources in five categories you can filter, on one static page in Arabic and English.
+
+The same rules work for an internal wiki, a supplier list or a help centre. If a page can't tell you when someone last checked it, treat it as out of date.
+
+Project: https://arabic-business-resources.pages.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+Details: https://www.devya.dev/projects/arabic-business-resources?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+
+#Arabic #KnowledgeManagement #OpenKnowledge #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2027-01-02/facebook.png" alt="Facebook card, 2027-01-02" width="320"> `1080×1350`
+
+```text
+Free Arabic resources for business and investment terms are out there. Knowing which ones to trust is harder.
+
+In the guide we built, each source tells you upfront whether it's formal Arabic or dialect, whether it's free or paid, and when we last verified it. There's also a short note on why we chose it. More than 20 sources, five categories, in Arabic and English.
+
+Studying or working with Arabic business terms? Save it for later.
+
+Project: https://arabic-business-resources.pages.dev/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+Details: https://www.devya.dev/projects/arabic-business-resources?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+
+#BuildWithDevya #Arabic
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2027-01-02/instagram.png" alt="Instagram card, 2027-01-02" width="320"> `1080×1350`
+
+```text
+مصطلحات الأعمال والاستثمار بالعربية لها مصادر مجانية كثيرة، فأيها تثق به؟
+في دليلنا يوضح كل مصدر خمسة أمور: فصحى أم عامية، ومجاني أم مدفوع، ورابط المصدر الأصلي، وتاريخ آخر تحقق، وسبب اختياره.
+أكثر من عشرين مصدرًا في خمس فئات، بالعربية والإنجليزية.
+احفظ المنشور لوقت الحاجة.
+
+رابط المشروع: https://arabic-business-resources.pages.dev/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+التفاصيل: https://www.devya.dev/projects/arabic-business-resources?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has
+
+#اللغة_العربية #الاستثمار #تعلم #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-02/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Our guide to free Arabic resources for business shows when each source was last verified.
+
+One-liner AR: المصادر العربية في دليلنا للأعمال تحمل تاريخ آخر تحقق وسبب اختيار كل مصدر.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Our guide to free Arabic resources for business shows when each source was last verified.
+
+Project: https://arabic-business-resources.pages.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+Details: https://www.devya.dev/projects/arabic-business-resources?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+
+#Arabic #KnowledgeManagement #OpenKnowledge
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Our guide to free Arabic resources for business shows when each source was last verified.
+
+Project: https://arabic-business-resources.pages.dev/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+Details: https://www.devya.dev/projects/arabic-business-resources?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+
+#BuildWithDevya #Arabic
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+المصادر العربية في دليلنا للأعمال تحمل تاريخ آخر تحقق وسبب اختيار كل مصدر.
+
+رابط المشروع: https://arabic-business-resources.pages.dev/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+التفاصيل: https://www.devya.dev/projects/arabic-business-resources?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-02-arabic-business-resources-what-every-source-has&utm_content=reel
+
+#اللغة_العربية #الاستثمار #تعلم #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 50 · Sun 3 Jan · Buying an AI feature? Agree on a short trial and a quality bar first
+
+Pillar **client-value** · layout **checklist** · source https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes
+
+Basis: Competitor intel guide.avoid (don't sell AI features as finished scope: a two-week trial, a quality target and a decision point first), phrased as buyer advice for any vendor; Devya blog field notes on testing LLM features (golden set of ten to twenty real inputs, checks on properties, invented identifiers fail outright, a prompt tweak that broke extraction). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-03/linkedin.png" alt="LinkedIn card, 2027-01-03" width="480"> `1200×627`
+
+```text
+An AI feature can look finished in a demo and still be wrong about your business. So don't buy it as fixed scope on day one.
+
+Ask your vendor for a two-week trial with an agreed bar:
+1. Collect 10 to 20 real inputs. Include the awkward ones: the empty message, the one in Arabic, the one that's only an order number.
+2. Write what a correct answer must include for each. You're checking facts and format, since the wording will change every time.
+3. List the mistakes that fail it outright. An invented order number or price belongs here.
+4. Set the pass rate you need, and a date to decide: go, change or stop.
+
+Keep the examples after launch. We learned this on our own code: a small wording change in a prompt made a support-ticket feature start inventing order IDs, and every ordinary test still passed. Now the examples run again when the prompt changes.
+
+A vendor who welcomes the test is telling you something useful.
+
+Details: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and
+
+#AI #ProductManagement #LLM #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-03/facebook.png" alt="Facebook card, 2027-01-03" width="320"> `1080×1350`
+
+```text
+الذكاء الاصطناعي يبدو مثاليًا في العرض التجريبي، لكن هل يفهم عملك أنت؟
+
+قبل أن تدفع ثمن الميزة كاملة، اطلب من شركة البرمجة تجربة مدتها أسبوعان. اجمع من عشرة إلى عشرين مثالًا حقيقيًا من رسائل عملائك أو طلباتهم، واكتب ما يجب أن تتضمنه الإجابة الصحيحة في كل مثال.
+
+واتفقا على الأخطاء التي لا تُقبل أبدًا، مثل اختراع رقم طلب أو سعر غير موجود، وعلى موعد للقرار: نكمل أو نعدّل أو نتوقف.
+
+احتفظ بالأمثلة بعد الإطلاق أيضًا، وأعد الاختبار بعد كل تعديل.
+
+التفاصيل: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and
+
+#الذكاء_الاصطناعي #ريادة_الأعمال #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-03/instagram.png" alt="Instagram card, 2027-01-03" width="320"> `1080×1350`
+
+```text
+A great demo doesn't mean the AI feature works for you.
+Bring 10 to 20 real examples from your business, including the messy ones. Write down what a right answer needs, and which mistakes fail it, like an invented price.
+Run a two-week trial, then decide: go, change or stop.
+
+Details: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and
+
+#BuildWithDevya #AI #Startups #ProductManagement #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-03/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Before you pay for an AI feature, test it on 10 to 20 real examples from your own business.
+
+One-liner AR: قبل أن تدفع مقابل ميزة تعمل بالذكاء الاصطناعي، اختبرها على أمثلة حقيقية من عملك.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Before you pay for an AI feature, test it on 10 to 20 real examples from your own business.
+
+Details: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and&utm_content=reel
+
+#AI #ProductManagement #LLM
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+قبل أن تدفع مقابل ميزة تعمل بالذكاء الاصطناعي، اختبرها على أمثلة حقيقية من عملك.
+
+التفاصيل: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and&utm_content=reel
+
+#الذكاء_الاصطناعي #ريادة_الأعمال #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Before you pay for an AI feature, test it on 10 to 20 real examples from your own business.
+
+Details: https://www.devya.dev/blogs/llm-feature-evals-ci-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-03-buying-an-ai-feature-agree-on-a-short-trial-and&utm_content=reel
+
+#BuildWithDevya #AI #Startups #ProductManagement #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 51 · Mon 4 Jan · Two open tabs, one lost price: stop silent overwrites with a version column
+
+Pillar **engineering** · layout **code** · source https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes
+
+Basis: Devya blog field notes: lost updates (two tabs of an admin panel, last-write-wins, version column in the WHERE clause, zero rows means a conflict, no automatic retry, atomic updates for counters). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-04/linkedin.png" alt="LinkedIn card, 2027-01-04" width="480"> `1200×627`
+
+```text
+A lost update is easy to reproduce. Open the same product in two tabs of your admin panel. Change the price in one and save. Change the description in the other and save.
+
+In a panel we built, the new price was gone. No error, no failed request, no log line. The second form had sent back every field, including the old price.
+
+A database transaction doesn't help, because the read and the save happen in separate requests, minutes apart.
+
+What does help is one integer column:
+→ Load the record with its version.
+→ Save with WHERE id = ? AND version = ?, and add one to the version.
+→ If zero rows change, someone saved first. Tell the user.
+
+That last step is a design decision. Show what changed, next to what they typed, and let them reload or overwrite on purpose. Don't retry automatically, or you're back to the last save winning.
+
+Counters such as stock don't need any of this: SET stock = stock - 1 is already safe.
+
+Try the two-tab test on your own system today.
+
+Details: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent
+
+#PostgreSQL #WebDevelopment #SoftwareEngineering #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-04/facebook.png" alt="Facebook card, 2027-01-04" width="320"> `1080×1350`
+
+```text
+لوحة التحكم في متجرك قد تمحو عمل موظف دون أن يلاحظ أحد.
+
+يفتح موظفان صفحة المنتج نفسه. يعدّل الأول السعر ويحفظ، ثم يعدّل الثاني الوصف ويحفظ، فيعود السعر القديم. لا رسالة خطأ ولا أثر في السجلات، لأن صفحة الثاني أرسلت كل الحقول كما كانت عندما فتحها.
+
+الحل رقم إصدار لكل سجل. إذا تغيّر السجل بعد أن فتحته، يخبرك النظام بما تغيّر ويترك لك القرار: تعيد التحميل أو تستبدل عن قصد.
+
+جرّب الآن: افتح المنتج نفسه في نافذتين، وعدّل حقلًا مختلفًا في كل منهما.
+
+التفاصيل: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent
+
+#التجارة_الإلكترونية #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-04/instagram.png" alt="Instagram card, 2027-01-04" width="320"> `1080×1350`
+
+```text
+Try this on your admin panel: open one product in two tabs, change the price in the first and the description in the second, and save both.
+Did the price survive? If not, that's a lost update.
+The fix is a version column checked on every save. A stale save changes nothing, and the user gets to choose.
+
+Details: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent
+
+#BuildWithDevya #PostgreSQL #WebDevelopment #SQL
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-04/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A lost update leaves no error and no log line. One version column makes the conflict visible.
+
+One-liner AR: ضياع التعديلات يحدث بلا رسالة خطأ. عمود واحد لرقم الإصدار يكشف التعارض.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A lost update leaves no error and no log line. One version column makes the conflict visible.
+
+Details: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent&utm_content=reel
+
+#PostgreSQL #WebDevelopment #SoftwareEngineering
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+ضياع التعديلات يحدث بلا رسالة خطأ. عمود واحد لرقم الإصدار يكشف التعارض.
+
+التفاصيل: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent&utm_content=reel
+
+#التجارة_الإلكترونية #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A lost update leaves no error and no log line. One version column makes the conflict visible.
+
+Details: https://www.devya.dev/blogs/optimistic-concurrency-lost-updates-version-etag-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-04-two-open-tabs-one-lost-price-stop-silent&utm_content=reel
+
+#BuildWithDevya #PostgreSQL #WebDevelopment #SQL
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 52 · Tue 5 Jan · Moving POS: food cost from the recipe, not from a month-end guess
+
+Pillar **product** · layout **product** · source https://www.devya.dev/projects/devyapos
+
+Basis: devya.dev/projects/devyapos (Moving POS): an order from the register, the customer's phone or a delivery channel reaches the kitchen screen, deducts its ingredients from that branch's stock and lands in the food-cost report at close; recipes costed to the ingredient; own ordering site with no commission; Arabic and English (page copy read from the site source, lib/devya-products.ts: the live fetch was blocked in this run; product name and link from social/projects.json and the 2026-12-08 post). Prices, client size and market figures left out on purpose. New angle: recipe costing, not the AI companion
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-05/linkedin.png" alt="LinkedIn card, 2027-01-05" width="480"> `1200×627`
+
+```text
+Food cost is often worked out at the end of the month, from a stock count and a spreadsheet. By then the gap is old news.
+
+Moving POS, our restaurant system, works it out from the recipe instead:
+→ Each item on the menu has a recipe, costed down to the ingredient.
+→ An order comes in from the register, the customer's phone or a delivery channel, and goes to the kitchen screen.
+→ Its ingredients are deducted from that branch's stock.
+→ At close, it's already in the food-cost report. Nobody re-types anything.
+
+It can do this because the register, the kitchen display, the ordering site and the inventory share one database. When they're separate systems, a person has to join them by hand.
+
+Choosing a restaurant POS? Whichever one you look at, ask the seller to ring up a single dish in the demo, then open the stock screen. If the ingredients haven't moved, the cost report is an estimate.
+
+Project: https://pos.movingsystems.tech/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+Details: https://www.devya.dev/projects/devyapos?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+
+#MovingPOS #RestaurantTech #FoodCost #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2027-01-05/facebook.png" alt="Facebook card, 2027-01-05" width="320"> `1080×1350`
+
+```text
+Do you know your food cost today, or only at the end of the month?
+
+In Moving POS, every dish has a recipe costed by ingredient. When an order comes in, its ingredients leave that branch's stock, and the numbers are in the food-cost report at close. No spreadsheet to fill in afterwards.
+
+It works in Arabic and English, with the register, kitchen display, ordering site and stock in one system.
+
+Shopping for a POS? Ask any seller to ring up one dish and show you the stock change.
+
+Project: https://pos.movingsystems.tech/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+Details: https://www.devya.dev/projects/devyapos?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+
+#BuildWithDevya #MovingPOS #RestaurantTech
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2027-01-05/instagram.png" alt="Instagram card, 2027-01-05" width="320"> `1080×1350`
+
+```text
+تكلفة الطعام في مطعمك، هل تعرفها اليوم أم في نهاية الشهر؟
+في نظام Moving POS لكل صنف وصفة مسعّرة بالمكوّنات. يدخل الطلب، فتُخصم مكوّناته من مخزون الفرع، ثم تجد التكلفة في التقرير عند الإغلاق دون إدخال يدوي.
+نصيحة قبل شراء أي نظام: اطلب تسجيل صنف واحد أمامك، ثم انظر هل تغيّر المخزون.
+
+رابط المشروع: https://pos.movingsystems.tech/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+التفاصيل: https://www.devya.dev/projects/devyapos?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a
+
+#مطاعم #إدارة_المطاعم #مصر #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-05/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Real food cost starts with the recipe. Moving POS deducts the ingredients of every order from branch stock.
+
+One-liner AR: تكلفة الطعام الحقيقية تبدأ من الوصفة: كل طلب يخصم مكوّناته من مخزون الفرع مع Moving POS.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Real food cost starts with the recipe. Moving POS deducts the ingredients of every order from branch stock.
+
+Project: https://pos.movingsystems.tech/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+Details: https://www.devya.dev/projects/devyapos?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+
+#MovingPOS #RestaurantTech #FoodCost
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Real food cost starts with the recipe. Moving POS deducts the ingredients of every order from branch stock.
+
+Project: https://pos.movingsystems.tech/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+Details: https://www.devya.dev/projects/devyapos?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+
+#BuildWithDevya #MovingPOS #RestaurantTech
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+تكلفة الطعام الحقيقية تبدأ من الوصفة: كل طلب يخصم مكوّناته من مخزون الفرع مع Moving POS.
+
+رابط المشروع: https://pos.movingsystems.tech/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+التفاصيل: https://www.devya.dev/projects/devyapos?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-05-moving-pos-food-cost-from-the-recipe-not-from-a&utm_content=reel
+
+#مطاعم #إدارة_المطاعم #مصر #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 53 · Wed 6 Jan · Tie each payment to a milestone you accepted, not to a date
+
+Pillar **client-value** · layout **compare** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.avoid (tie each payment to an accepted milestone; fix rates for the contract and write down when and how they can change; price custom parts separately), phrased as buyer advice for any vendor; devya.dev/solutions process step 4 'Testing & Refinement' before step 5 'Deployment' (page copy read from the site source, messages/en.json serviceSolutions). No claim about Devya's own contract terms
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-06/linkedin.png" alt="LinkedIn card, 2027-01-06" width="480"> `1200×627`
+
+```text
+Read the payment schedule in your software contract before the feature list. It tells you who carries the cost of a delay.
+
+If invoices follow the calendar, you can be most of the way through the budget with nothing you can use. If they follow accepted milestones, money and working software move together, and both sides want the next one finished.
+
+Five lines to ask your vendor for:
+1. Each payment is tied to a milestone, described as something you can open and try.
+2. Each milestone has an acceptance test, written before work on it starts.
+3. You have a set number of days to test and answer. This protects the vendor from a client who goes quiet.
+4. Rates are fixed for the length of the contract, with a written rule for when and how they can change.
+5. Extra work is quoted and approved before it starts, never added to an invoice afterwards.
+
+It's fair in both directions. A good vendor gets paid promptly for finished work, and you never pay for a promise.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not
+
+#SoftwareDevelopment #Contracts #Founders #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-06/facebook.png" alt="Facebook card, 2027-01-06" width="320"> `1080×1350`
+
+```text
+جدول الدفعات أهم بند في عقد البرمجة، فاقرأه قبل قائمة المزايا.
+
+إذا ارتبطت الدفعات بالتواريخ، فقد تدفع معظم الميزانية قبل أن ترى شيئًا يعمل. أما إذا ارتبطت بمراحل تختبرها وتعتمدها، فإن المال والعمل المنجز يتحركان معًا.
+
+اطلب من شركة البرمجة أن تكتب في العقد: ما الذي ستجرّبه بيدك في كل مرحلة، وكيف يُقبل، وكم يومًا لديك للرد، ومتى يجوز تغيير الأسعار، وأن أي عمل إضافي يُسعّر ويُعتمد قبل تنفيذه.
+
+هذا عادل للطرفين: الشركة تُحاسَب على ما أنجزته، وأنت لا تدفع مقابل وعد.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not
+
+#ريادة_الأعمال #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-06/instagram.png" alt="Instagram card, 2027-01-06" width="320"> `1080×1350`
+
+```text
+Dates don't ship software, so why build a payment schedule on them?
+Tie each payment to a milestone you can open, test and accept. Agree on the test before the work starts, fix the rates in writing, and approve extra work before it begins.
+Fair for you, and fair for a vendor who delivers.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not
+
+#BuildWithDevya #Founders #SmallBusiness #SoftwareDevelopment
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-06/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A payment schedule tied to dates pays for time. Tie it to milestones you've tested and accepted.
+
+One-liner AR: الدفعات المرتبطة بالتاريخ تدفع ثمن الوقت، فاربطها بمراحل اختبرتها واعتمدتها.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A payment schedule tied to dates pays for time. Tie it to milestones you've tested and accepted.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not&utm_content=reel
+
+#SoftwareDevelopment #Contracts #Founders
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+الدفعات المرتبطة بالتاريخ تدفع ثمن الوقت، فاربطها بمراحل اختبرتها واعتمدتها.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not&utm_content=reel
+
+#ريادة_الأعمال #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A payment schedule tied to dates pays for time. Tie it to milestones you've tested and accepted.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-06-tie-each-payment-to-a-milestone-you-accepted-not&utm_content=reel
+
+#BuildWithDevya #Founders #SmallBusiness #SoftwareDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 54 · Thu 7 Jan · ChunkLoadError after a deploy: the tab that was already open
+
+Pillar **engineering** · layout **terminal** · source https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes
+
+Basis: Devya blog field notes: deployment skew (an open tab on the old build asks for hashed files the new build removed; keep recent builds available, deploymentId, one guarded reload, version check on visibilitychange, additive API changes). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-07/linkedin.png" alt="LinkedIn card, 2027-01-07" width="480"> `1200×627`
+
+```text
+ChunkLoadError: Loading chunk 4821 failed. Our error tracker filled up with it right after an ordinary deploy, and nothing in the diff explained it.
+
+Every error came from a session that had opened the page before the deploy. The tab was still on the old build, asking for a hashed file that no longer existed. New visitors saw nothing wrong.
+
+“Just refresh” works, which is why this gets filed as cosmetic. But it hits the people in the middle of something: a half-filled form, a dashboard left open all day, a checkout step that quietly fails to load.
+
+What we'd put in place:
+→ Keep the files from the last few builds available, instead of deleting them on deploy.
+→ Catch the error and reload once, guarded by a session flag so a broken build can't loop forever.
+→ Check the version when a tab comes back into view, and offer a reload before anything breaks.
+→ Add new API fields first and remove old ones two deploys later, because old tabs are still calling.
+
+How long is your longest real session? That's how long the old build should live.
+
+Details: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was
+
+#NextJS #WebDevelopment #FrontendDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-07/facebook.png" alt="Facebook card, 2027-01-07" width="320"> `1080×1350`
+
+```text
+تحديث الموقع ينجح، ثم يشتكي عميل من أن زر الدفع لا يستجيب. ما السبب؟
+
+فتح العميل الصفحة قبل التحديث، وبقيت عنده النسخة القديمة. وعندما ضغط الزر، طلبت الصفحة ملفًا لم يعد موجودًا بعد التحديث. الزوار الجدد لا يرون أي مشكلة، لذلك يصعب اكتشافها.
+
+قد يحلها تحديث الصفحة يدويًا، لكن العميل يفقد ما كتبه، وربما لا يعود.
+
+الحل أن تبقى ملفات النسخ السابقة متاحة مدة كافية، وأن تعيد الصفحة تحميل نفسها مرة واحدة عند الخطأ.
+
+اسأل فريقك: ماذا يرى من كانت صفحته مفتوحة أثناء التحديث؟
+
+التفاصيل: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-07/instagram.png" alt="Instagram card, 2027-01-07" width="320"> `1080×1350`
+
+```text
+You deploy, everything is green, and a customer's checkout stops loading.
+Their tab was open before the release, so it's asking for files the new build replaced. New visitors never see it.
+Keep recent builds available, and let a stuck tab reload itself once. Only once, or a broken build will loop.
+
+Details: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was
+
+#BuildWithDevya #NextJS #WebDevelopment #JavaScript #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-07/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: ChunkLoadError right after a deploy? Your build is fine. Someone's tab is still on the old one.
+
+One-liner AR: بعد تحديث الموقع تتعطل الصفحات المفتوحة من قبل؟ إنها تطلب ملفات من النسخة القديمة.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+ChunkLoadError right after a deploy? Your build is fine. Someone's tab is still on the old one.
+
+Details: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was&utm_content=reel
+
+#NextJS #WebDevelopment #FrontendDevelopment
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+بعد تحديث الموقع تتعطل الصفحات المفتوحة من قبل؟ إنها تطلب ملفات من النسخة القديمة.
+
+التفاصيل: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was&utm_content=reel
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+ChunkLoadError right after a deploy? Your build is fine. Someone's tab is still on the old one.
+
+Details: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was&utm_content=reel
+
+#BuildWithDevya #NextJS #WebDevelopment #JavaScript #TechTips
 ```
 
 **Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
