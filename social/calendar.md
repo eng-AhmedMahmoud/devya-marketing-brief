@@ -59,6 +59,14 @@ Slots: LinkedIn 10:00, LinkedIn video + Reels 13:00, Facebook + Story 19:30, Ins
 | 52 | Tue 5 Jan | product | product | Moving POS: food cost from the recipe, not from a month-end guess | EN / AR |
 | 53 | Wed 6 Jan | client-value | compare | Tie each payment to a milestone you accepted, not to a date | AR / EN |
 | 54 | Thu 7 Jan | engineering | terminal | ChunkLoadError after a deploy: the tab that was already open | AR / EN |
+| 55 | Fri 8 Jan | bts | statement | An afternoon without a mouse: the keyboard bug no scanner reports | AR / EN |
+| 56 | Sat 9 Jan | case-study | checklist | Urania: the Arabic names hiding in the night sky | EN / AR |
+| 57 | Sun 10 Jan | client-value | checklist | Ask for a one-page running-cost sheet before you sign | AR / EN |
+| 58 | Mon 11 Jan | engineering | code | Cache stampede: one key expires and every request hits the database | AR / EN |
+| 59 | Tue 12 Jan | product | product | Devya Converse: find the questions your website doesn't answer | EN / AR |
+| 60 | Wed 13 Jan | client-value | compare | Bug or change request? Write the difference down before launch | AR / EN |
+| 61 | Thu 14 Jan | engineering | terminal | The CORS error that was really a 401: replay the preflight with curl | AR / EN |
+| 62 | Fri 15 Jan | bts | statement | Green on our machine, red one run in five: what a flaky test was telling us | AR / EN |
 
 ## Day 1 · Sun 15 Nov · Three open-source guardrails on every repo: leakhook, envcheck, i18n-check
 
@@ -5313,6 +5321,828 @@ ChunkLoadError right after a deploy? Your build is fine. Someone's tab is still 
 Details: https://www.devya.dev/blogs/deployment-skew-chunkload-errors-nextjs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-07-chunkloaderror-after-a-deploy-the-tab-that-was&utm_content=reel
 
 #BuildWithDevya #NextJS #WebDevelopment #JavaScript #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 55 · Fri 8 Jan · An afternoon without a mouse: the keyboard bug no scanner reports
+
+Pillar **bts** · layout **statement** · source https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes
+
+Basis: Devya blog field notes: keyboard focus in the Next.js App Router (an afternoon with the mouse unplugged, Tab going back to the site logo after every link, route announcer without focus, a small focus component, a Playwright focus test, axe cannot see it). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-08/linkedin.png" alt="LinkedIn card, 2027-01-08" width="480"> `1200×627`
+
+```text
+Keyboard navigation on one of our own dashboards looked fine until we unplugged the mouse for an afternoon.
+
+Every link worked and the new page appeared. Then we pressed Tab, and we were back at the site logo, walking through the whole header again. It happened after every link.
+
+The cause is easy to miss. In a Next.js app, moving between pages doesn't reload the document. The framework tells screen readers the new page title, but it doesn't move keyboard focus. The link you pressed is gone, so focus falls back to the top.
+
+What fixes it:
+→ A small component moves focus to the main content after each page change.
+→ A “Skip to content” link is the first thing Tab reaches.
+→ An automated test clicks a link and checks that the main content has focus.
+
+The test matters because accessibility scanners don't report this bug: the HTML is perfectly valid. They find missing labels and weak contrast, so run one for those too.
+
+Then put the mouse away for an afternoon. That's how we found it.
+
+Details: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no
+
+#Accessibility #NextJS #WebDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-08/facebook.png" alt="Facebook card, 2027-01-08" width="320"> `1080×1350`
+
+```text
+لوحة المفاتيح هي وسيلة بعض الناس الوحيدة لتصفح المواقع، فهل يعمل موقعك بها؟
+
+تركنا الفأرة جانبًا بضع ساعات وتصفحنا إحدى لوحاتنا بالأزرار فقط. كانت الروابط تفتح الصفحات الصحيحة، لكن زر Tab كان يعيدنا إلى شعار الموقع بعد كل انتقال، فنمر على القائمة كلها من جديد.
+
+أدوات الفحص الآلي لا تكشف هذه المشكلة، لأن كود الصفحة سليم من الناحية التقنية.
+
+جرّب الآن في موقعك: افتح صفحة من القائمة بزر Enter، ثم اضغط Tab. إذا عدت إلى أعلى الصفحة، فأخبر فريقك.
+
+التفاصيل: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-08/instagram.png" alt="Instagram card, 2027-01-08" width="320"> `1080×1350`
+
+```text
+Accessibility check you can do today: put the mouse away.
+Open a page from your menu with Enter, then press Tab. If you land back on the logo, keyboard users walk through your whole header on every page.
+We found this on our own dashboard. A scanner wouldn't have told us.
+
+Details: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no
+
+#BuildWithDevya #Accessibility #WebDesign #BehindTheScenes
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-08/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Test keyboard navigation on your own site: unplug the mouse, open a page, and see where Tab takes you.
+
+One-liner AR: جرّب موقعك باستخدام لوحة المفاتيح وحدها: افتح صفحة، ثم انظر إلى أين يأخذك زر Tab.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Test keyboard navigation on your own site: unplug the mouse, open a page, and see where Tab takes you.
+
+Details: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no&utm_content=reel
+
+#Accessibility #NextJS #WebDevelopment
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+جرّب موقعك باستخدام لوحة المفاتيح وحدها: افتح صفحة، ثم انظر إلى أين يأخذك زر Tab.
+
+التفاصيل: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no&utm_content=reel
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Test keyboard navigation on your own site: unplug the mouse, open a page, and see where Tab takes you.
+
+Details: https://www.devya.dev/blogs/nextjs-app-router-focus-management-accessibility-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-08-an-afternoon-without-a-mouse-the-keyboard-bug-no&utm_content=reel
+
+#BuildWithDevya #Accessibility #WebDesign #BehindTheScenes
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 56 · Sat 9 Jan · Urania: the Arabic names hiding in the night sky
+
+Pillar **case-study** · layout **checklist** · source https://www.devya.dev/projects/urania
+
+Basis: devya.dev/projects/urania: most bright-star names (Aldebaran, Deneb, Altair) are Arabic in origin, star-name flashcards, engravings of Urania's Mirror (London, 1824), learning games, every page in English and Modern Standard Arabic with full RTL (page copy read from the site source, lib/community-projects.ts: the live fetch was blocked in this run). New angle: the star names, not the launch
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-09/linkedin.png" alt="LinkedIn card, 2027-01-09" width="480"> `1200×627`
+
+```text
+Star names are Arabic in daily use around the world, mostly unnoticed. Aldebaran, Deneb and Altair all come from it, as do the names of most bright stars.
+
+Yet the stories of the constellations are rarely told in Arabic. That gap is why we built Urania, an illustrated guide to the constellations and their Greek myths.
+
+It shaped the product in a few ways:
+→ The Arabic star names sit at the centre of the story, with flashcards to learn them.
+→ Every page exists in English and in Modern Standard Arabic, with a full right-to-left layout.
+→ The pictures are hand-coloured engravings from Urania's Mirror, published in London in 1824.
+→ There are learning games, because a page of text gives you no way to practise.
+
+A question worth borrowing for any bilingual product: what does this subject already mean to the Arabic reader? Ask it before you translate the English page. Here, the answer became the heart of the guide.
+
+Project: https://urania.devya.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+Details: https://www.devya.dev/projects/urania?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+
+#Arabic #Astronomy #ProductDesign #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2027-01-09/facebook.png" alt="Facebook card, 2027-01-09" width="320"> `1080×1350`
+
+```text
+How many star names do you know in Arabic? Probably more than you think.
+
+Aldebaran, Deneb and Altair are all Arabic in origin. Deneb comes from the word for “tail”, and Altair from “the flying eagle”. Most of the bright stars have a story like that.
+
+We built Urania to tell those stories: an illustrated guide to the constellations in Arabic and English, with engravings from 1824, flashcards for the star names and a few learning games.
+
+A nice one to open with the kids on a clear weekend night.
+
+Project: https://urania.devya.dev/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+Details: https://www.devya.dev/projects/urania?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+
+#BuildWithDevya #Astronomy #Arabic
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2027-01-09/instagram.png" alt="Instagram card, 2027-01-09" width="320"> `1080×1350`
+
+```text
+أسماء النجوم التي يستخدمها العالم اليوم أكثرها عربي الأصل.
+الدبران صار Aldebaran، وذنب الدجاجة صار Deneb، والنسر الطائر صار Altair.
+بنينا دليل Urania ليروي حكاية الكوكبات بالعربية والإنجليزية، مع لوحات من عام 1824 وبطاقات لتعلّم الأسماء وألعاب تعليمية.
+أي نجم تعرف اسمه العربي؟
+
+رابط المشروع: https://urania.devya.dev/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+التفاصيل: https://www.devya.dev/projects/urania?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky
+
+#فلك #نجوم #اللغة_العربية #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-09/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Star names like Deneb and Altair come from Arabic. Urania tells their story in both languages.
+
+One-liner AR: أسماء النجوم مثل Deneb وAltair عربية الأصل، ودليل Urania يروي حكايتها باللغتين.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Star names like Deneb and Altair come from Arabic. Urania tells their story in both languages.
+
+Project: https://urania.devya.dev/?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+Details: https://www.devya.dev/projects/urania?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+
+#Arabic #Astronomy #ProductDesign
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+Star names like Deneb and Altair come from Arabic. Urania tells their story in both languages.
+
+Project: https://urania.devya.dev/?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+Details: https://www.devya.dev/projects/urania?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+
+#BuildWithDevya #Astronomy #Arabic
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+أسماء النجوم مثل Deneb وAltair عربية الأصل، ودليل Urania يروي حكايتها باللغتين.
+
+رابط المشروع: https://urania.devya.dev/?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+التفاصيل: https://www.devya.dev/projects/urania?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-09-urania-the-arabic-names-hiding-in-the-night-sky&utm_content=reel
+
+#فلك #نجوم #اللغة_العربية #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 57 · Sun 10 Jan · Ask for a one-page running-cost sheet before you sign
+
+Pillar **client-value** · layout **checklist** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (a one-page running-cost sheet in every proposal: hosting, store fees, third-party services, support plan, rate for small changes), phrased as buyer advice for any vendor; devya.dev/solutions process step 6 'Training & Support' after step 5 'Deployment & Integration' (page copy read from the site source, messages/en.json serviceSolutions: the live fetch was blocked in this run). No prices given and no claim about Devya's own proposals
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-10/linkedin.png" alt="LinkedIn card, 2027-01-10" width="480"> `1200×627`
+
+```text
+Running costs belong in the proposal, next to the build price. Too often they turn up as a surprise in the first month after launch.
+
+A quote tells you what it costs to make the software. It rarely tells you what it costs to keep it. Ask your vendor for one extra page with five lines:
+
+1. Hosting: the monthly figure at launch, and what would push it up.
+2. Store and domain fees, with their renewal dates.
+3. Third-party services such as SMS, maps, email or AI, and how each one charges.
+4. The support plan: what it covers, what it doesn't, and how fast someone answers.
+5. The rate for small changes, like a new field or a different text on a screen.
+
+For each line, ask whose name the account is in. If a service is billed through the vendor, agree on how you would take it over.
+
+Estimates are fine. A range with a reason behind it is more useful than an exact number nobody can explain.
+
+Then compare proposals on the first year, build and upkeep together. The order may change.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you
+
+#SoftwareDevelopment #Budgeting #Founders #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-10/facebook.png" alt="Facebook card, 2027-01-10" width="320"> `1080×1350`
+
+```text
+تكاليف التشغيل هي السؤال الذي ينساه كثيرون عند طلب تطبيق جديد.
+
+عرض السعر يخبرك بتكلفة البناء، لكن التطبيق يحتاج بعد إطلاقه إلى استضافة ورسوم متاجر وخدمات مدفوعة مثل الرسائل والخرائط، وإلى دعم وتعديلات صغيرة.
+
+اطلب من شركة البرمجة صفحة واحدة توضح كل بند: كم يكلّف شهريًا، وما الذي يرفع تكلفته، وباسم من يُسجَّل الحساب. ولا بأس بالتقدير إذا كان سببه واضحًا.
+
+ثم قارن العروض بتكلفة السنة الأولى كاملة، لا بسعر البناء وحده. فقد يتغير ترتيبها.
+
+هل تخطط لتطبيق جديد؟ حدّثنا عنه.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you
+
+#ريادة_الأعمال #تطوير_التطبيقات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-10/instagram.png" alt="Instagram card, 2027-01-10" width="320"> `1080×1350`
+
+```text
+App maintenance has a price, and you should see it before you sign.
+Ask your vendor for one page: hosting, store fees, paid services, the support plan, and the rate for small changes. Next to each, write whose name the account is in.
+Then compare offers on the whole first year.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you
+
+#BuildWithDevya #Startups #SmallBusiness #AppDevelopment #MENA
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-10/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: The running costs of an app start the day it launches. Ask for them on one page before you sign.
+
+One-liner AR: تكاليف التشغيل تبدأ يوم إطلاق التطبيق، فاطلبها في صفحة واحدة قبل التوقيع.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+The running costs of an app start the day it launches. Ask for them on one page before you sign.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you&utm_content=reel
+
+#SoftwareDevelopment #Budgeting #Founders
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+تكاليف التشغيل تبدأ يوم إطلاق التطبيق، فاطلبها في صفحة واحدة قبل التوقيع.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you&utm_content=reel
+
+#ريادة_الأعمال #تطوير_التطبيقات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+The running costs of an app start the day it launches. Ask for them on one page before you sign.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-10-ask-for-a-one-page-running-cost-sheet-before-you&utm_content=reel
+
+#BuildWithDevya #Startups #SmallBusiness #AppDevelopment #MENA
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 58 · Mon 11 Jan · Cache stampede: one key expires and every request hits the database
+
+Pillar **engineering** · layout **code** · source https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes
+
+Basis: Devya blog field notes: cache stampedes in Node.js (cache-aside refill by every reader, request coalescing with a Map of promises, Redis SET NX PX lock as an efficiency lock, soft expiry with stale values, TTL jitter of about ten percent, a 300-caller concurrency test). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-11/linkedin.png" alt="LinkedIn card, 2027-01-11" width="480"> `1200×627`
+
+```text
+A cache stampede looks like a database problem. The cache is working exactly as written.
+
+A popular key expires: the homepage feed, say, or a price table. Every request that arrives before it's refilled misses, and each one runs the same slow query. The database slows down, the refill takes longer, and more requests miss.
+
+The usual code (read the cache, query on a miss, write it back) passes every test, because tests rarely send many requests at once.
+
+We stop it in layers:
+→ Inside one process, requests for the same key share one promise. That's about ten lines.
+→ Across servers, a short Redis lock lets one instance do the refill. We use it to save work, never to protect payments or stock.
+→ Readers get the old value while the refresh runs, so an expiry doesn't block anyone.
+→ Expiry times get about 10% of random jitter, so keys written together don't expire together.
+
+One warning: the key has to include everything that changes the answer, such as tenant and language. Otherwise one customer's data reaches another.
+
+To check yours, clear one key, send 300 requests at once, and count the queries.
+
+Details: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request
+
+#Redis #NodeJS #BackendDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-11/facebook.png" alt="Facebook card, 2027-01-11" width="320"> `1080×1350`
+
+```text
+التخزين المؤقت يجعل موقعك سريعًا، لكنه قد يسبب بطأه في لحظة واحدة.
+
+تخيّل مخبزًا يضع الخبز الجاهز على الرف. ما دام الرف ممتلئًا فالخدمة سريعة. وعندما يفرغ، يذهب كل زبون إلى الفرن بنفسه ويطلب الشيء ذاته، فيزدحم الفرن ويتأخر الجميع.
+
+هذا ما يحدث عندما تنتهي صلاحية صفحة مطلوبة: كل زائر يعيد العملية الثقيلة نفسها في قاعدة البيانات.
+
+الحل أن يجلب طلب واحد البيانات الجديدة، بينما يرى الآخرون النسخة السابقة لحظات قليلة.
+
+هل يبطؤ موقعك فجأة ثم يعود إلى طبيعته؟ اسأل فريقك عن هذا الاحتمال.
+
+التفاصيل: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-11/instagram.png" alt="Instagram card, 2027-01-11" width="320"> `1080×1350`
+
+```text
+Your cache works until its most popular key expires.
+Then every request misses together, and they all run the same slow query. That's a cache stampede.
+Let requests for the same key share one load, and keep serving the old value while it refreshes. The first part is about ten lines of Node.js.
+
+Details: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request
+
+#BuildWithDevya #Redis #NodeJS #BackendDevelopment #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-11/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A cache stampede starts when one popular key expires and every request runs the same slow query.
+
+One-liner AR: التخزين المؤقت يسرّع موقعك، إلى أن تنتهي صلاحية عنصر مطلوب فتتكرر العملية نفسها مع كل زائر.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A cache stampede starts when one popular key expires and every request runs the same slow query.
+
+Details: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request&utm_content=reel
+
+#Redis #NodeJS #BackendDevelopment
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+التخزين المؤقت يسرّع موقعك، إلى أن تنتهي صلاحية عنصر مطلوب فتتكرر العملية نفسها مع كل زائر.
+
+التفاصيل: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request&utm_content=reel
+
+#تطوير_المواقع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A cache stampede starts when one popular key expires and every request runs the same slow query.
+
+Details: https://www.devya.dev/blogs/cache-stampede-request-coalescing-redis-nodejs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-11-cache-stampede-one-key-expires-and-every-request&utm_content=reel
+
+#BuildWithDevya #Redis #NodeJS #BackendDevelopment #TechTips
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 59 · Tue 12 Jan · Devya Converse: find the questions your website doesn't answer
+
+Pillar **product** · layout **product** · source https://www.devya.dev/converse
+
+Basis: devya.dev/converse: analytics showing top questions and gaps in your docs, answers grounded in your content with sources, Arabic and English replies, website/WhatsApp/Messenger, hand-off to a person, testing on real questions before launch, 20-minute demo (page copy read from the site source, app/(pages)/converse/converse-content.ts: the live fetch was blocked in this run). Prices and go-live time left out on purpose. New angle: the analytics, not the chat
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-12/linkedin.png" alt="LinkedIn card, 2027-01-12" width="480"> `1200×627`
+
+```text
+Customer questions are the most honest review your website will get. Each one marks something a visitor looked for and didn't find.
+
+Most of them disappear into chat threads and inboxes. Devya Converse, our AI chat assistant, keeps them useful:
+→ It answers from your own content, and shows the source with each answer.
+→ It replies in Arabic or English, matching the customer, on your website, WhatsApp or Messenger.
+→ It hands the conversation to a person when it matters.
+→ Its analytics show the top questions and the gaps in your docs.
+
+That last line is the one we'd look at first. If people keep asking about weekend delivery and the answer isn't in your content, the fix is a sentence on a page. The assistant picks it up, and so does everyone who never opens the chat.
+
+You can start without any tool. Take last week's messages, count the five most repeated questions, and check whether your site answers each one.
+
+Then bring a few of them to a 20-minute demo and watch how Converse handles them.
+
+Details: https://www.devya.dev/converse?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website
+
+#AI #CustomerSupport #CustomerExperience #BuildWithDevya
+```
+
+### Facebook · 19:30 · English
+
+<img src="visuals/2027-01-12/facebook.png" alt="Facebook card, 2027-01-12" width="320"> `1080×1350`
+
+```text
+Which customer questions does your team answer again and again?
+
+Delivery times, returns, opening hours. Devya Converse answers them from your own content, in Arabic and English, on your website, WhatsApp or Messenger, and passes the chat to a person when it matters.
+
+It also shows you the top questions and the ones your content doesn't cover yet, so you know which page to fix next.
+
+Try this today: write down the three questions you hear most, then look for the answers on your own website. Found them all?
+
+Details: https://www.devya.dev/converse?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website
+
+#BuildWithDevya #CustomerSupport #SmallBusiness
+```
+
+### Instagram · 21:00 · Arabic
+
+<img src="visuals/2027-01-12/instagram.png" alt="Instagram card, 2027-01-12" width="320"> `1080×1350`
+
+```text
+أسئلة عملائك المتكررة تخبرك بما ينقص موقعك.
+يجيب مساعد Devya Converse من محتواك أنت مع ذكر المصدر، بالعربية والإنجليزية، على الموقع وواتساب وماسنجر.
+ويعرض لك أكثر الأسئلة تكرارًا والفجوات في مستنداتك، فتعرف أي صفحة تحتاج إلى تحديث.
+ما السؤال الذي تسمعه كل يوم؟
+
+التفاصيل: https://www.devya.dev/converse?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website
+
+#خدمة_العملاء #الذكاء_الاصطناعي #ريادة_الأعمال #BuildWithDevya
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-12/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: The customer questions your website can't answer are worth a list. Devya Converse shows you the gaps.
+
+One-liner AR: أسئلة العملاء التي لا يجيب عنها موقعك تستحق قائمة، ومساعد Devya Converse يكشفها لك.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+The customer questions your website can't answer are worth a list. Devya Converse shows you the gaps.
+
+Details: https://www.devya.dev/converse?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website&utm_content=reel
+
+#AI #CustomerSupport #CustomerExperience
+```
+
+**Facebook Reel** · 13:00 · English
+
+```text
+The customer questions your website can't answer are worth a list. Devya Converse shows you the gaps.
+
+Details: https://www.devya.dev/converse?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website&utm_content=reel
+
+#BuildWithDevya #CustomerSupport #SmallBusiness
+```
+
+**Instagram Reel** · 13:00 · Arabic
+
+```text
+أسئلة العملاء التي لا يجيب عنها موقعك تستحق قائمة، ومساعد Devya Converse يكشفها لك.
+
+التفاصيل: https://www.devya.dev/converse?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-12-devya-converse-find-the-questions-your-website&utm_content=reel
+
+#خدمة_العملاء #الذكاء_الاصطناعي #ريادة_الأعمال #BuildWithDevya
+```
+
+**Stories** (same video, no caption): Facebook 19:30 English · Instagram 21:00 Arabic
+
+## Day 60 · Wed 13 Jan · Bug or change request? Write the difference down before launch
+
+Pillar **client-value** · layout **compare** · source https://www.devya.dev/solutions
+
+Basis: Competitor intel guide.do (fix defects free for a stated period after launch, and define in writing what counts as a defect and what counts as a change), phrased as buyer advice for any vendor; devya.dev/solutions process step 4 'Testing & Refinement' and step 6 'Training & Support' (page copy read from the site source, messages/en.json serviceSolutions: the live fetch was blocked in this run). No claim about Devya's own warranty terms and no period given as ours
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-13/linkedin.png" alt="LinkedIn card, 2027-01-13" width="480"> `1200×627`
+
+```text
+Who pays for bug fixes after launch? If the contract doesn't say, you'll find out during your first bad week.
+
+The argument is rarely about money at first. It's about a word. You call it a bug, the vendor calls it a change, and both of you have a point because nobody defined either.
+
+Ask your vendor for a short clause that covers four things:
+1. A free repair period after launch, with a start date and an end date.
+2. A definition of a bug: the software doesn't do what the agreed scope says, on the devices you listed.
+3. A definition of a change: anything that would need a new line in that scope. It gets a quote before work starts.
+4. Who decides when it isn't clear, and how quickly.
+
+Then test the clause. Take three things that could go wrong, such as a wrong total, a missing report and a layout that breaks on an old phone, and sort them together. If you disagree on one, fix the wording now.
+
+It protects the vendor too. A clear line means free repairs don't turn into free features.
+
+Contact: https://www.devya.dev/contact?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down
+
+#SoftwareDevelopment #ProjectManagement #Startups #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-13/facebook.png" alt="Facebook card, 2027-01-13" width="320"> `1080×1350`
+
+```text
+إصلاح الأخطاء بعد إطلاق التطبيق: هل هو مجاني أم بمقابل؟
+
+إن لم يُجب العقد عن هذا السؤال، فسيبدأ الخلاف مع أول مشكلة. أنت تقول «خطأ»، والشركة تقول «تعديل»، ولا أحد منكما كتب معنى الكلمتين.
+
+اطلب من شركة البرمجة بندًا قصيرًا يحدد مدة الإصلاح المجاني بعد الإطلاق، ويوضح أن الخطأ هو ما يخالف الاتفاق، وأن التعديل هو كل طلب جديد يُسعَّر قبل تنفيذه.
+
+ثم جرّبا البند معًا على ثلاثة أمثلة: مجموع غير صحيح في الفاتورة، وتقرير لم يُطلب من قبل، وشاشة لا تظهر جيدًا على هاتف قديم.
+
+إن اختلفتما في مثال منها، فعدّلا الصياغة الآن.
+
+تواصل معنا: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-13/instagram.png" alt="Instagram card, 2027-01-13" width="320"> `1080×1350`
+
+```text
+A wrong total is a bug. A new report is a change request. What about a screen that breaks on an old phone?
+Decide before launch. Ask your vendor for a free repair period with dates, and one written line that separates a bug from a change.
+Try it on three examples together. Any disagreement is cheap to settle now.
+
+Contact: https://www.devya.dev/contact?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down
+
+#BuildWithDevya #ProjectManagement #Founders #SoftwareDevelopment
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-13/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: Who pays for bug fixes after launch? Agree on what counts as a bug while everyone is still friendly.
+
+One-liner AR: من يدفع مقابل إصلاح الأخطاء بعد الإطلاق؟ اتفقا على معنى «خطأ» قبل أن يظهر أول واحد.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+Who pays for bug fixes after launch? Agree on what counts as a bug while everyone is still friendly.
+
+Details: https://www.devya.dev/solutions?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down&utm_content=reel
+
+#SoftwareDevelopment #ProjectManagement #Startups
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+من يدفع مقابل إصلاح الأخطاء بعد الإطلاق؟ اتفقا على معنى «خطأ» قبل أن يظهر أول واحد.
+
+التفاصيل: https://www.devya.dev/contact?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down&utm_content=reel
+
+#إدارة_المشاريع #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+Who pays for bug fixes after launch? Agree on what counts as a bug while everyone is still friendly.
+
+Details: https://www.devya.dev/solutions?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-13-bug-or-change-request-write-the-difference-down&utm_content=reel
+
+#BuildWithDevya #ProjectManagement #Founders #SoftwareDevelopment
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 61 · Thu 14 Jan · The CORS error that was really a 401: replay the preflight with curl
+
+Pillar **engineering** · layout **terminal** · source https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes
+
+Basis: Devya blog field notes: CORS with cookies between Next.js and NestJS (auth middleware above enableCors answered every preflight with 401, preflights carry no cookies or Authorization header, replaying the preflight with curl, exact origin allowlist instead of reflection, Next.js rewrite proxy). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-14/linkedin.png" alt="LinkedIn card, 2027-01-14" width="480"> `1200×627`
+
+```text
+“CORS error” is often the browser's way of saying it can't tell you what went wrong.
+
+Our API was answering every preflight with a 401. The browser reported a CORS problem, so that's where we looked first.
+
+Before most API calls to another origin, the browser sends an OPTIONS request to ask permission. That preflight never carries cookies or an Authorization header. Our auth middleware was registered above the CORS setup, so it rejected a request that could never have logged in.
+
+What we do now when one appears:
+→ Read the real status in the Network tab. A 500 with no CORS headers looks the same to your JavaScript.
+→ Replay the preflight with curl. You want a 2xx and your exact origin in the response.
+→ Fix it on the server or the proxy. Setting mode: 'no-cors' only hides the response.
+→ Never echo back whatever origin arrives when cookies are on. Any website could then read a logged-in user's data. Keep an exact list.
+
+If one frontend owns the API, a Next.js rewrite removes the question: the browser only ever talks to its own origin.
+
+Details: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the
+
+#NextJS #NestJS #WebSecurity #WebDevelopment #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-14/facebook.png" alt="Facebook card, 2027-01-14" width="320"> `1080×1350`
+
+```text
+ربط الموقع بنظام آخر قد يتوقف برسالة غامضة اسمها CORS، فما معناها؟
+
+عندما يطلب موقعك بيانات من عنوان مختلف، يسأل المتصفح ذلك العنوان أولًا: هل تسمح لهذا الموقع بقراءة بياناتك؟ فإن لم يصله جواب واضح، أوقف العملية لحماية المستخدم.
+
+المشكلة أن الرسالة نفسها تظهر لأسباب كثيرة. في إحدى المرات كان نظامنا يطلب تسجيل الدخول من سؤال المتصفح نفسه، فيرفضه كل مرة.
+
+نصيحة لصاحب المشروع: إذا اقترح أحدهم السماح لكل المواقع لحل المشكلة سريعًا، فاطلب قائمة محددة بدلًا من ذلك، لأن بيانات عملائك هي الثمن.
+
+التفاصيل: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-14/instagram.png" alt="Instagram card, 2027-01-14" width="320"> `1080×1350`
+
+```text
+Works in Postman, fails in the browser? Say hello to your CORS error.
+Only browsers check CORS, and they blame it for other failures too. Ours was a 401: the login check ran before the CORS setup and refused every preflight.
+Replay the OPTIONS request with curl and read the real status first.
+
+Details: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the
+
+#BuildWithDevya #WebDevelopment #NestJS #NextJS #API
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-14/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: That CORS error may be a 401 in disguise. Replay the preflight with curl and read the real status.
+
+One-liner AR: قد يُخفي خطأ CORS مشكلة أخرى تمامًا. أعد الطلب خارج المتصفح لترى السبب الحقيقي.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+That CORS error may be a 401 in disguise. Replay the preflight with curl and read the real status.
+
+Details: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the&utm_content=reel
+
+#NextJS #NestJS #WebSecurity
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+قد يُخفي خطأ CORS مشكلة أخرى تمامًا. أعد الطلب خارج المتصفح لترى السبب الحقيقي.
+
+التفاصيل: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the&utm_content=reel
+
+#أمن_المعلومات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+That CORS error may be a 401 in disguise. Replay the preflight with curl and read the real status.
+
+Details: https://www.devya.dev/blogs/cors-credentials-preflight-nextjs-nestjs-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-14-the-cors-error-that-was-really-a-401-replay-the&utm_content=reel
+
+#BuildWithDevya #WebDevelopment #NestJS #NextJS #API
+```
+
+**Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
+
+## Day 62 · Fri 15 Jan · Green on our machine, red one run in five: what a flaky test was telling us
+
+Pillar **bts** · layout **statement** · source https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes
+
+Basis: Devya blog field notes: flaky Playwright end-to-end tests (green locally and red roughly one run in five on CI, races rather than randomness, a toast covering a button for 300 ms found through a trace, no waitForTimeout, one account per worker, retries as a reporting tool). Post body read from its cross-post copy (~/.config/devya-social/devto/series/snapshot-after.raw.json): the live fetch was blocked in this run
+
+### LinkedIn · 10:00 · English
+
+<img src="visuals/2027-01-15/linkedin.png" alt="LinkedIn card, 2027-01-15" width="480"> `1200×627`
+
+```text
+For months we had a flaky test suite: green on our machine, red about one run in five on the build server. The tempting answer is to press “re-run” and move on.
+
+We stopped doing that when we looked at what the failures were. Nearly all of them were races between the test and the app.
+
+One was a small notification that covered a button for 300 milliseconds. Another was two tests signing in as the same user and editing the same project.
+
+The habits we kept:
+→ No fixed waits. The test checks for the result it expects, and continues as soon as it's there.
+→ Each parallel worker gets its own account and its own data.
+→ A failed run records a trace on its first retry, so we can see the page at the moment of the click.
+→ Retries stay on to keep the pipeline usable, and every test that needed one is reported as flaky.
+
+A test people have learned to ignore protects nothing. If it checks something no user would notice, delete it. Otherwise, fix the race.
+
+Which test does your team re-run without reading?
+
+Details: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a
+
+#Playwright #SoftwareTesting #SoftwareEngineering #BuildWithDevya
+```
+
+### Facebook · 19:30 · Arabic
+
+<img src="visuals/2027-01-15/facebook.png" alt="Facebook card, 2027-01-15" width="320"> `1080×1350`
+
+```text
+الاختبارات الآلية تجرّب التطبيق بدلًا منا قبل كل إصدار: تسجّل الدخول وتضغط الأزرار وتتأكد من النتيجة.
+
+لكن بعض اختباراتنا كان ينجح على أجهزتنا ويفشل على خادم البناء مرة من كل خمس تقريبًا. كان من السهل أن نعيد المحاولة ونمضي، لكننا سجّلنا المحاولة الفاشلة وشاهدناها.
+
+وجدنا إشعارًا صغيرًا يغطي الزر أقل من ثانية. ووجدنا أيضًا اختبارين يستخدمان الحساب نفسه في الوقت نفسه.
+
+تعلّمنا ألا نتجاهل الفشل المتقطع. وإن قال لك أحد «يحدث أحيانًا فقط»، فاسأله: متى بالضبط؟
+
+التفاصيل: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+### Instagram · 21:00 · English
+
+<img src="visuals/2027-01-15/instagram.png" alt="Instagram card, 2027-01-15" width="320"> `1080×1350`
+
+```text
+“Just re-run it” is how a flaky test survives for months.
+Ours passed locally and failed about one run in five on the build server. The recording showed why: a notification sat on top of the button for 300 milliseconds.
+Now failed runs record themselves, and no test waits a fixed number of seconds.
+
+Details: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a
+
+#BuildWithDevya #Playwright #SoftwareTesting #BehindTheScenes #TechTips
+```
+
+### Vertical video · 1080×1920, 10 s · `visuals/2027-01-15/reel-<lang>.mp4` (rendered on the day)
+
+One-liner EN: A flaky test that fails one run in five isn't bad luck. Record the failed run and watch what happened.
+
+One-liner AR: الاختبارات الآلية التي تفشل أحيانًا لا تفشل صدفة. سجّل المحاولة الفاشلة وشاهد ما حدث.
+
+**LinkedIn video** · 13:00 · English
+
+```text
+A flaky test that fails one run in five isn't bad luck. Record the failed run and watch what happened.
+
+Details: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=linkedin&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a&utm_content=reel
+
+#Playwright #SoftwareTesting #SoftwareEngineering
+```
+
+**Facebook Reel** · 13:00 · Arabic
+
+```text
+الاختبارات الآلية التي تفشل أحيانًا لا تفشل صدفة. سجّل المحاولة الفاشلة وشاهد ما حدث.
+
+التفاصيل: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=facebook&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a&utm_content=reel
+
+#تطوير_البرمجيات #BuildWithDevya
+```
+
+**Instagram Reel** · 13:00 · English
+
+```text
+A flaky test that fails one run in five isn't bad luck. Record the failed run and watch what happened.
+
+Details: https://www.devya.dev/blogs/playwright-flaky-e2e-tests-field-notes?utm_source=instagram&utm_medium=social&utm_campaign=2027-01-15-green-on-our-machine-red-one-run-in-five-what-a&utm_content=reel
+
+#BuildWithDevya #Playwright #SoftwareTesting #BehindTheScenes #TechTips
 ```
 
 **Stories** (same video, no caption): Facebook 19:30 Arabic · Instagram 21:00 English
